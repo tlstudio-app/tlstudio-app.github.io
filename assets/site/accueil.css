@@ -3,7 +3,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .langues,.menu{background:#040404a6}.menu{border-radius:24px;padding:0 8px}.langues a[aria-current]{background:var(--creme);color:var(--noir)}
 /* Entête : le titre est posé sur l'image, à gauche ; l'image est agrandie pour que les deux loups remplissent la droite.
    Dans l'image, la lune commence à .0975 de la largeur et le chemin finit à .405 : la taille suit la hauteur de l'écran pour que tout le chemin se voie sans descendre */
-.affiche{--h:min(100svh,1200px);--w:max(118vw,min(150vw,3.25*(var(--h) - 44px)));min-height:var(--h);display:flex;align-items:center;background:#030303;overflow:hidden}
+.affiche{--h:min(100svh,1200px);--w:max(118vw,min(150vw,3.25*(var(--h) - 44px)));min-height:min(var(--h),.3075*var(--w) + 116px);display:flex;align-items:center;background:#030303;overflow:hidden}
 .affiche .decor{position:absolute;left:min(0px,74vw - .54*var(--w));top:calc(min(72px,var(--h) - 24px - .3075*var(--w)) - .0975*var(--w));width:var(--w);max-width:none;height:auto;aspect-ratio:2}
 .fin .decor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .affiche::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#070304d9,#070304b8 32%,#07030400 54%)}
@@ -11,13 +11,13 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .affiche h1{font-size:min(5.5vw,11svh,5.8rem);line-height:.98}
 .affiche h1 small{display:block;font:700 clamp(1.15rem,1rem + .65vw,1.6rem)/1.35 "B612",sans-serif;margin-top:24px;max-width:min(21em,42vw);text-wrap:balance;color:var(--beige)}
 /* La table : le téléphone au centre, les joueurs autour, le soupçon passe de l'un à l'autre */
-.autour{background:#030303;padding:var(--air) 0 0}.autour .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.autour{background:#030303;padding:var(--air) 0}.autour .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
 .ronde{position:relative;width:min(100%,500px);aspect-ratio:1;margin-inline:auto}.ronde::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(#5b1230,#470011 55%,#240009)}
 .ronde>:first-child{position:absolute;left:50%;top:50%;width:27%;margin:0;transform:translate(-50%,-50%) rotate(-7deg)}
 .ronde li{position:absolute;width:18.500%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r));border-radius:26%;overflow:hidden;box-shadow:0 10px 24px -6px #000c}.ronde li img{display:block;width:100%;height:100%;object-fit:cover}
 .ronde li::after{content:"";position:absolute;inset:0;border-radius:inherit;border:clamp(4px,.5vw,6px) solid var(--sang,#e3205c);background:#e3205c73;opacity:0;animation:soupcon 9.6s calc(var(--i)*1.2s) infinite}
 @keyframes soupcon{0%,13%{opacity:0}2%,10.500%{opacity:1}}
-.a .narrateur{padding:var(--air) 0 0;background:linear-gradient(#030303,#470011b3 60%,#240009)}
+.a .narrateur{padding:var(--air) 0 max(76px,2*var(--air));background:linear-gradient(#030303,#470011b3 60%,#240009)}
 .a .narrateur .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
 .a h2+p{margin-top:26px}.a .choix{font-weight:700}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:590px;margin-inline:auto;padding:10px 0 22px}
@@ -31,7 +31,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
 .astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:70px;width:clamp(76px,13vw,190px)}
 /* Le soleil roule dans la bande vide au-dessus des écrans : il ne passe jamais derrière un texte */
-.soleil{position:absolute;z-index:1;top:clamp(30px,3.4vw,50px);right:max(4vw,calc((100% - 1240px)/2));width:clamp(76px,12vw,170px);pointer-events:none}
+.soleil{position:absolute;z-index:1;top:clamp(20px,1.8vw,26px);right:max(4vw,calc((100% - 1240px)/2));width:clamp(72px,9.600vw,144px);pointer-events:none}
 .roue .soleil{transform:translateX(calc((var(--t) - 1)*70vw)) rotate(calc((var(--t) - 1)*360deg))}
 .roue .lune{transform:translate(calc(var(--l)*-5vw),calc(var(--l)*30vh)) rotate(calc(var(--l)*-60deg))}
 .nuit .village,.nuit::after,.jour{z-index:2}
@@ -58,7 +58,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .a .faq{background:#fbe3b8;color:var(--encre);padding:var(--air) 0}.a .faq .bloc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(28px,5vw,80px);align-items:start}
 .a .guides{background:#170508;padding:var(--air) 0}.a .histoire{background:#170508;padding:var(--air) 0}
 .fin{text-align:center;background:#170508;overflow:hidden}.fin .decor{object-position:50% 30%;opacity:.55}.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(#170508,#17050866 40%,#040404)}
-.fin .bloc{z-index:1;padding-block:clamp(70px,8vw,120px)}.a .fin h2{font-size:min(5.6rem,calc(80vw/(var(--n,14)*.69)))}.fin .badges{justify-content:center}
+.fin .bloc{z-index:1;padding-block:clamp(48px,5vw,76px)}.a .fin h2{font-size:min(5.6rem,calc(80vw/(var(--n,14)*.69)))}.fin .badges{justify-content:center}
 .a .maquette{background:linear-gradient(#240009,#1c2d37)}
 @media(max-width:1000px){.base ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* fenêtre étroite sur ordinateur, tablette : le texte reste superposé à gauche */
@@ -83,7 +83,9 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
    Les textes sont sous les écrans, sur le sol noir (--sol = sa hauteur), jamais sur les fenêtres. */
 .a .nuit{--sol:clamp(350px,25vw,390px)}
 .a .nuit .bloc{display:block;padding-bottom:0}.a .nuit h2{font-size:min(4.6rem,calc(62vw/(var(--n,11)*.69)))}
-.a .cycle>.nuit{padding-top:clamp(40px,3.5vw,48px);padding-bottom:clamp(84px,7vw,100px)}
+.a .cycle>.nuit{padding-top:12px;padding-bottom:clamp(50px,4.5vw,64px)}
+/* La phrase du narrateur s'affiche dans la marge, sans en ajouter */
+.p-accueil .narrateur .bloc>:last-child{position:relative}.p-accueil .sous-titre{position:absolute;left:0;right:0;top:100%;margin-top:14px;min-height:0}
 .a .nuit .village{height:44vw;bottom:calc(var(--sol) - 1px)}.a .nuit::after{content:"";position:absolute;inset:auto 0 0;height:var(--sol);background:#030303}
 .pas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,4.5vw,66px)}
 .pas li{text-align:center}.pas .ecran{width:min(78%,205px);margin-inline:auto}
@@ -91,7 +93,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .titre-fleches{display:flex;justify-content:space-between;align-items:end;gap:14px}.titre-fleches .fleches{display:none}.titre-fleches h2{white-space:nowrap}.titre-fleches button{transition:background .2s}.titre-fleches button:disabled{background:#5d4646;color:#f6d7b4;box-shadow:0 4px 0 #3d2a2d;cursor:default}
 .dire{margin-top:36px}.dire .num{margin-inline:auto}.pas b{display:block;font:400 1.35rem/1.12 var(--titre);margin:14px 0 8px;text-wrap:balance}.pas p{max-width:19rem;margin-inline:auto;text-wrap:balance}
 .num{display:grid;place-items:center;width:52px;height:52px;font:400 1.5rem/1 "Bowlby One",var(--titre);color:var(--creme);background:var(--sang);clip-path:path("M22 1.500C32 0 37.500 4.700 44.700 8.800C51.500 13 52 22.400 49.400 31.200C46.300 41 38.500 50 28.600 50.400C18.200 51.500 12.500 46.800 6.800 41.600C.5 36-.5 27 2.600 18.700C5.700 9.400 12.500 3 22 1.500z")}
-.a .jour h2{margin-top:16px}.a .cycle>.jour{padding-top:clamp(130px,12vw,175px);padding-bottom:clamp(64px,8vw,115px)}
+.a .jour h2{margin-top:16px}.a .cycle>.jour{padding-top:clamp(108px,9.500vw,136px);padding-bottom:clamp(56px,5.500vw,80px)}
 @media(max-width:1000px){.a .nuit{--sol:360px}
  /* On fait glisser les étapes au doigt : la suivante dépasse toujours à droite */
  .pas{display:flex;gap:26px;margin:20px calc(-1*var(--marge)) 0;padding:30px var(--marge) 10px;scroll-padding-inline:var(--marge);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pas::-webkit-scrollbar{display:none}
@@ -101,7 +103,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 @media(max-width:760px){
  .a .nuit{--sol:330px}.a .titre-fleches h2{font-size:min(3.2rem,calc((100vw - 2*var(--marge) - 112px)/(var(--n,11)*.67)))}.titre-fleches .fleches{gap:8px}.titre-fleches button{width:44px;height:44px;font-size:1.5rem}
 .dire{margin-top:26px}
- .a .cycle>.nuit{padding-top:30px;padding-bottom:70px}.a .nuit .village{width:170vw;height:75vw;left:-45vw}
+ .a .cycle>.nuit{padding-top:12px;padding-bottom:46px}.a .nuit .village{width:170vw;height:75vw;left:-45vw}
  .pas{gap:10px;margin-top:0;padding:26px 19vw 10px}.pas li{width:62vw;scroll-snap-align:center}.pas .ecran{width:68%}.pas li:nth-child(2) .ecran{transform:rotate(3deg)}.pas b{font-size:1.3rem}.pas p{font-size:1rem}
  .a .jour .paire{order:0;margin-bottom:14px}.a .jour .bloc>div:last-child{text-align:center}.a .jour .num{margin-inline:auto}
 }
@@ -176,3 +178,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 }
 
 @media(max-width:760px){.autour .bloc>:last-child{order:-1}.ronde{width:min(100%,420px)}}
+
+/* La lune descend à gauche des flèches sur tablette, sous les flèches sur téléphone : jamais derrière elles */
+@media(min-width:761px) and (max-width:1000px){.p-accueil .astres img{top:10px;right:calc(var(--marge) + 140px);width:100px}}
+@media(max-width:760px){.p-accueil .astres img{top:calc(76px + 12vw);width:clamp(52px,14vw,90px)}}

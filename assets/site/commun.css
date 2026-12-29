@@ -2,7 +2,7 @@
 @font-face{font-family:"B612";src:url(polices/b612-gras.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Bowlby One SC";src:url(polices/bowlby-sc.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Bowlby One";src:url(polices/bowlby.woff2) format("woff2");font-display:swap}
-:root{--air:clamp(38px,5vw,68px);--nuit:#240009;--encre:#1c2d37;--noir:#040404;--sang:#e3205c;--creme:#fff6e7;--beige:#f6d7b4;--titre:"Bowlby One SC","B612",Impact,sans-serif;--marge:max(5vw,20px)}
+:root{--air:clamp(28px,3vw,42px);--nuit:#240009;--encre:#1c2d37;--noir:#040404;--sang:#e3205c;--creme:#fff6e7;--beige:#f6d7b4;--titre:"Bowlby One SC","B612",Impact,sans-serif;--marge:max(5vw,20px)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
