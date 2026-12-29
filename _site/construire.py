@@ -49,7 +49,7 @@ def badges(l, cls=""):
 
 
 def ecran(k, l, cls="", lazy=True, alt=None):
-    return f'<img class="ecran {cls}" src="{A}/ecrans/{k}-{l}.webp" width="560" height="{Image.open(f"{RACINE}{A}/ecrans/{k}-{l}.webp").height}" alt="{e(alt or T[l]["alt"][k])}"{" loading=lazy" if lazy else ""} decoding="async">'
+    return f'<img class="ecran {cls}" src="{A}/ecrans/{k}-{l}.webp" width="560" height="{Image.open(f"{RACINE}{A}/ecrans/{k}-{l}.webp").height}" alt="{e(alt or T[l]["alt"][k])}"{" loading=lazy" if lazy else ""}>'
 
 
 def camp(r):
@@ -61,7 +61,7 @@ def camp(r):
 def vignette(r, l, sizes, bouton=None):
     """La carte de rôle de l'app (RoleCard) : crème quand le rôle est choisi. Sert aux compositions et aux rôles de base.
     bouton = True / False : carte à toucher (choisie ou non) dans « Composez vos parties »."""
-    img = f'<img src="{A}/roles/{r["id"]}-360.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="{sizes}" width="360" height="360" alt="" loading="lazy" decoding="async">'
+    img = f'<img src="{A}/roles/{r["id"]}-360.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="{sizes}" width="360" height="360" alt="" loading="lazy">'
     dedans = f'<span class="cadre"><span class="art">{img}</span>{camp(r)}<b>{e(nom(r, l))}</b></span>'
     if bouton is not None: return f'<button type="button" class="carte" data-role="{r["id"]}" data-poids="{POIDS[r["id"]]}" aria-pressed="{str(bouton).lower()}">{dedans}</button>'
     return f'<a class="carte" href="{url(l, "role:" + r["id"])}">{dedans}</a>'
@@ -69,7 +69,7 @@ def vignette(r, l, sizes, bouton=None):
 
 def grande(r, l, sizes="(max-width:760px) 74vw, 300px"):
     """La carte du carrousel « Les rôles sélectionnés pour ta partie » (RoleCarouselCard) : c'est ainsi qu'on présente un rôle Alpha (Lolly, 29 déc. 2026)."""
-    return (f'<a class="grande" href="{url(l, "role:" + r["id"])}"><span class="cadre"><img src="{A}/roles/{r["id"]}.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="{sizes}" width="720" height="720" alt="" loading="lazy" decoding="async">'
+    return (f'<a class="grande" href="{url(l, "role:" + r["id"])}"><span class="cadre"><img src="{A}/roles/{r["id"]}.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="{sizes}" width="720" height="720" alt="" loading="lazy">'
             f'{camp(r)}<span class="texte"><b>{e(nom(r, l))}</b><span>{e(r[l]["court"])}</span></span></span></a>')
 
 
@@ -79,7 +79,7 @@ def niveau(s): return "balanced" if abs(s) <= 3 else ("villagers" if s > 0 else 
 def panneau(l, n, loups, pris=("seer", "witch")):
     """L'écran « Sélection des rôles » de l'app en entier (RoleSelectionScreen, 390 x 844), dans un téléphone, à essayer (Lolly, 29 déc. 2026)."""
     t = T[l]["composer"]; r = {x["id"]: x for x in ROLES}; vill = n - loups - len(pris); s = loups * POIDS["werewolf"] + vill * POIDS["villager"] + sum(POIDS[i] for i in pris); niv = niveau(s)
-    im = lambda i: f'<img src="{A}/roles/{i}-360.webp" width="360" height="360" alt="" loading="lazy" decoding="async">'
+    im = lambda i: f'<img src="{A}/roles/{i}-360.webp" width="360" height="360" alt="" loading="lazy">'
     grille = lambda alpha: '<div class="choix-roles">' + "".join(vignette(r[i], l, "170px", i in pris) for i in POIDS if i not in ("werewolf", "villager") and r[i]["alpha"] == alpha) + "</div>"
     recap = "".join(f'<span>{im(i)}{f"<em>{k}</em>" if k > 1 else ""}</span>' for i, k in [("werewolf", loups), ("villager", vill), *((i, 1) for i in pris)] if k)
     return (f'<div class="panneau" data-joueurs="{n}" data-textes="{e(json.dumps({**t["niveaux"], "plein": t["plein"], "ajoute": t["chasseur_ajoute"], "bloque": t["chasseur_bloque"]}, ensure_ascii=False))}"><div class="vue">'
@@ -102,11 +102,11 @@ def glisse(titre_, pas, l):
 def voix(l, v, prise=""):
     """La carte de l'écran « Qui mène la partie ? » de l'app (VoiceChoiceCard) : bouton, puis barres de la voix, puis « Réécouter »."""
     t = T[l]["voix"]; n = v.capitalize(); barres = "<i></i>" * 23
-    return (f'<figure class="voix voix-{v}" data-voix="{A}/voix/{v}{prise and "-" + prise}-{l}"><img src="{A}/img/{v}.webp" width="867" height="1224" alt="" loading="lazy" decoding="async">'
+    return (f'<figure class="voix voix-{v}" data-voix="{A}/voix/{v}{prise and "-" + prise}-{l}"><img src="{A}/img/{v}.webp" width="867" height="1224" alt="" loading="lazy">'
             f'<figcaption><b>{n}</b><span>{e(t[v])}</span></figcaption>'
             f'<button type="button" aria-label="{e(t["ecouter"].format(n=n))}" data-ecouter="{e(t["ecouter"].format(n=n))}" data-arreter="{e(t["arreter"].format(n=n))}">'
             f'<span class="lire">{icone("play")}{e(t["lire"])}</span><span class="relire">{icone("replay")}{e(t["relire"])}</span>'
-            f'<span class="pilule" aria-hidden="true"><img src="{A}/img/{v}-avatar.webp" width="126" height="126" alt="" loading="lazy" decoding="async"><span class="barres">{barres}</span></span></button></figure>')
+            f'<span class="pilule" aria-hidden="true"><img src="{A}/img/{v}-avatar.webp" width="126" height="126" alt="" loading="lazy"><span class="barres">{barres}</span></span></button></figure>')
 
 
 ONDES = ["M0 60V34C30 35 134 42 183 39C232 36 251 23 297 19C343 15 405 13 461 15C517 17 573 28 632 30C691 32 766 30 815 29C864 28 885 26 926 24C967 22 1011 16 1062 16C1113 16 1168 18 1231 21C1294 24 1405 34 1440 37V60z",
@@ -185,7 +185,7 @@ def faq(l):
     t = T[l]["faq"]; return f'<section class="faq"><div class="bloc"><h2>{e(t["titre"])}</h2><div class="questions">' + "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(r)}</p></details>' for i, (q, r) in enumerate(t["liste"])) + '</div></div></section>'
 def guides(l):
     t = T[l]["guides"]; img = dict(regles="villager", roles="white_rabbit", blog="cursed_jester")
-    return f'<section class="guides"><div class="bloc"><h2>{e(t["titre"])}</h2><div class="trois">' + "".join(f'<a href="{url(l, k)}"><img src="{A}/roles/{img[k]}.webp" width="720" height="720" alt="" loading="lazy" decoding="async"><b>{e(n)}</b><span>{e(p)}</span></a>' for k, n, p in t["liste"]) + '</div></div></section>'
+    return f'<section class="guides"><div class="bloc"><h2>{e(t["titre"])}</h2><div class="trois">' + "".join(f'<a href="{url(l, k)}"><img src="{A}/roles/{img[k]}.webp" width="720" height="720" alt="" loading="lazy"><b>{e(n)}</b><span>{e(p)}</span></a>' for k, n, p in t["liste"]) + '</div></div></section>'
 def histoire(l):
     t = T[l]["histoire"]
     return (f'<section class="histoire" id="studio"><div class="bloc"><figure class="film"><video muted loop playsinline preload="none" poster="/assets/nightclaw/halloween-2026/lolly-poster.webp" width="720" height="1280" aria-label="{e(T[l]["alt"]["dessin"])}" data-src="/assets/nightclaw/halloween-2026/lolly-drawing-necromancer-720.mp4"></video><button type="button" aria-label="{e(t["film"])}" data-lire="{e(t["film"])}" data-pause="{e(t["pause"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lire" d="M7 4.5v15l13-7.5z"/><path class="stop" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><figcaption>{e(t["dessin"])}</figcaption></figure>'
@@ -284,7 +284,7 @@ def article(cle):
 
 def blog(l):
     t = T[l]; b = BLOG[l]
-    return (f'<section class="maquette"><div class="bloc"><h1>{e(b["h1"])}</h1><p>{e(b["intro"])}</p><div class="trois">' + "".join(f'<a href="{url(l, "article:" + c)}"><img src="{A}/roles/{a["image"]}.webp" width="720" height="720" alt="" decoding="async"><b>{e(a["h1"].replace("|", " "))}</b><span>{e(a["court"])}</span></a>' for c, a in ARTICLES.items() if a["l"] == l) + '</div></div></section>', f'{b["h1"]} | {t["app"]}', b["intro"])
+    return (f'<section class="maquette"><div class="bloc"><h1>{e(b["h1"])}</h1><p>{e(b["intro"])}</p><div class="trois">' + "".join(f'<a href="{url(l, "article:" + c)}"><img src="{A}/roles/{a["image"]}.webp" width="720" height="720" alt=""><b>{e(a["h1"].replace("|", " "))}</b><span>{e(a["court"])}</span></a>' for c, a in ARTICLES.items() if a["l"] == l) + '</div></div></section>', f'{b["h1"]} | {t["app"]}', b["intro"])
 
 
 def contenu(l, c):
