@@ -124,15 +124,18 @@ def onde(i): return f'<svg class="onde" viewBox="0 0 1440 60" preserveAspectRati
 # Gouttes de sang sur tout le site (Lolly, 30 déc. 2026) : ses propres taches, relevées sur son calque (gouttes.json ; 0 à 3 pleines, 4 à 6 pâles)
 GOUTTES = json.load(open(f"{os.path.dirname(os.path.abspath(__file__))}/gouttes.json"))
 FORMES = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + "".join(f'<path id="g{i}" d="{d}"/>' for i, d in enumerate(GOUTTES)) + "</defs></svg>"
-# Un groupe = (forme, distance au bord en vw, décalage en px, taille : min px + vw, vitesse). Les pleines restent dans la marge, jamais derrière un texte
-GROUPES = (((4, -5, 0, 90, 9, .10), (0, .7, 118, 13, 2.6, .24), (2, 3.6, 78, 6, .6, .30)),
-           ((5, -3.5, 20, 70, 7, .08), (6, 3, 96, 44, 4, .14), (3, .5, -6, 12, 2.2, .26), (1, 3, 40, 6, .8, .32)),
-           ((6, -4, 0, 80, 8, .12), (1, 1.2, 104, 10, 1.7, .28)))
+# Un groupe = (forme, distance au bord en vw, décalage en px, taille : min px + vw, vitesse, rotation). Tailles très différentes, de la gouttelette à la très grande (Lolly).
+# Au centre (plus de 20 vw) : des pâles, qui passent derrière les textes. Les pleines restent dans la marge (les grosses à moitié hors de l'écran)
+GROUPES = (((4, -5, 0, 90, 9, .10, 0), (0, .7, 118, 13, 2.6, .24, 0), (2, 3.6, 78, 6, .6, .30, 0), (5, 44, 150, 40, 5, .15, 40), (6, 53, 236, 14, 1.6, .22, 90)),
+           ((3, -5, 30, 18, 6.5, .20, 20), (6, 2, 130, 30, 3, .14, 0), (1, 3, 10, 6, .8, .32, 0), (4, 30, 60, 130, 15, .07, 120), (5, 27, 40, 22, 2.4, .18, 0), (6, 62, 330, 34, 4, .13, 200)),
+           ((6, -9, -20, 150, 17, .06, 60), (1, 1.2, 104, 10, 1.7, .28, 0), (2, 3.4, 150, 5, .4, .34, 30), (5, 48, 210, 60, 8, .11, 150), (4, 41, 180, 12, 1.3, .2, 0)),
+           ((5, 1, 60, 46, 4, .13, 80), (0, -2.6, 170, 16, 4.6, .22, 140), (2, 2.6, 30, 7, .9, .3, 0), (6, 34, 250, 90, 10, .09, 20), (4, 58, 20, 24, 3, .17, 250)),
+           ((4, -3, 40, 60, 6, .12, 180), (3, .6, 10, 9, 1.4, .27, 0), (1, 2.8, 64, 12, 1, .3, 70), (5, 38, 300, 160, 18, .06, 10), (6, 33, 270, 18, 2, .2, 0)))
 def gouttes(n, depart):
     """n groupes, un tous les 560 px, à gauche puis à droite ; ce qui dépasse de la partie est coupé"""
     return '<div class="gouttes" aria-hidden="true">' + "".join(
-        f'<svg class="{"pale" if f > 3 else "pleine"}" data-v="{v}" viewBox="0 0 100 100" style="{"right" if (k + depart) % 2 else "left"}:{x}vw;top:{130 + k * 560 + y}px;width:calc({m}px + {w}vw)"><use href="#g{f}"/></svg>'
-        for k in range(n) for f, x, y, m, w, v in GROUPES[(k + depart) % 3]) + "</div>"
+        f'<svg class="{"pale" if f > 3 else "pleine"}" data-v="{v}" viewBox="0 0 100 100" style="{"right" if (k + depart) % 2 else "left"}:{x}vw;top:{130 + k * 560 + y}px;width:calc({m}px + {w}vw)"><use href="#g{f}"{f' transform="rotate({r} 50 50)"' if r else ""}/></svg>'
+        for k in range(n) for f, x, y, m, w, v, r in GROUPES[(k * 2 + depart) % 5]) + "</div>"
 def semer(corps):
     """Une couche de gouttes au fond de chaque partie, sauf celles dont le dessin en a déjà"""
     i = iter(range(99))
