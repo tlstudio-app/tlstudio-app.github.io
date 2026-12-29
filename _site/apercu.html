@@ -47,7 +47,7 @@ function etat(plan){tous("[data-d]").forEach(function(b){b.setAttribute("aria-pr
  tous("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",scene.classList.contains("tel")===(b.dataset.v==="tel"))})}
 // A new frame per page: the old one stays until the next is ready, and the browser's back button follows our hash only
 function montrer(nom,arrivee){var f=document.createElement("iframe"),vieux=cadre;f.title="Page du site";f.allow="autoplay";f.style.visibility=vieux?"hidden":"";
- f.addEventListener("load",function(){if(f!==cadre)return;f.style.visibility="";[].slice.call(scene.children).forEach(function(x){if(x!==f)x.remove()})});f.src="pages/"+nom+".html"+(arrivee?"#"+arrivee:"");cadre=f;scene.appendChild(f);etat(nom==="plan")}
+ f.addEventListener("load",function(){if(f!==cadre)return;f.style.visibility="";[].slice.call(scene.children).forEach(function(x){if(x!==f)x.remove()})});f.src=nom==="plan"?"pages/plan.html":"pages/page.html#"+nom+(arrivee?"&"+arrivee:"");cadre=f;scene.appendChild(f);etat(nom==="plan")}
 function lire(arrivee){var m=/^#([ab])-([a-z]{2}-[\w-]+)$/.exec(location.hash);if(location.hash==="#plan"&&document.getElementById("plan"))return montrer("plan");if(m){d=m[1];page=m[2]}montrer(d+"-"+page,arrivee)}
 function aller(h,arrivee){if(location.hash===h)return lire(arrivee);suite=arrivee;location.hash=h}
 var suite;addEventListener("hashchange",function(){var a=suite;suite=null;lire(a)});

@@ -33,13 +33,19 @@ def transformer(h, d):
     return re.sub(r'(["\s])/assets/', r"\1../assets/", h)
 
 
+# Un fichier par direction et par langue, que page.html ouvre à la demande : peu de fichiers à renvoyer à chaque retour
 utiles = set()
 for d in "ab":
     for l in LANGUES:
+        lot = {}
         for c in CLES:
             h = transformer(open(f"{RACINE}/_directions/{d}{url(l, c)}index.html").read(), d)
             utiles |= set(re.findall(r"\.\./(assets/[\w./-]+\.\w+)", h)) | {x + s for x in re.findall(r'data-voix="\.\./([^"]+)"', h) for s in (".mp3", ".json")}
-            open(f"{SORTIE}/pages/{d}-{nom(l, c)}.html", "w").write(h)
+            lot[f"{d}-{nom(l, c)}"] = h
+        json.dump(lot, open(f"{SORTIE}/pages/{d}-{l}.json", "w"), ensure_ascii=False)
+open(f"{SORTIE}/pages/page.html", "w").write('''<!doctype html><meta charset="utf-8"><title>Page</title><script>
+var n=location.hash.slice(1).split("&")[0];fetch(n.slice(0,4)+".json").then(function(r){return r.json()}).then(function(p){document.open();document.write(p[n]);document.close()})
+</script>''')
 utiles |= {f"assets/site/polices/{f}" for f in os.listdir(f"{RACINE}/assets/site/polices")}
 for u in sorted(utiles):
     os.makedirs(os.path.dirname(f"{SORTIE}/{u}"), exist_ok=True); shutil.copy(f"{RACINE}/{u}", f"{SORTIE}/{u}")

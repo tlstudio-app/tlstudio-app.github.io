@@ -13,15 +13,15 @@ serveur.listen(0, async () => {
   const ouvrir = async (w, h, hash = "") => {
     const c = await nav.newContext({ viewport: { width: w, height: h }, locale: "fr-FR" }), p = await c.newPage(); p.soucis = [];
     p.on("console", m => m.type() === "error" && p.soucis.push(m.text())); p.on("pageerror", x => p.soucis.push(x.message)); p.on("response", r => r.status() > 399 && p.soucis.push(r.url()));
-    await p.goto(base + hash); await p.waitForTimeout(500); return p;
+    await p.goto(base + hash); await p.waitForTimeout(900); return p;
   };
   const cadre = p => p.frames().find(f => f !== p.mainFrame() && f.url().includes("/pages/"));
-  const attendre = async (p, nom) => { for (let i = 0; i < 40; i++) { const f = p.frames().filter(f => f !== p.mainFrame()); if (f.length === 1 && f[0].url().includes(`/pages/${nom}`)) { await f[0].waitForLoadState(); return f[0]; } await p.waitForTimeout(100); } return cadre(p); };
-  const aller = async (p, nom, quoi) => { const f = await attendre(p, nom); noter(f && f.url().includes(`/pages/${nom}`), quoi, f && f.url()); return f; };
+  const attendre = async (p, nom) => { for (let i = 0; i < 40; i++) { const f = p.frames().filter(f => f !== p.mainFrame()); if (f.length === 1 && f[0].url().match(new RegExp(nom === "plan" ? "/plan.html" : `#${nom}`))) { try { await f[0].waitForSelector("h1", { timeout: 5000 }); await f[0].waitForLoadState(); } catch (x) {} return f[0]; } await p.waitForTimeout(100); } return cadre(p); };
+  const aller = async (p, nom, quoi) => { const f = await attendre(p, nom); noter(f && f.url().match(new RegExp(nom === "plan" ? "/plan.html" : `#${nom}`)), quoi, f && f.url()); return f; };
 
   // Every link of every page leads to an existing page
-  const pages = fs.readdirSync(dossier + "/pages"); let casses = [];
-  for (const n of pages) { const h = fs.readFileSync(`${dossier}/pages/${n}`, "utf8"); for (const m of h.matchAll(/(?:href=|, )"([^":#]+\.html)"/g)) if (!pages.includes(m[1])) casses.push(n + " -> " + m[1]); for (const m of h.matchAll(/"\.\.\/([^"?\s]+\.\w+)/g)) if (!fs.existsSync(`${dossier}/${m[1]}`)) casses.push(n + " -> " + m[1]); if (/(href|src)="\/[^/]/.test(h)) casses.push(n + " : adresse absolue"); }
+  const lots = Object.assign({}, ...fs.readdirSync(dossier + "/pages").filter(n => n.endsWith(".json")).map(n => JSON.parse(fs.readFileSync(`${dossier}/pages/${n}`, "utf8")))), pages = Object.keys(lots); let casses = [];
+  for (const n of pages) { const h = lots[n]; for (const m of h.matchAll(/(?:href=|, )"([^":#]+)\.html"/g)) if (!lots[m[1]]) casses.push(n + " -> " + m[1]); for (const m of h.matchAll(/"\.\.\/([^"?\s]+\.\w+)/g)) if (!fs.existsSync(`${dossier}/${m[1]}`)) casses.push(n + " -> " + m[1]); if (/(href|src)="\/[^/]/.test(h)) casses.push(n + " : adresse absolue"); }
   noter(!casses.length, `liens et fichiers des ${pages.length} pages`, casses.slice(0, 5).join(" | "));
 
   await Promise.all([["ordinateur", 1440, 900], ["tablette", 820, 1100], ["téléphone", 390, 800]].flatMap(x => ["a", "b"].map(d => [...x, d])).map(async ([taille, w, h, d]) => {

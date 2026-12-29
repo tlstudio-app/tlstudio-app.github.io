@@ -38,6 +38,6 @@ Contenu dans le HTML (pas ajouté par JavaScript), un titre et une description u
 - `_site/` = la source. `python3 _site/construire.py` écrit les pages HTML ; ne pas modifier une page construite à la main.
   - `_site/textes.py` : les textes des 3 langues. `_site/roles.json` : noms et descriptions, tirés de l'app (`python3 _site/importer_app.py`).
   - `_site/images.py` : images, polices et voix allégées dans `assets/site/`, depuis l'app et le Drive. Couleurs jamais retouchées (Display P3 converti en sRGB par le profil).
-- `python3 _site/apercu.py <dossier> [plan.html]` (barre : `_site/apercu.html`) fabrique l'aperçu navigable de Lolly **à partir des pages construites**. Un seul artefact privé, toujours le même lien, mis à jour à chaque retour.
+- `python3 _site/apercu.py <dossier> [plan.html]` (barre : `_site/apercu.html`) fabrique l'aperçu navigable de Lolly **à partir des pages construites**. Un seul artefact privé, toujours le même lien, mis à jour à chaque retour (son lien est noté dans le plan des pages, dépôt privé).
 - Avant de donner l'aperçu : `node _site/tester.js <dossier>` (navigation, langues, mobile, ordinateur), puis regarder les images.
 - Étape 1 (29 déc. 2026) : deux directions d'accueil dans `_directions/a/` et `_directions/b/` (noindex). L'accueil en ligne `index.html` n'est pas touché. Une fois la direction choisie : supprimer `_directions/`, construire à la racine, reprendre de l'ancien accueil la balise `google-site-verification` et les statistiques PostHog, mettre à jour `sitemap.xml`.
