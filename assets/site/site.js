@@ -52,9 +52,16 @@
   });
 
   // Role gallery
+  // Steps: one step per click; an arrow is off when there is nothing left on its side
+  tous(".glisse").forEach(function (g) {
+    var ol = g.firstElementChild, bts = tous("button", g);
+    function etat() { bts[0].disabled = ol.scrollLeft < 8; bts[1].disabled = ol.scrollLeft > ol.scrollWidth - ol.clientWidth - 8; }
+    bts.forEach(function (bt) { bt.addEventListener("click", function () { ol.scrollBy({ left: bt.dataset.sens * (ol.children[1].offsetLeft - ol.children[0].offsetLeft), behavior: calme ? "auto" : "smooth" }); }); });
+    ol.addEventListener("scroll", etat, { passive: true }); addEventListener("resize", etat); etat();
+  });
   var defile = document.querySelector(".defile");
   if (defile) tous(".fleches button").forEach(function (bt) {
-    bt.addEventListener("click", function () { defile.scrollBy({ left: bt.dataset.sens * (defile.firstElementChild.offsetWidth + 20) * 2, behavior: calme ? "auto" : "smooth" }); });
+    bt.addEventListener("click", function () { defile.scrollBy({ left: bt.dataset.sens * (defile.firstElementChild.offsetWidth + 20) * (innerWidth > 760 ? 2 : 1), behavior: calme ? "auto" : "smooth" }); });
   });
 
   // Balance gauge: same weights and thresholds as the app
