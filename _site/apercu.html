@@ -59,7 +59,7 @@ tous("[data-v]").forEach(function(b){b.addEventListener("click",function(){scene
 tous("[data-essai]").forEach(function(b){b.addEventListener("click",function(){var e=b.dataset.essai;essai.open=false;if(e!=="retour")oublier();aller("#fr-accueil",e==="retour"?"entree":"entree&nav="+e)})});
 addEventListener("blur",function(){essai.open=false});
 // Lolly ne voyait pas le parallaxe : la barre dit en direct de combien les loups ont bougé
-setInterval(function(){var t="";try{var f=cadre.contentWindow,l=f.document.querySelector(".affiche .loups");if(l)t=f.matchMedia("(prefers-reduced-motion: reduce)").matches?" · animations réduites par l'ordinateur":" · loups : "+((/\((.*)\)/.exec(l.style.transform)||[0,"0,0"])[1].split(",").slice(0,2).map(function(x){return Math.round(parseFloat(x))+" px"}).join(" / "))}catch(x){t=" · ?"}document.getElementById("mesure").textContent=t},200);
+setInterval(function(){var t="";try{var f=cadre.contentWindow,l=f.document.querySelector(".affiche .loups");if(l)t=" · loups : "+((/\((.*)\)/.exec(l.style.transform)||[0,"0,0"])[1].split(",").slice(0,2).map(function(x){return Math.round(parseFloat(x))+" px"}).join(" / "))+(f.reduit?" · réglage « réduire les animations » actif":"")}catch(x){t=" · ?"}document.getElementById("mesure").textContent=t},200);
 lire();
 })();
 </script>

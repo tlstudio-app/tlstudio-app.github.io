@@ -15,7 +15,7 @@ ADRESSES = {url(l, c): nom(l, c) for l, c in PAGES}
 SITE = "https://tlstudio.app"
 
 # Ce que le vrai navigateur fait tout seul, et que l'aperçu doit simuler
-SIMULE = '''<script>(function(){var n=/nav=(\\w\\w)/.exec(location.hash);if(n){Object.defineProperty(navigator,"languages",{get:function(){return [n[1]]}})}
+SIMULE = '''<script>(function(){/* aperçu seulement : montrer les mouvements même si l'ordinateur demande de les réduire ; le vrai site respecte ce réglage */var mm=window.matchMedia.bind(window);window.reduit=mm("(prefers-reduced-motion: reduce)").matches;window.matchMedia=function(q){return /reduced-motion/.test(q)?mm(/reduce\\)/.test(q)?"not all":"all"):mm(q)};var n=/nav=(\\w\\w)/.exec(location.hash);if(n){Object.defineProperty(navigator,"languages",{get:function(){return [n[1]]}})}
 document.addEventListener("click",function(x){var a=x.target.closest&&x.target.closest("a[data-page]");if(!a||a.getAttribute("href").indexOf(".html")<0)return;x.preventDefault();parent.postMessage({page:a.getAttribute("href").replace(".html","")},"*")})})()</script>'''
 
 

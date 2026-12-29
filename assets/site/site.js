@@ -128,14 +128,15 @@
   var affiche = document.querySelector(".affiche");
   if (affiche && !calme) {
     // layer: [share of the scroll it holds back, slide with the mouse in % of the width]
-    var plans = { ciel: [0.5, 0], lune: [0.72, 5.5], loups: [0.52, 3], taches: [0.2, -4] }, but = [0, 0], ici = [0, 0], anime = false;
-    var dessiner = function () {
-      ici = ici.map(function (v, i) { return v + (but[i] - v) * 0.1; });
+    var plans = { ciel: [0.5, 0], lune: [0.72, 5.5], loups: [0.52, 3], taches: [0.2, -4] }, but = [0, 0], ici = [0, 0], anime = false, dernier = 0;
+    var dessiner = function (net) {
+      ici = ici.map(function (v, i) { return v + (but[i] - v) * (net === true ? 1 : 0.1); });
       var y = Math.min(affiche.offsetHeight, Math.max(0, -affiche.getBoundingClientRect().top)), vw = innerWidth / 100;
       for (var n in plans) affiche.querySelector("." + n).style.transform = "translate3d(" + (ici[0] * plans[n][1] * vw).toFixed(1) + "px," + (y * plans[n][0] + ici[1] * plans[n][1] * vw / 2).toFixed(1) + "px,0)";
-      anime = Math.abs(but[0] - ici[0]) + Math.abs(but[1] - ici[1]) > 0.002; if (anime) requestAnimationFrame(dessiner);
+      anime = Math.abs(but[0] - ici[0]) + Math.abs(but[1] - ici[1]) > 0.002; if (anime) { dernier = Date.now(); requestAnimationFrame(dessiner); }
     };
-    var relancer = function () { if (!anime) { anime = true; requestAnimationFrame(dessiner); } };
+    // Draws at once if the browser has paused animation frames (it can, inside an embedded page)
+    var relancer = function () { if (!anime) { anime = true; dernier = Date.now(); requestAnimationFrame(dessiner); } else if (Date.now() - dernier > 150) dessiner(true); };
     addEventListener("scroll", relancer, { passive: true }); dessiner();
     affiche.addEventListener("pointermove", function (x) { if (x.pointerType === "touch") return; but = [x.clientX / innerWidth * 2 - 1, x.clientY / innerHeight * 2 - 1]; relancer(); });
     affiche.addEventListener("pointerleave", function () { but = [0, 0]; relancer(); });
