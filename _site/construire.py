@@ -59,6 +59,7 @@ def voix(l, v):
 
 ONDES = ["M0 60V34C30 35 134 42 183 39C232 36 251 23 297 19C343 15 405 13 461 15C517 17 573 28 632 30C691 32 766 30 815 29C864 28 885 26 926 24C967 22 1011 16 1062 16C1113 16 1168 18 1231 21C1294 24 1405 34 1440 37V60z",
          "M0 60V16C23 19 86 33 140 33C194 33 264 13 325 14C386 15 453 38 504 40C555 42 583 32 630 29C677 26 730 22 787 22C844 22 914 31 974 31C1034 31 1084 23 1144 21C1204 19 1285 18 1334 20C1383 22 1422 33 1440 36V60z"]
+def icone(n): return open(f"{ICI}/icones/{n}.svg").read().strip().replace("<svg ", f'<svg class="i-{n}" aria-hidden="true" ', 1)   # joueurs : dessinée par Lolly ; les autres viennent de l'app
 def onde(i): return f'<svg class="onde" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="{ONDES[i % 2]}"/></svg>'
 def tache(css): return f'<svg class="tache" style="{css}" viewBox="0 0 100 100" aria-hidden="true"><path d="M43 3C62 0 72 9 86 17C99 25 100 43 95 60C89 79 74 96 55 97C35 99 24 90 13 80C1 69-1 52 5 36C11 18 24 6 43 3z"/></svg>'
 
@@ -150,7 +151,7 @@ def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"][:3], 1))
     a, b = t["slogan"]
-    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:760px) 270vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1><small>{e(t["h1"])}</small>{deux(a)}<br>{deux(b, True)}</h1><p>{e(t["intro"])}</p>{badges(l)}<p class="offre">{e(t["offre"])}</p></div></section>
+    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:760px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1><small>{e(t["h1"])}</small>{deux(a)}<br>{deux(b, True)}</h1><p>{e(t["intro"])}</p>{badges(l)}<p class="offre">{e(t["offre"])}</p></div></section>
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
 <section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre"])}<ol class="pas">{pas}</ol></div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
@@ -159,7 +160,7 @@ def accueil(l):
 <div class="defile" tabindex="0" role="region" aria-label="{e(r_["alpha"])}">{"".join(f'<a class="portrait" href="{url(l, "role:" + r["id"])}"><img src="{A}/roles/{r["id"]}.webp" width="720" height="720" alt="" loading="lazy" decoding="async"><b>{e(nom(r, l))}</b><span>{e(r[l]["court"])}</span></a>' for r in alpha)}</div>
 <div class="bloc suite"><p><b>{e(r_["alpha"])}</b> {e(r_["alpha_p"])}</p><div class="fleches"><button type="button" data-sens="-1" aria-label="{e(r_["retour"])}">‹</button><button type="button" data-sens="1" aria-label="{e(r_["defiler"])}">›</button></div></div>
 <div class="bloc base"><p><b>{e(r_["base"])}</b> {e(r_["base_p"])}</p><ul>{"".join(f'<li><a href="{url(l, "role:" + r["id"])}"><img src="{A}/roles/{r["id"]}-360.webp" width="360" height="360" alt="" loading="lazy" decoding="async">{e(nom(r, l))}</a></li>' for r in base)}</ul><a class="bouton" href="{url(l, "roles")}">{e(r_["tous"])}</a></div></section>
-<section class="partout"><div class="bloc">{h2(t["partout"]["titre"])}<dl>{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in t["partout"]["points"])}</dl></div></section>
+<section class="partout"><div class="bloc">{h2(t["partout"]["titre"])}<dl>{"".join(f'<div><dt><i class="rond">{icone(i)}</i>{e(a)}</dt><dd>{e(b)}</dd></div>' for i, (a, b) in zip(("joueurs", "mobile", "no_wifi", "replay"), t["partout"]["points"]))}</dl></div></section>
 {faq(l)}{guides(l)}{histoire(l)}
 <section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}<p class="offre">{e(t["offre_court"])}</p></div></section>'''
 

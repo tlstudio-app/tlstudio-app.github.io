@@ -1,12 +1,12 @@
 /* Une nuit au village. La page suit une partie, de la nuit au jour, puis la nuit revient. */
 body{background:#170508;color:var(--creme);color-scheme:dark}
 .langues,.menu{background:#040404a6}.menu{border-radius:24px;padding:0 8px}.langues a[aria-current]{background:var(--creme);color:var(--noir)}
-/* Entête : le titre est posé sur l'image, à gauche ; l'image est agrandie pour que les deux loups remplissent la droite */
-.affiche{min-height:min(100svh,1200px);display:flex;align-items:center;background:#030303;overflow:hidden}
-.affiche .decor{position:absolute;left:-7vw;top:-10vw;width:150vw;max-width:none;height:auto;aspect-ratio:2}
+/* Entête : le titre est posé sur l'image, à gauche ; l'image est agrandie pour que les deux loups remplissent la droite.
+   Dans l'image, la lune commence à .0975 de la largeur et le chemin finit à .405 : la taille suit la hauteur de l'écran pour que tout le chemin se voie sans descendre */
+.affiche{--h:min(100svh,1200px);--w:max(118vw,min(150vw,3.25*(var(--h) - 44px)));min-height:var(--h);display:flex;align-items:center;background:#030303;overflow:hidden}
+.affiche .decor{position:absolute;left:min(0px,74vw - .54*var(--w));top:calc(min(72px,var(--h) - 24px - .3075*var(--w)) - .0975*var(--w));width:var(--w);max-width:none;height:auto;aspect-ratio:2}
 .fin .decor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .affiche::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#070304d9,#070304b8 32%,#07030400 54%)}
-@media(min-width:1700px){.affiche .decor{top:-12vw}}
 .affiche .bloc{z-index:2;padding-block:120px 70px}
 .affiche h1{font-size:min(5.5vw,11svh,5.8rem);line-height:.98}
 .affiche h1 small{display:block;font:700 clamp(1.05rem,.95rem + .5vw,1.4rem)/1.35 "B612",sans-serif;margin-bottom:18px;color:var(--beige)}
@@ -46,16 +46,17 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .a .partout h2,.a .faq h2{--w:min(34vw,480px)}.a .partout{background:#1c2d37;padding:clamp(56px,8vw,110px) 0}
 .a dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px)}.a .partout .bloc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(28px,5vw,80px)}
 .a dt{font:400 1.5rem/1.15 var(--titre);margin-bottom:8px}
+.rond{display:grid;place-items:center;width:56px;height:56px;margin-bottom:14px;border-radius:50%;background:var(--sang);color:var(--creme)}.rond svg{width:30px;height:30px}.rond .i-joueurs{width:42px;height:42px}
 .a .faq{background:#fbe3b8;color:var(--encre);padding:clamp(56px,8vw,110px) 0}.a .faq .bloc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(28px,5vw,80px);align-items:start}
 .a .guides{background:#170508;padding:clamp(56px,8vw,110px) 0 0}.a .histoire{background:#170508;padding:clamp(64px,9vw,130px) 0}
 .fin{text-align:center;background:#170508;overflow:hidden}.fin .decor{object-position:50% 30%;opacity:.55}.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(#170508,#17050866 40%,#040404)}
 .fin .bloc{z-index:1;padding-block:clamp(90px,13vw,190px)}.a .fin h2{font-size:min(5.6rem,calc(80vw/(var(--n,14)*.69)))}.fin .badges{justify-content:center}.fin .offre{margin-inline:auto}
 .a .maquette{background:linear-gradient(#240009,#1c2d37)}
 @media(max-width:1000px){.portrait{aspect-ratio:3/5}.portrait img{height:62%}.base ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:761px) and (max-width:1000px){.affiche{min-height:0}.affiche .decor{width:150vw;left:-24vw;top:-7vw}.affiche::before{display:none}.affiche .bloc{padding-block:50vw 60px}.affiche h1{font-size:7.4vw}}
+@media(min-width:761px) and (max-width:1000px){.affiche{min-height:0}.affiche .decor{width:150vw;left:-24vw;top:-7vw}.affiche::before{display:none}.affiche .bloc{padding-block:54vw 60px}.affiche h1{font-size:7.4vw}}
 @media(max-width:760px){
- .affiche{min-height:0}.affiche .decor{width:270vw;left:-95.800vw;top:-3vw}.affiche::before{display:none}
- .affiche .bloc{padding-block:91vw 44px}.affiche h1{font-size:clamp(2rem,10.400vw,3.8rem)}.affiche h1 small{margin-bottom:12px}.affiche .bloc>p{margin-top:18px;font-size:1rem}.affiche .badges{margin-top:20px}
+ .affiche{min-height:0}.affiche .decor{width:230vw;left:-74vw;top:-1vw}.affiche::before{display:none}
+ .affiche .bloc{padding-block:94vw 44px}.affiche h1{font-size:clamp(2rem,10.400vw,3.8rem)}.affiche h1 small{margin-bottom:12px}.affiche .bloc>p{margin-top:18px;font-size:1rem}.affiche .badges{margin-top:20px}
  .menu{background:none;padding:0}.a .partout h2,.a .faq h2{--w:88vw}
  .a .narrateur .bloc,.cycle .bloc,.tete,.a .partout .bloc,.a .faq .bloc{grid-template-columns:minmax(0,1fr)}
  .duo{gap:12px}.duo .voix-nyx{margin-top:24px}.duo .voix-mora{margin-bottom:24px}.voix{border-radius:20px}.voix button{width:calc(100% - 20px);bottom:10px;gap:8px;padding-right:10px}.voix figcaption{bottom:74px}.voix figcaption span{display:block;font-size:.85rem;padding:0 8px}.barres i{width:2px}
