@@ -22,13 +22,14 @@ details{position:relative}summary{list-style:none;font-weight:700;min-height:44p
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#170508}
 .tel iframe{inset:auto;width:390px;height:min(800px,calc(100% - 28px));border-radius:34px;outline:9px solid #000}
 .court{display:none}
-@media(max-width:860px){.vue,.note,.long{display:none}.court{display:inline}.barre{padding:4px 10px;gap:4px;justify-content:space-between}.barre button,summary{padding:0 13px}}
+@media(max-width:1240px){.note,.long{display:none}}
+@media(max-width:860px){.vue{display:none}.court{display:inline}.barre{padding:4px 10px;gap:4px;justify-content:space-between}.barre button,summary{padding:0 13px}}
 </style>
 </head>
 <body>
 <nav class="barre" aria-label="Aperçu">
 <span class="note">Aperçu privé, rien n'est en ligne</span>
-<div class="groupe" role="group" aria-label="Direction"><button type="button" data-d="a">A<span class="long"> : Une nuit au village</span></button><button type="button" data-d="b">B<span class="long"> : La boîte de jeu</span></button></div>
+<div class="groupe" role="group" aria-label="Direction"><button type="button" data-d="a">A<span class="long"> : Une nuit au village</span></button><button type="button" data-d="b">B<span class="long"> : La boîte de jeu</span></button><button type="button" data-d="c">C<span class="long"> : La nuit, étape par étape</span></button></div>
 <button type="button" id="plan">Plan<span class="long"> des pages</span></button>
 <div class="groupe vue" role="group" aria-label="Taille"><button type="button" data-v="">Ordinateur</button><button type="button" data-v="tel">Téléphone</button></div>
 <details><summary>Essayer<span class="long">&nbsp;les langues</span></summary><div class="menu">
@@ -40,7 +41,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#170
 <main class="scene"></main>
 <script>
 (function(){
-var scene=document.querySelector(".scene"),cadre,d="a",page="fr-accueil",essai=document.querySelector("details");
+var scene=document.querySelector(".scene"),cadre,d="c",page="fr-accueil",essai=document.querySelector("details");
 var tous=function(s){return [].slice.call(document.querySelectorAll(s))};
 var oublier=function(){try{localStorage.removeItem("lang");localStorage.removeItem("bandeau")}catch(x){}};
 function etat(plan){tous("[data-d]").forEach(function(b){b.setAttribute("aria-pressed",!plan&&b.dataset.d===d)});var p=document.getElementById("plan");if(p)p.setAttribute("aria-pressed",!!plan);
@@ -48,7 +49,7 @@ function etat(plan){tous("[data-d]").forEach(function(b){b.setAttribute("aria-pr
 // A new frame per page: the old one stays until the next is ready, and the browser's back button follows our hash only
 function montrer(nom,arrivee){var f=document.createElement("iframe"),vieux=cadre;f.title="Page du site";f.allow="autoplay";f.style.visibility=vieux?"hidden":"";
  f.addEventListener("load",function(){if(f!==cadre)return;f.style.visibility="";[].slice.call(scene.children).forEach(function(x){if(x!==f)x.remove()})});f.src=nom==="plan"?"pages/plan.html":"pages/page.html#"+nom+(arrivee?"&"+arrivee:"");cadre=f;scene.appendChild(f);etat(nom==="plan")}
-function lire(arrivee){var m=/^#([ab])-([a-z]{2}-[\w-]+)$/.exec(location.hash);if(location.hash==="#plan"&&document.getElementById("plan"))return montrer("plan");if(m){d=m[1];page=m[2]}montrer(d+"-"+page,arrivee)}
+function lire(arrivee){var m=/^#([abc])-([a-z]{2}-[\w-]+)$/.exec(location.hash);if(location.hash==="#plan"&&document.getElementById("plan"))return montrer("plan");if(m){d=m[1];page=m[2]}montrer(d+"-"+page,arrivee)}
 function aller(h,arrivee){if(location.hash===h)return lire(arrivee);suite=arrivee;location.hash=h}
 var suite;addEventListener("hashchange",function(){var a=suite;suite=null;lire(a)});
 addEventListener("message",function(x){if(!cadre||x.source!==cadre.contentWindow||!x.data||!/^[a-z]{2}-[\w-]+$/.test(x.data.page||""))return;aller("#"+d+"-"+x.data.page)});

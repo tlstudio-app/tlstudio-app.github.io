@@ -35,7 +35,7 @@ def transformer(h, d):
 
 # Un fichier par direction et par langue, que page.html ouvre à la demande : peu de fichiers à renvoyer à chaque retour
 utiles = set()
-for d in "ab":
+for d in "abc":
     for l in LANGUES:
         lot = {}
         for c in CLES:

@@ -99,16 +99,16 @@ def page(l, cle, d, corps, ttl, desc, precharge="", ld=None, noindex=True):
 {'<meta name="robots" content="noindex">' if noindex else ''}
 <link rel="canonical" href="{u}">
 {alt}
-<meta name="theme-color" content="{dict(a="#170508", b="#fbdba3")[d]}">
+<meta name="theme-color" content="{dict(b="#fbdba3").get(d, "#170508")}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(T[l]["app"])}"><meta property="og:locale" content="{loc}"><meta property="og:url" content="{u}">
 <meta property="og:title" content="{e(ttl)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}{A}/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{A}/polices/bowlby-sc.woff2" as="font" type="font/woff2" crossorigin>
-{precharge}<link rel="stylesheet" href="{A}/commun.css?v={VERSION}"><link rel="stylesheet" href="{A}/{d}.css?v={VERSION}">
+{precharge}<link rel="stylesheet" href="{A}/commun.css?v={VERSION}">{"".join(f'<link rel="stylesheet" href="{A}/{x}.css?v={VERSION}">' for x in dict(c="ac").get(d, d))}
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 </head>
-<body class="{d} p-{cle.split(":")[0]}">
+<body class="{"a c" if d == "c" else d} p-{cle.split(":")[0]}">
 {entete(l, cle, d)}
 <main id="contenu">
 {corps}
@@ -161,6 +161,15 @@ def accueil_a(l):
 <section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}<p class="offre">{e(t["offre_court"])}</p></div></section>'''
 
 
+# ───────── Direction C : la direction A, où la nuit raconte la partie étape par étape (idée de Lolly, 29 déc. 2026)
+def accueil_c(l):
+    t = T[l]; et = t["etapes"]; h = accueil_a(l)
+    pas = "".join(f'<li><div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div>{ecran(k, l)}</li>' for i, (k, a, b) in enumerate(et["liste"][:3], 1))
+    debut, reste = h.split('<section class="nuit">'); _, reste = reste.split('<img class="village"', 1)
+    nuit = f'<section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre_c"])}<ol class="pas">{pas}</ol></div>'
+    return (debut + nuit + '<img class="village"' + reste).replace(f'<div>{h2(t["jour"]["titre"])}', f'<div><i class="num">4</i>{h2(t["jour"]["titre"])}')
+
+
 # ───────── Direction B : « La boîte de jeu »
 def accueil_b(l):
     t = T[l]; par = {r["id"]: r for r in ROLES}; r_ = t["roles"]; pi = t["pioche"]
@@ -195,13 +204,13 @@ def maquette(l, cle):
 CLES = ["accueil", "regles", "roles", "blog"] + ["role:" + r["id"] for r in ROLES]
 if __name__ == "__main__":
     shutil.rmtree(f"{RACINE}/_directions", ignore_errors=True); n = 0
-    for d in "ab":
+    for d in "abc":
         for l in LANGUES:
             for c in CLES:
                 if c == "accueil":
                     s = T[l]["seo"]
-                    pre = (f'<link rel="preload" as="image" type="image/webp" media="(max-width:760px)" imagesrcset="{A}/img/nuit-mobile-640.webp 640w, {A}/img/nuit-mobile-1080.webp 1080w" imagesizes="100vw">\n' if d == "a" else "")
-                    h = page(l, c, d, (accueil_a if d == "a" else accueil_b)(l), s["titre"], s["desc"], pre, donnees(l))
+                    pre = (f'<link rel="preload" as="image" type="image/webp" media="(max-width:760px)" imagesrcset="{A}/img/nuit-mobile-640.webp 640w, {A}/img/nuit-mobile-1080.webp 1080w" imagesizes="100vw">\n' if d != "b" else "")
+                    h = page(l, c, d, dict(a=accueil_a, b=accueil_b, c=accueil_c)[d](l), s["titre"], s["desc"], pre, donnees(l))
                 else:
                     corps, ttl, desc = maquette(l, c); h = page(l, c, d, corps, ttl, desc)
                 p = f"{RACINE}/_directions/{d}{url(l, c)}index.html"; os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(h); n += 1

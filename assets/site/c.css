@@ -1,0 +1,16 @@
+/* Direction C : la direction A, avec la partie racontée étape par étape au-dessus du village */
+.c .nuit .bloc{display:block;padding-bottom:0}.c .nuit h2{font-size:min(4.6rem,calc(62vw/(var(--n,11)*.69)))}
+.c .cycle>.nuit{padding-top:clamp(110px,9vw,140px);padding-bottom:clamp(90px,9vw,140px)}
+.c .nuit .village{height:clamp(300px,50vw,800px)}
+.pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4.5vw,72px);margin-top:clamp(36px,4vw,60px)}
+.pas li{display:flex;flex-direction:column;justify-content:space-between;gap:44px}.pas .ecran{width:min(100%,280px);margin-inline:auto}
+.pas li:nth-child(1) .ecran{transform:rotate(-4deg)}.pas li:nth-child(2) .ecran{transform:translateY(26px) rotate(3deg)}.pas li:nth-child(3) .ecran{transform:rotate(-2.5deg)}
+.pas b{display:block;font:400 1.45rem/1.12 var(--titre);margin:14px 0 8px}
+.num{display:grid;place-items:center;width:52px;height:52px;font:400 1.5rem/1 "Bowlby One",var(--titre);color:var(--creme);background:var(--sang);clip-path:path("M22 1.500C32 0 37.500 4.700 44.700 8.800C51.500 13 52 22.400 49.400 31.200C46.300 41 38.500 50 28.600 50.400C18.200 51.500 12.500 46.800 6.800 41.600C.5 36-.5 27 2.600 18.700C5.700 9.400 12.500 3 22 1.500z")}
+.c .jour h2{margin-top:16px}
+@media(max-width:760px){
+ .c .nuit h2{font-size:min(3.2rem,calc(76vw/(var(--n,11)*.69)))}
+ .pas{grid-template-columns:minmax(0,1fr);gap:34px}.pas li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}.pas li:last-child{align-items:start}
+ .pas li:nth-child(2) .ecran{transform:rotate(3deg)}.pas b{font-size:1.25rem}.pas p{font-size:.95rem}
+ .c .cycle>.nuit{padding-top:130px;padding-bottom:110px}.c .nuit .village{height:220px}
+}
