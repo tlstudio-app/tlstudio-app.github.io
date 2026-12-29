@@ -154,7 +154,7 @@ def entete(l, page):
 
 # Le nom du jeu en très grand, pour finir chaque page (Lolly, 29 déc. 2026). Le nombre = la largeur de la ligne dans la police (en em) : chaque ligne remplit la largeur.
 ENSEIGNE = dict(fr=(("LOUP GAROU", 7.227), ("NIGHT CLAW", 7.043)), en=(("WEREWOLF", 6.155), ("NIGHT CLAW", 7.043)), es=(("HOMBRE LOBO", 8.137), ("NIGHT CLAW", 7.043)))
-def enseigne(l): return '<div class="enseigne" aria-hidden="true">' + "".join(f'<span style="--em:{n}">{x}</span>' for x, n in ENSEIGNE[l]) + "</div>"
+def enseigne(l): return '<div class="enseigne" aria-hidden="true">' + "".join(f'<span style="--em:{n}">{"".join(c if c == " " else f"<i>{c}</i>" for c in x)}</span>' for x, n in ENSEIGNE[l]) + "</div>"
 
 
 def flash(l): return f'<aside class="flash"><img src="/assets/icon.webp" width="48" height="48" alt=""><p>{e(T[l]["qr"][0])}</p><img class="qr" src="{A}/img/qr-app.svg" width="104" height="104" alt="{e(T[l]["qr"][1])}"></aside>'
@@ -165,7 +165,7 @@ def pied(l):
     return (f'<footer class="pied"><div class="rideau"><div class="bloc"><div><b>{e(p["jeu"])}</b>' + "".join(f'<a href="{url(l, k)}">{e(m[k])}</a>' for k in ("regles", "roles", "blog")) + '<a href="/nightclaw/halloween-2026/">' + e(p["halloween"]) + '</a></div>'
             f'<div><b>{e(p["suivre"])}</b>' + "".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in t["reseaux"]) + '</div>'
             f'<div><b>{e(p["studio"])}</b><a href="mailto:contact@tlstudio.app">contact@tlstudio.app</a><a href="/nightclaw/privacy/">{e(p["privacy"])}</a><a href="/nightclaw/terms/">{e(p["terms"])}</a></div>'
-            f'<p>© 2026 T&amp;L Studio. {e(p["independant"])}</p></div>{onde(0)}</div>{enseigne(l)}</footer>')
+            f'<p>© 2026 T&amp;L Studio</p></div>{onde(0)}</div>{enseigne(l)}</footer>')
 
 
 def page(l, cle, corps, ttl, desc, ld=None):

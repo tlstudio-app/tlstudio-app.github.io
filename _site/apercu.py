@@ -51,6 +51,8 @@ utiles |= {f"assets/site/{u}" for c in ("commun", "accueil") for u in re.findall
 utiles |= {f"assets/site/polices/{f}" for f in os.listdir(f"{RACINE}/assets/site/polices")}
 for u in sorted(utiles):
     os.makedirs(os.path.dirname(f"{SORTIE}/{u}"), exist_ok=True); shutil.copy(f"{RACINE}/{u}", f"{SORTIE}/{u}")
+    if u.endswith(".css"):  # même chose que SIMULE pour les règles CSS : l'aperçu montre tous les mouvements
+        c = open(f"{SORTIE}/{u}").read().replace("(prefers-reduced-motion:reduce)", "not all").replace("(prefers-reduced-motion:no-preference)", "all"); open(f"{SORTIE}/{u}", "w").write(c)
 if PLAN: open(f"{SORTIE}/pages/plan.html", "w").write(open(PLAN).read())
 # Toute la chaîne porte l'empreinte du contenu (page.html, puis le .json, puis CSS et JS) : rien d'ancien ne reste affiché. L'heure est écrite dans la barre pour que Lolly dise ce qu'elle voit.
 empreinte = hashlib.md5(b"".join(open(f"{SORTIE}/pages/{f}", "rb").read() for f in sorted(os.listdir(f"{SORTIE}/pages")))).hexdigest()[:8]
