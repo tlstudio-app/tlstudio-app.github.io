@@ -2,6 +2,7 @@
 Écrit les pages à la racine du dépôt et sitemap.xml. Une page qui n'est pas dans FINIES reste en noindex et hors du sitemap."""
 import datetime, html, json, os, re, shutil, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI); sys.path.insert(0, ICI)
+from PIL import Image
 from textes import T, APP_STORE, PLAY
 ROLES = json.load(open(f"{ICI}/roles.json")); SITE = "https://tlstudio.app"; LANGUES = ("fr", "en", "es")
 
@@ -42,7 +43,7 @@ def badges(l, cls=""):
 
 
 def ecran(k, l, cls="", lazy=True):
-    return f'<img class="ecran {cls}" src="{A}/ecrans/{k}-{l}.webp" width="560" height="{1212 if (k, l) == ("carte", "fr") else 1218}" alt="{e(T[l]["alt"][k])}"{" loading=lazy" if lazy else ""} decoding="async">'
+    return f'<img class="ecran {cls}" src="{A}/ecrans/{k}-{l}.webp" width="560" height="{Image.open(f"{RACINE}{A}/ecrans/{k}-{l}.webp").height}" alt="{e(T[l]["alt"][k])}"{" loading=lazy" if lazy else ""} decoding="async">'
 
 
 def carte(r, l):
@@ -149,13 +150,13 @@ def deux(s, sur=False):
 
 def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
-    pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"][:3], 1))
+    pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"], 1))
     a, b = t["slogan"]
     return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:760px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1><small>{e(t["h1"])}</small>{deux(a)}<br>{deux(b, True)}</h1><p>{e(t["intro"])}</p>{badges(l)}<p class="offre">{e(t["offre"])}</p></div></section>
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
 <section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre"])}<ol class="pas">{pas}</ol></div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
-<section class="jour">{onde(0)}<img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy">{tache("width:300px;right:-120px;bottom:12%;opacity:.25")}<div class="bloc"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div><div><i class="num">4</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
+<section class="jour">{onde(0)}<img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy">{tache("width:300px;right:-120px;bottom:12%;opacity:.25")}<div class="bloc"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
 <section class="galerie">{onde(1)}<div class="bloc"><div class="tete">{h2(r_["titre"])}<p>{e(r_["p"])}</p></div></div>
 <div class="defile" tabindex="0" role="region" aria-label="{e(r_["alpha"])}">{"".join(f'<a class="portrait" href="{url(l, "role:" + r["id"])}"><img src="{A}/roles/{r["id"]}.webp" width="720" height="720" alt="" loading="lazy" decoding="async"><b>{e(nom(r, l))}</b><span>{e(r[l]["court"])}</span></a>' for r in alpha)}</div>
 <div class="bloc suite"><p><b>{e(r_["alpha"])}</b> {e(r_["alpha_p"])}</p><div class="fleches"><button type="button" data-sens="-1" aria-label="{e(r_["retour"])}">‹</button><button type="button" data-sens="1" aria-label="{e(r_["defiler"])}">›</button></div></div>
