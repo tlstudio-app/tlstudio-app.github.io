@@ -117,10 +117,17 @@
     compter();
   }
 
-  // Header parallax: the wolves and the moon scroll slower than the village in front of them
-  var affiche = document.querySelector(".affiche"), devant = affiche && affiche.querySelector(".devant"), attendu = false;
-  if (devant && !calme) {
-    var fond = function () { attendu = false; if (scrollY < affiche.offsetHeight + 100) affiche.style.setProperty("--fond", (Math.max(0, scrollY) * 0.16).toFixed(1) + "px"); };
+  // The floating QR card rides up with the curtain, so it never hides the game's name
+  var flash = document.querySelector(".flash"), rideau = document.querySelector(".rideau");
+  if (flash && rideau) {
+    var monter = function () { flash.style.transform = "translateY(" + Math.min(0, rideau.getBoundingClientRect().bottom - innerHeight).toFixed(1) + "px)"; };
+    addEventListener("scroll", monter, { passive: true }); addEventListener("resize", monter); monter();
+  }
+
+  // Header parallax: Lolly's five layers, each at its own speed (--p in accueil.css), the village in front
+  var affiche = document.querySelector(".affiche"), attendu = false;
+  if (affiche && !calme) {
+    var fond = function () { attendu = false; if (scrollY < affiche.offsetHeight + 100) affiche.style.setProperty("--fond", Math.max(0, scrollY).toFixed(1) + "px"); };
     addEventListener("scroll", function () { if (!attendu) { attendu = true; requestAnimationFrame(fond); } }, { passive: true }); fond();
   }
 

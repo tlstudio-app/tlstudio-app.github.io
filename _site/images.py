@@ -42,19 +42,10 @@ else:
         i = ouvrir(f"{APP}/assets/roles/card/{r['id']}.webp").convert("RGB")
         ecrire(i, f"roles/{r['id']}", 720, 78); ecrire(i, f"roles/{r['id']}-360", 360, 78)
 d = ouvrir(f"{ICI}/sources/entete-deux-loups.webp").convert("RGB"); d = d.crop((0, 0, d.width, 1000))   # entête, image donnée par Lolly (2000 px)
-def premier_plan(d):
-    """Le village de l'entête, seul (parallaxe) : la silhouette noire reliée au bas de l'image, avec ses fenêtres et son chemin. Le dessin n'est pas modifié."""
-    import numpy as np
-    from PIL import ImageDraw, ImageFilter
-    a = np.asarray(d).astype(int); clair = a.max(2); m = Image.fromarray(np.where(clair <= 6, 255, 0).astype("uint8"))
-    ImageDraw.floodfill(m, (0, d.height - 1), 100); sol = np.asarray(m) == 100
-    c = Image.fromarray(np.where(sol, 0, 255).astype("uint8")); ImageDraw.floodfill(c, (0, 0), 100)   # le ciel ; ce qu'il n'atteint pas = les fenêtres
-    plein = np.asarray(c) != 100; plein[731:, 1000:1240] = True   # le chemin
-    bord = (np.asarray(Image.fromarray((plein * 255).astype("uint8")).filter(ImageFilter.MaxFilter(3))) > 0) & ~plein
-    alpha = np.where(plein, 255, np.where(bord, np.clip((26 - clair) * 9, 0, 160), 0))
-    return Image.fromarray(np.dstack([np.where(bord[..., None], 3, a), alpha]).astype("uint8"), "RGBA")
-for w in (1200, 2000): ecrire(premier_plan(d), f"img/entete-village-{w}", w, 80)
-for w in (1200, 2000): ecrire(d, f"img/entete-{w}", w, 82)
+# L'entête en 5 calques, donnés par Lolly (30 déc. 2026) : chacun défile à sa vitesse
+for n in ("ciel", "lune", "loups", "taches", "village"):
+    c = ouvrir(f"{ICI}/sources/entete-{n}.webp").crop((0, 0, 2000, 1000))
+    for w in (1200, 2000): ecrire(c, f"img/entete-{n}-{w}", w, 82)
 d.crop((0, 0, 2000, 1050)).resize((1200, 630), Image.LANCZOS).save(f"{OUT}/img/partage.jpg", quality=84)
 # QR code des ordinateurs : notre lien /nightclaw/, qui envoie vers le store du téléphone (`pip install segno`)
 import segno

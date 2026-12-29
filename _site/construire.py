@@ -41,11 +41,17 @@ def paras(ps): return "".join(f"<p>{e(p)}</p>" for p in ps)
 def nom(r, l): return r[l]["nom"][0].upper() + r[l]["nom"][1:]
 
 
+def calques(l):
+    """L'entête : les 5 calques de Lolly, du plus loin au plus près (parallaxe)"""
+    return "".join(f'<img class="decor {n}" src="{A}/img/entete-{n}-2000.webp" srcset="{A}/img/entete-{n}-1200.webp 1200w, {A}/img/entete-{n}-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(T[l]["alt"]["entete"]) if n == "loups" else ""}"{' fetchpriority="high"' if n == "loups" else ""}>'
+                   for n in ("ciel", "lune", "loups", "taches", "village"))
+
+
 def badges(l, cls=""):
     t = T[l]; W = {"app_store": dict(fr=418, en=395, es=395)[l], "google_play": dict(fr=447, en=446, es=446)[l]}
     return f'<div class="badges {cls}">' + "".join(
         f'<a href="{u}" data-store="{s}" rel="noopener"><img src="{A}/img/{k}-{l}.webp" width="{W[k]}" height="132" alt="{e(t[a])}"></a>'
-        for u, k, a, s in ((APP_STORE, "app_store", "badge_ios", "ios"), (PLAY, "google_play", "badge_android", "android"))) + f'<p class="flash"><img src="{A}/img/qr-app.svg" width="96" height="96" alt="{e(t["qr"][1])}"><span>{e(t["qr"][0])}</span></p></div>'
+        for u, k, a, s in ((APP_STORE, "app_store", "badge_ios", "ios"), (PLAY, "google_play", "badge_android", "android"))) + "</div>"
 
 
 def ecran(k, l, cls="", lazy=True, alt=None):
@@ -127,15 +133,18 @@ def entete(l, page):
 
 # Le nom du jeu en très grand, pour finir chaque page (Lolly, 29 déc. 2026). Le nombre = la largeur de la ligne dans la police (en em) : chaque ligne remplit la largeur.
 ENSEIGNE = dict(fr=(("LOUP GAROU", 7.227), ("NIGHT CLAW", 7.043)), en=(("WEREWOLF", 6.155), ("NIGHT CLAW", 7.043)), es=(("HOMBRE LOBO", 8.137), ("NIGHT CLAW", 7.043)))
-def enseigne(l): return f'<div class="enseigne" aria-hidden="true">{onde(0)}' + "".join(f'<span style="--em:{n}">{x}</span>' for x, n in ENSEIGNE[l]) + "</div>"
+def enseigne(l): return '<div class="enseigne" aria-hidden="true">' + "".join(f'<span style="--em:{n}">{x}</span>' for x, n in ENSEIGNE[l]) + "</div>"
+
+
+def flash(l): return f'<aside class="flash"><img src="/assets/icon.webp" width="48" height="48" alt=""><p>{e(T[l]["qr"][0])}</p><img class="qr" src="{A}/img/qr-app.svg" width="104" height="104" alt="{e(T[l]["qr"][1])}"></aside>'
 
 
 def pied(l):
     t = T[l]; p = t["pied"]; m = t["menu"]
-    return (f'<footer class="pied"><div class="bloc"><div><b>{e(p["jeu"])}</b>' + "".join(f'<a href="{url(l, k)}">{e(m[k])}</a>' for k in ("regles", "roles", "blog")) + '<a href="/nightclaw/halloween-2026/">' + e(p["halloween"]) + '</a></div>'
+    return (f'<footer class="pied"><div class="rideau"><div class="bloc"><div><b>{e(p["jeu"])}</b>' + "".join(f'<a href="{url(l, k)}">{e(m[k])}</a>' for k in ("regles", "roles", "blog")) + '<a href="/nightclaw/halloween-2026/">' + e(p["halloween"]) + '</a></div>'
             f'<div><b>{e(p["suivre"])}</b>' + "".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in t["reseaux"]) + '</div>'
             f'<div><b>{e(p["studio"])}</b><a href="mailto:contact@tlstudio.app">contact@tlstudio.app</a><a href="/nightclaw/privacy/">{e(p["privacy"])}</a><a href="/nightclaw/terms/">{e(p["terms"])}</a></div>'
-            f'<p>© 2026 T&amp;L Studio. {e(p["independant"])}</p></div>{enseigne(l)}</footer>')
+            f'<p>© 2026 T&amp;L Studio. {e(p["independant"])}</p></div>{onde(0)}</div>{enseigne(l)}</footer>')
 
 
 def page(l, cle, corps, ttl, desc, ld=None):
@@ -169,6 +178,7 @@ def page(l, cle, corps, ttl, desc, ld=None):
 {corps}
 </main>
 {pied(l)}
+{flash(l)}
 <script src="{A}/mesure.js?v={VERSION}" defer></script><script src="{A}/site.js?v={VERSION}" defer></script>
 </body>
 </html>
@@ -217,7 +227,7 @@ def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"], 1))
     a, b = t["slogan"]
-    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><img class="decor devant" src="{A}/img/entete-village-2000.webp" srcset="{A}/img/entete-village-1200.webp 1200w, {A}/img/entete-village-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt=""><div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1>{badges(l)}</div></section>
+    return f'''<section class="affiche">{calques(l)}<div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1>{badges(l)}</div></section>
 {autour(l)}
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
