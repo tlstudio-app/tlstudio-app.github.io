@@ -127,8 +127,18 @@
   // Header parallax: Lolly's five layers, each at its own speed (--p in accueil.css), the village in front
   var affiche = document.querySelector(".affiche"), attendu = false;
   if (affiche && !calme) {
-    var fond = function () { attendu = false; if (scrollY < affiche.offsetHeight + 100) affiche.style.setProperty("--fond", Math.max(0, scrollY).toFixed(1) + "px"); };
+    var fond = function () { attendu = false; var y = Math.max(0, -affiche.getBoundingClientRect().top); if (y < affiche.offsetHeight + 100) affiche.style.setProperty("--fond", y.toFixed(1) + "px"); };
     addEventListener("scroll", function () { if (!attendu) { attendu = true; requestAnimationFrame(fond); } }, { passive: true }); fond();
+    // They also follow the mouse, softly: --d is each layer's depth, the village stays still
+    var but = [0, 0], ici = [0, 0], suit = false;
+    var suivre = function () {
+      ici = ici.map(function (v, i) { return v + (but[i] - v) * 0.08; });
+      affiche.style.setProperty("--sx", ici[0].toFixed(4)); affiche.style.setProperty("--sy", ici[1].toFixed(4));
+      suit = Math.abs(but[0] - ici[0]) + Math.abs(but[1] - ici[1]) > 0.002; if (suit) requestAnimationFrame(suivre);
+    };
+    var viser = function (x, y) { but = [x, y]; if (!suit) { suit = true; requestAnimationFrame(suivre); } };
+    affiche.addEventListener("pointermove", function (x) { if (x.pointerType !== "touch") viser(x.clientX / innerWidth * 2 - 1, Math.max(-1, Math.min(1, x.clientY / innerHeight * 2 - 1))); });
+    affiche.addEventListener("pointerleave", function () { viser(0, 0); });
   }
 
   // The moon sets behind the village roofs, then the sun sets the same way behind the day screens
