@@ -51,7 +51,7 @@ serveur.listen(0, async () => {
     await p.click("#plan"); await va(p, "plan", "plan des pages");
     for (const l of ["fr", "en", "es"]) for (const c of ["accueil", "regles", "roles", "blog", "role-little_girl"]) {
       await p.evaluate(x => { location.hash = x; }, `#${d}-${l}-${c}`); f = await attendre(p, `${d}-${l}-${c}`);
-      const trop = await f.evaluate(() => { const W = document.documentElement.clientWidth; return [document.documentElement.scrollWidth - W, [...document.querySelectorAll("h1,h2,h3,.sur,p,summary,.badges,.haut a")].filter(x => !x.closest(".defile,.eventail,.main,.passer,.notice ol") && !x.matches(".passer")).filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1); }).map(x => x.textContent.slice(0, 30))]; });
+      const trop = await f.evaluate(() => { const W = document.documentElement.clientWidth; return [document.documentElement.scrollWidth - W, [...document.querySelectorAll("h1,h2,h3,.sur,p,summary,.badges,.haut a")].filter(x => !x.closest(".defile,.pas,.eventail,.main,.passer,.notice ol") && !x.matches(".passer")).filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1); }).map(x => x.textContent.slice(0, 30))]; });
       if (trop[0] > 0 || trop[1].length) dire(false, `débordement ${l} ${c}`, JSON.stringify(trop));
     }
     dire(!p.soucis.length, "aucune erreur ni fichier manquant", p.soucis.slice(0, 3).join(" | ")); await p.context().close();

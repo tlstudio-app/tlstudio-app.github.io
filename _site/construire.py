@@ -164,7 +164,7 @@ def accueil_a(l):
 # ───────── Direction C : la direction A, où la nuit raconte la partie étape par étape (idée de Lolly, 29 déc. 2026)
 def accueil_c(l):
     t = T[l]; et = t["etapes"]; h = accueil_a(l)
-    pas = "".join(f'<li><div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div>{ecran(k, l)}</li>' for i, (k, a, b) in enumerate(et["liste"][:3], 1))
+    pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"][:3], 1))
     debut, reste = h.split('<section class="nuit">'); _, reste = reste.split('<img class="village"', 1)
     nuit = f'<section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre_c"])}<ol class="pas">{pas}</ol></div>'
     return (debut + nuit + '<img class="village"' + reste).replace(f'<div>{h2(t["jour"]["titre"])}', f'<div><i class="num">4</i>{h2(t["jour"]["titre"])}')

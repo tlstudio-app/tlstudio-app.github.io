@@ -50,8 +50,9 @@
   // Moon and sun share one wheel (direction A): the moon leaves right while the sun comes from the left
   var cycle = document.querySelector(".cycle");
   if (cycle && !calme) {
-    var jour = cycle.querySelector(".jour"), prevu = false;
-    var tourner = function () { prevu = false; var h = innerHeight, y = jour.getBoundingClientRect().top; cycle.style.setProperty("--t", Math.max(0, Math.min(1, (h * 0.75 - y) / (h * 0.65))).toFixed(3)); };
+    var jour = cycle.querySelector(".jour"), prevu = false, etapes = cycle.querySelector(".pas"); // With steps, neither star may cross their text: the moon leaves early, the sun rises late
+    var poser = function (v, y, de, a) { cycle.style.setProperty(v, Math.max(0, Math.min(1, (innerHeight * de - y) / (innerHeight * (de - a)))).toFixed(3)); };
+    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, etapes ? 0.4 : 0.75, etapes ? 0.05 : 0.1); poser("--l", y, etapes ? 1.3 : 0.75, etapes ? 0.9 : 0.1); };
     addEventListener("scroll", function () { if (!prevu) { prevu = true; requestAnimationFrame(tourner); } }, { passive: true });
     addEventListener("resize", tourner); cycle.classList.add("roue"); tourner();
   }

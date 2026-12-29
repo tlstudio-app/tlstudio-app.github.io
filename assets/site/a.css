@@ -17,7 +17,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
 .astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:70px;width:clamp(76px,13vw,190px)}
 .soleil{visibility:hidden}.roue .soleil{visibility:visible;transform:translate(calc((var(--t) - 1)*110vw),calc((1 - var(--t))*40vh)) rotate(calc((var(--t) - 1)*180deg))}
-.roue .lune{transform:translate(calc(var(--t)*40vw),calc(var(--t)*30vh)) rotate(calc(var(--t)*90deg))}
+.roue .lune{transform:translate(calc(var(--l)*40vw),calc(var(--l)*30vh)) rotate(calc(var(--l)*90deg))}
 .cycle>section{padding:clamp(150px,17vw,220px) 0 clamp(120px,14vw,200px)}
 .cycle .bloc{z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
 .nuit{background:linear-gradient(#240009,#1c2d37 78%);overflow:hidden}
