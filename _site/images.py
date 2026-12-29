@@ -56,6 +56,9 @@ def premier_plan(d):
 for w in (1200, 2000): ecrire(premier_plan(d), f"img/entete-village-{w}", w, 80)
 for w in (1200, 2000): ecrire(d, f"img/entete-{w}", w, 82)
 d.crop((0, 0, 2000, 1050)).resize((1200, 630), Image.LANCZOS).save(f"{OUT}/img/partage.jpg", quality=84)
+# QR code des ordinateurs : notre lien /nightclaw/, qui envoie vers le store du téléphone (`pip install segno`)
+import segno
+segno.make("https://tlstudio.app/nightclaw/?utm_source=site&utm_medium=qr", error="m", micro=False).save(f"{OUT}/img/qr-app.svg", border=0, dark="#1c2d37", light=None, xmldecl=False, svgclass=None, lineclass=None, omitsize=True)
 for r in ("white_rabbit",):   # grand dessin carré de Lolly (Drive), pour l'entête de la fiche
     g = f"{DRIVE}/roles/grand/{r}.png"
     if os.path.exists(g):

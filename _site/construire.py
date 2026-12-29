@@ -45,7 +45,7 @@ def badges(l, cls=""):
     t = T[l]; W = {"app_store": dict(fr=418, en=395, es=395)[l], "google_play": dict(fr=447, en=446, es=446)[l]}
     return f'<div class="badges {cls}">' + "".join(
         f'<a href="{u}" data-store="{s}" rel="noopener"><img src="{A}/img/{k}-{l}.webp" width="{W[k]}" height="132" alt="{e(t[a])}"></a>'
-        for u, k, a, s in ((APP_STORE, "app_store", "badge_ios", "ios"), (PLAY, "google_play", "badge_android", "android"))) + "</div>"
+        for u, k, a, s in ((APP_STORE, "app_store", "badge_ios", "ios"), (PLAY, "google_play", "badge_android", "android"))) + f'<p class="flash"><img src="{A}/img/qr-app.svg" width="96" height="96" alt="{e(t["qr"][1])}"><span>{e(t["qr"][0])}</span></p></div>'
 
 
 def ecran(k, l, cls="", lazy=True, alt=None):
@@ -125,12 +125,17 @@ def entete(l, page):
             f'<nav class="menu" aria-label="Menu">{liens}</nav><nav class="langues" aria-label="{e(t["langue"])}">{langs}</nav></header>')
 
 
+# Le nom du jeu en très grand, pour finir chaque page (Lolly, 29 déc. 2026). Le nombre = la largeur de la ligne dans la police (en em) : chaque ligne remplit la largeur.
+ENSEIGNE = dict(fr=(("LOUP GAROU", 7.227), ("NIGHT CLAW", 7.043)), en=(("WEREWOLF", 6.155), ("NIGHT CLAW", 7.043)), es=(("HOMBRE LOBO", 8.137), ("NIGHT CLAW", 7.043)))
+def enseigne(l): return f'<div class="enseigne" aria-hidden="true">{onde(0)}' + "".join(f'<span style="--em:{n}">{x}</span>' for x, n in ENSEIGNE[l]) + "</div>"
+
+
 def pied(l):
     t = T[l]; p = t["pied"]; m = t["menu"]
     return (f'<footer class="pied"><div class="bloc"><div><b>{e(p["jeu"])}</b>' + "".join(f'<a href="{url(l, k)}">{e(m[k])}</a>' for k in ("regles", "roles", "blog")) + '<a href="/nightclaw/halloween-2026/">' + e(p["halloween"]) + '</a></div>'
             f'<div><b>{e(p["suivre"])}</b>' + "".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in t["reseaux"]) + '</div>'
             f'<div><b>{e(p["studio"])}</b><a href="mailto:contact@tlstudio.app">contact@tlstudio.app</a><a href="/nightclaw/privacy/">{e(p["privacy"])}</a><a href="/nightclaw/terms/">{e(p["terms"])}</a></div>'
-            f'<p>© 2026 T&amp;L Studio. {e(p["independant"])}</p></div></footer>')
+            f'<p>© 2026 T&amp;L Studio. {e(p["independant"])}</p></div>{enseigne(l)}</footer>')
 
 
 def page(l, cle, corps, ttl, desc, ld=None):
