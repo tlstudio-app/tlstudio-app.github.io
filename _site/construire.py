@@ -210,7 +210,7 @@ def accueil(l):
 {composer(l)}
 <section class="partout"><div class="bloc">{h2(t["partout"]["titre"])}<dl>{"".join(f'<div><dt><i class="rond">{icone(i)}</i>{e(a)}</dt><dd>{e(b)}</dd></div>' for i, (a, b) in zip(("joueurs", "mobile", "no_wifi", "replay"), t["partout"]["points"]))}</dl></div></section>
 {faq(l)}{guides(l)}{histoire(l)}
-<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}<p class="offre">{e(t["offre_court"])}</p></div></section>'''
+<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}</div></section>'''
 
 
 # ───────── Pages suivantes : pour l'instant, leur place et leur sommaire
@@ -242,7 +242,7 @@ def voisins(l, v, suite, texte):
     r = {x["id"]: x for x in ROLES}
     return f'<section class="voisins"><div class="bloc">{h2(v[0])}<div class="tapis grandes">{"".join(grande(r[i], l) for i in v[1])}</div><a class="bouton" href="{suite}">{e(texte)}</a></div></section>'
 def final(l):
-    t = T[l]; return f'<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}<p class="offre">{e(t["offre_court"])}</p></div></section>'
+    t = T[l]; return f'<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}</div></section>'
 
 
 def fiche(l, r):
