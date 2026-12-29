@@ -44,6 +44,8 @@ else:
     for r in json.load(open(f"{ICI}/roles.json")):
         i = ouvrir(f"{APP}/assets/roles/card/{r['id']}.webp").convert("RGB")
         ecrire(i, f"roles/{r['id']}", 720, 78); ecrire(i, f"roles/{r['id']}-360", 360, 78)
+d = ouvrir(f"{ICI}/sources/entete-deux-loups.webp").convert("RGB"); d = d.crop((0, 0, d.width, 1000))   # entête C, image donnée par Lolly (2000 px)
+for w in (1200, 2000): ecrire(d, f"img/entete-{w}", w, 82)
 ECRANS = {"joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "devorer": "white_wolf_devorer-etan", "vote": "vote_villageois_20s_selfies",
               "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin", "roles": "store_selection-roles"}
 

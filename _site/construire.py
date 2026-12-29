@@ -167,6 +167,9 @@ def accueil_c(l):
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"][:3], 1))
     debut, reste = h.split('<section class="nuit">'); _, reste = reste.split('<img class="village"', 1)
     nuit = f'<section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre_c"])}<ol class="pas">{pas}</ol></div>'
+    entete = f'<img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:760px) 303vw, 108vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high">'
+    debut = re.sub(r"<picture>.*?</picture>", entete, debut, count=1)
+    debut = re.sub(r"<h1>.*?</h1>", lambda _: f'<h1><small>{e(t["a_h1"])}</small>{e(t["slogan"][0])}<br><span class="sur"><span>{e(t["slogan"][1])}</span></span></h1>', debut, count=1)
     return (debut + nuit + '<img class="village"' + reste).replace(f'<div>{h2(t["jour"]["titre"])}', f'<div><i class="num">4</i>{h2(t["jour"]["titre"])}')
 
 
@@ -209,7 +212,7 @@ if __name__ == "__main__":
             for c in CLES:
                 if c == "accueil":
                     s = T[l]["seo"]
-                    pre = (f'<link rel="preload" as="image" type="image/webp" media="(max-width:760px)" imagesrcset="{A}/img/nuit-mobile-640.webp 640w, {A}/img/nuit-mobile-1080.webp 1080w" imagesizes="100vw">\n' if d != "b" else "")
+                    pre = (f'<link rel="preload" as="image" type="image/webp" media="(max-width:760px)" imagesrcset="{A}/img/nuit-mobile-640.webp 640w, {A}/img/nuit-mobile-1080.webp 1080w" imagesizes="100vw">\n' if d == "a" else "")
                     h = page(l, c, d, dict(a=accueil_a, b=accueil_b, c=accueil_c)[d](l), s["titre"], s["desc"], pre, donnees(l))
                 else:
                     corps, ttl, desc = maquette(l, c); h = page(l, c, d, corps, ttl, desc)

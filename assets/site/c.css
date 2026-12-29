@@ -10,7 +10,13 @@
 .dire{margin-top:36px}.dire .num{margin-inline:auto}.pas b{display:block;font:400 1.45rem/1.12 var(--titre);margin:14px 0 8px;text-wrap:balance}.pas p{max-width:19rem;margin-inline:auto;text-wrap:balance}
 .num{display:grid;place-items:center;width:52px;height:52px;font:400 1.5rem/1 "Bowlby One",var(--titre);color:var(--creme);background:var(--sang);clip-path:path("M22 1.500C32 0 37.500 4.700 44.700 8.800C51.500 13 52 22.400 49.400 31.200C46.300 41 38.500 50 28.600 50.400C18.200 51.500 12.500 46.800 6.800 41.600C.5 36-.5 27 2.600 18.700C5.700 9.400 12.500 3 22 1.500z")}
 .c .jour h2{margin-top:16px}
+/* Entête : les deux loups au centre (54 % de l'image), le texte sur le sol noir */
+.c .affiche{display:block;min-height:0;padding:0;background:#030303;text-align:center}.c .affiche::before{display:none}
+.c .affiche .decor{inset:auto;left:-8.3vw;top:-9.4vw;width:108vw;max-width:none;height:auto;aspect-ratio:2}
+.c .affiche .bloc{padding-block:31vw 60px}.c .affiche h1{font-size:min(4.8vw,8.6svh,5.4rem)}.c .affiche h1 small{margin-bottom:12px}
+.c .affiche .bloc>p{max-width:41rem;margin:14px auto 0}.c .affiche .badges{margin-top:18px;justify-content:center}.c .narrateur{background:linear-gradient(#030303,#470011b3 60%,#240009)}
 @media(max-width:1000px){.c .nuit{--sol:410px}}
+@media(min-width:761px) and (max-width:1000px){.c .affiche h1{font-size:6vw}.c .affiche .bloc{padding-top:36vw}.c .affiche .decor{top:-5vw}}
 @media(max-width:760px){
  .c .nuit{--sol:330px}.c .nuit h2{font-size:min(3.2rem,calc(76vw/(var(--n,11)*.69)))}
 .dire{margin-top:26px}
@@ -19,4 +25,5 @@
  .pas{display:flex;gap:10px;margin:0 calc(-1*var(--marge)) 0;padding:26px 19vw 10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pas::-webkit-scrollbar{display:none}
  .pas li{flex:none;width:62vw;scroll-snap-align:center}.pas .ecran{width:84%}.pas li:nth-child(2) .ecran{transform:rotate(3deg)}.pas b{font-size:1.3rem}.pas p{font-size:1rem}
  .c .jour .paire{order:0;margin-bottom:14px}.c .jour .bloc>div:last-child{text-align:center}.c .jour .num{margin-inline:auto}
+ .c .affiche .decor{width:303vw;left:-113.500vw;top:-4vw}.c .affiche .bloc{padding-block:101vw 44px}.c .affiche h1{font-size:7.400vw}
 }
