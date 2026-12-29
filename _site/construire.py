@@ -46,14 +46,38 @@ def ecran(k, l, cls="", lazy=True):
     return f'<img class="ecran {cls}" src="{A}/ecrans/{k}-{l}.webp" width="560" height="{Image.open(f"{RACINE}{A}/ecrans/{k}-{l}.webp").height}" alt="{e(T[l]["alt"][k])}"{" loading=lazy" if lazy else ""} decoding="async">'
 
 
-def carte(r, l):
-    return (f'<a class="carte" href="{url(l, "role:" + r["id"])}"><img src="{A}/roles/{r["id"]}-360.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="(max-width:600px) 45vw, 260px" '
-            f'width="360" height="360" alt="{e(nom(r, l))}" loading="lazy" decoding="async"><b>{e(nom(r, l))}</b></a>')
+def camp(r):
+    """Badge de camp de l'app : fourche pour le village, patte pour les loups (le Loup Blanc compris)."""
+    k = "villager" if r["camp"] == "villagers" else "werewolf"
+    return f'<i class="camp-{k}">{icone("pitchfork" if k == "villager" else "werewolf")}</i>'
+
+
+def vignette(r, l, sizes, bouton=None):
+    """La carte de rôle de l'app (RoleCard) : crème pour un rôle de base, framboise avec voile rose et cadenas pour un rôle Alpha.
+    bouton = True / False : carte à toucher (choisie ou non) dans « Composez vos parties »."""
+    img = f'<img src="{A}/roles/{r["id"]}-360.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="{sizes}" width="360" height="360" alt="" loading="lazy" decoding="async">'
+    dedans = f'<span class="cadre"><span class="art">{img}</span>{camp(r)}{icone("lock_badge") if r["alpha"] else ""}<b>{e(nom(r, l))}</b></span>'
+    if bouton is not None: return f'<button type="button" class="carte" data-poids="{POIDS[r["id"]]}" aria-pressed="{str(bouton).lower()}">{dedans}</button>'
+    return f'<a class="carte{" alpha" if r["alpha"] else ""}" href="{url(l, "role:" + r["id"])}">{dedans}</a>'
+
+
+# Jauge d'équilibre : mêmes poids et mêmes seuils que l'app (configs.json « balanceWeight », appConfig.balance), vérifiés le 29 déc. 2026
+POIDS = dict(villager=1, werewolf=-6, seer=5, witch=5, hunter=5, cupid=3)
+def composer(l):
+    t = T[l]["composer"]; r = {x["id"]: x for x in ROLES}; n, loups, pris = 8, 2, ("seer", "witch"); vill = n - loups - len(pris)
+    x = .5 - (loups * POIDS["werewolf"] + vill * POIDS["villager"] + sum(POIDS[i] for i in pris)) * .055
+    im = lambda i: f'<img src="{A}/roles/{i}-360.webp" width="360" height="360" alt="" loading="lazy" decoding="async">'
+    return (f'<section class="composer"><div class="bloc"><div>{h2(t["titre"])}{paras(t["p"])}</div>'
+            f'<div class="panneau" data-joueurs="{n}" data-niveaux="{e(json.dumps(t["niveaux"], ensure_ascii=False))}"><p class="combien">{e(t["exemple"])}</p>'
+            f'<div class="jauge" style="--x:{x:.3f}">{camp(r["villager"])}<span class="piste"><i class="bande"></i><i class="plein"></i><i class="trait"></i></span>{camp(r["werewolf"])}</div><p class="niveau" role="status" data-niveau="balanced">{e(t["niveaux"]["balanced"])}</p>'
+            f'<div class="ligne">{im("werewolf")}<b>{e(t["loups"])}</b><span class="pas-a-pas"><button type="button" data-sens="-1" aria-label="{e(t["retirer"])}">{icone("minus")}</button><output data-loups>{loups}</output><button type="button" data-sens="1" aria-label="{e(t["ajouter"])}">{icone("plus")}</button></span></div>'
+            f'<div class="ligne villageois">{im("villager")}<span class="reste"><b>{e(t["villageois"])}</b><small>{e(t["completer"])}</small></span><span class="complet" hidden>{e(t["aucun"])}</span><output data-villageois>{vill}</output></div>'
+            f'<div class="choix-roles">{"".join(vignette(r[i], l, "(max-width:760px) 21vw, 130px", i in pris) for i in ("seer", "witch", "hunter", "cupid"))}</div></div></div></section>')
 
 
 def voix(l, v):
     t = T[l]["voix"]; n = v.capitalize(); barres = "<i></i>" * 23
-    return (f'<figure class="voix voix-{v}" data-voix="{A}/voix/{v}-{l}"><img src="{A}/img/{v}.webp" width="720" height="{dict(mora=957, nyx=1279)[v]}" alt="" loading="lazy" decoding="async">'
+    return (f'<figure class="voix voix-{v}" data-voix="{A}/voix/{v}-{l}"><img src="{A}/img/{v}.webp" width="720" height="1104" alt="" loading="lazy" decoding="async">'
             f'<figcaption><b>{n}</b><span>{e(t[v])}</span></figcaption>'
             f'<button type="button" aria-label="{e(t["ecouter"].format(n=n))}" data-ecouter="{e(t["ecouter"].format(n=n))}" data-arreter="{e(t["arreter"].format(n=n))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lire" d="M7 4.5v15l13-7.5z"/><path class="stop" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span class="barres" aria-hidden="true">{barres}</span></button></figure>')
 
@@ -70,7 +94,7 @@ def entete(l, page):
     liens = "".join(f'<a href="{url(l, k)}"{" aria-current=page" if page == k or (k == "roles" and page.startswith("role:")) else ""}>{e(m[k])}</a>' for k in ("regles", "roles", "blog"))
     langs = "".join(f'<a href="{url(x, page)}" hreflang="{x}" lang="{x}" data-lang="{x}" title="{T[x]["nom_langue"]}"{" aria-current=true" if x == l else ""}>{x.upper()}</a>' for x in LANGUES)
     bands = "".join(f'<div class="bandeau" lang="{x}" data-pour="{x}" hidden><span>{e(T[x]["bandeau"][0])}</span><a href="{url(x, page)}" hreflang="{x}" data-lang="{x}">{e(T[x]["bandeau"][1])}</a><button type="button" aria-label="{e(T[x]["bandeau"][2])}">×</button></div>' for x in LANGUES if x != l)
-    return (f'<a class="passer" href="#contenu">{e(t["passer"])}</a>{bands}<header class="haut"><a class="marque" href="{url(l, "accueil")}"><img src="/assets/icon.webp" width="40" height="40" alt=""><span>Night Claw</span></a>'
+    return (f'<a class="passer" href="#contenu">{e(t["passer"])}</a>{bands}<header class="haut"><a class="marque" href="{url(l, "accueil")}"><img src="/assets/icon.webp" width="40" height="40" alt=""><span>{e(t["app"].split(":")[0].strip())}<br>Night Claw</span></a>'
             f'<nav class="menu" aria-label="Menu">{liens}</nav><nav class="langues" aria-label="{e(t["langue"])}">{langs}</nav></header>')
 
 
@@ -158,9 +182,10 @@ def accueil(l):
 <section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre"])}<ol class="pas">{pas}</ol></div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
 <section class="jour">{onde(0)}<img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy">{tache("width:300px;right:-120px;bottom:12%;opacity:.25")}<div class="bloc"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
 <section class="galerie">{onde(1)}<div class="bloc"><div class="tete">{h2(r_["titre"])}<p>{e(r_["p"])}</p></div></div>
-<div class="defile" tabindex="0" role="region" aria-label="{e(r_["alpha"])}">{"".join(f'<a class="portrait" href="{url(l, "role:" + r["id"])}"><img src="{A}/roles/{r["id"]}.webp" width="720" height="720" alt="" loading="lazy" decoding="async"><b>{e(nom(r, l))}</b><span>{e(r[l]["court"])}</span></a>' for r in alpha)}</div>
+<div class="defile" tabindex="0" role="region" aria-label="{e(r_["alpha"])}">{"".join(f'<div class="alpha-role">{vignette(r, l, "(max-width:760px) 62vw, 300px")}<p>{e(r[l]["court"])}</p></div>' for r in alpha)}</div>
 <div class="bloc suite"><p><b>{e(r_["alpha"])}</b> {e(r_["alpha_p"])}</p><div class="fleches"><button type="button" data-sens="-1" aria-label="{e(r_["retour"])}">‹</button><button type="button" data-sens="1" aria-label="{e(r_["defiler"])}">›</button></div></div>
-<div class="bloc base"><p><b>{e(r_["base"])}</b> {e(r_["base_p"])}</p><ul>{"".join(f'<li><a href="{url(l, "role:" + r["id"])}"><img src="{A}/roles/{r["id"]}-360.webp" width="360" height="360" alt="" loading="lazy" decoding="async">{e(nom(r, l))}</a></li>' for r in base)}</ul><a class="bouton" href="{url(l, "roles")}">{e(r_["tous"])}</a></div></section>
+<div class="bloc base"><p><b>{e(r_["base"])}</b> {e(r_["base_p"])}</p><ul>{"".join(f'<li>{vignette(r, l, "150px")}</li>' for r in base)}</ul><a class="bouton" href="{url(l, "roles")}">{e(r_["tous"])}</a></div></section>
+{composer(l)}
 <section class="partout"><div class="bloc">{h2(t["partout"]["titre"])}<dl>{"".join(f'<div><dt><i class="rond">{icone(i)}</i>{e(a)}</dt><dd>{e(b)}</dd></div>' for i, (a, b) in zip(("joueurs", "mobile", "no_wifi", "replay"), t["partout"]["points"]))}</dl></div></section>
 {faq(l)}{guides(l)}{histoire(l)}
 <section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}<p class="offre">{e(t["offre_court"])}</p></div></section>'''
@@ -173,8 +198,8 @@ def maquette(l, cle):
         r = next(r for r in ROLES if r["id"] == cle[5:]); intro, pts = t["pages"]["role"]
         return (f'<section class="maquette fiche"><div class="bloc"><img src="{A}/roles/{r["id"]}.webp" width="720" height="720" alt="{e(nom(r, l))}"><div><p class="statut">{e(t["bientot"])}</p><h1>{e(nom(r, l))}</h1><p class="camp">{e(t["camp"][r["camp"]])}</p><p class="court">{e(r[l]["court"])}</p><p>{e(intro)}</p><ul>' + "".join(f"<li>{e(p)}</li>" for p in pts) + f'</ul><a class="bouton" href="{url(l, "roles")}">{e(t["roles"]["tous"])}</a></div></div></section>', f'{nom(r, l)} | {t["app"]}', r[l]["court"])
     h, intro, pts = t["pages"][cle]
-    grille = '<div class="tapis">' + "".join(carte(r, l) for r in ROLES) + "</div>" if cle == "roles" else "<ul>" + "".join(f"<li>{e(p)}</li>" for p in pts) + "</ul>"
-    return (f'<section class="maquette"><div class="bloc"><p class="statut">{e(t["bientot"])}</p><h1>{e(h)}</h1><p>{e(intro)}</p>{grille}<a class="bouton" href="{url(l, "accueil")}">{e(t["retour_accueil"])}</a></div></section>', f'{h} | Night Claw', intro)
+    grille = '<div class="tapis">' + "".join(vignette(r, l, "(max-width:560px) 45vw, 230px") for r in ROLES) + "</div>" if cle == "roles" else "<ul>" + "".join(f"<li>{e(p)}</li>" for p in pts) + "</ul>"
+    return (f'<section class="maquette"><div class="bloc"><p class="statut">{e(t["bientot"])}</p><h1>{e(h)}</h1><p>{e(intro)}</p>{grille}<a class="bouton" href="{url(l, "accueil")}">{e(t["retour_accueil"])}</a></div></section>', f'{h} | {t["app"]}', intro)
 
 
 CLES = ["accueil", "regles", "roles", "blog"] + ["role:" + r["id"] for r in ROLES]

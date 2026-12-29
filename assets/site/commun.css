@@ -24,7 +24,7 @@ section{position:relative}
 .sur>span{position:relative}
 /* Haut de page */
 .haut{position:absolute;z-index:20;left:0;right:0;display:flex;align-items:center;gap:8px 26px;padding:16px var(--marge)}
-.marque{display:flex;align-items:center;gap:10px;font:400 1.15rem/1 var(--titre);text-decoration:none;margin-right:auto}
+.marque{display:flex;align-items:center;gap:10px;font:400 1.02rem/1.05 var(--titre);text-decoration:none;margin-right:auto}
 .marque img{border-radius:10px}
 .menu,.langues{display:flex;align-items:center}
 .menu{gap:4px}.menu a{padding:10px 12px;font-weight:700;text-decoration:none;border-radius:22px}
@@ -44,10 +44,17 @@ section{position:relative}
 .ecran{border-radius:clamp(18px,2.4vw,34px);box-shadow:0 0 0 5px #0b0708,0 0 0 6px #ffffff26,0 24px 50px -12px #0009}
 .onde{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(22px,4vw,56px);z-index:2;fill:currentColor}
 .tache{position:absolute;fill:var(--sang);pointer-events:none}
-.carte{position:relative;display:flex;flex-direction:column;background:var(--creme);color:var(--noir);border-radius:14px;padding:5% 5% 0;text-decoration:none;box-shadow:0 8px 18px -6px #0007}
-.carte img{border-radius:9px;width:100%}
-.carte b{display:grid;place-items:center;min-height:3em;padding:.3em 0;font:400 clamp(.82rem,.7rem + .4vw,1.05rem)/1.1 var(--titre);text-align:center}
-a.carte{transition:transform .2s}a.carte:hover{transform:translateY(-6px) rotate(-1deg)}
+/* Carte de rôle : les mesures de l'app (RoleCard, 153 pt de large), en proportion de la carte */
+.carte{display:block;container-type:inline-size;padding:0;border:0;background:none;color:var(--creme);text-decoration:none;cursor:pointer;--fond:#feeed3;--texte:#1c2d37}
+.cadre{position:relative;display:block;aspect-ratio:153/184;border-radius:13cqw;background:var(--fond);box-shadow:0 0 0 1.4cqw var(--fond),0 8px 18px -4px #0008;transition:transform .2s,background .2s,box-shadow .2s}
+.art{position:absolute;inset:1.3cqw 1.3cqw 18cqw;border-radius:11.8cqw;overflow:hidden}.art img{width:100%;height:100%;object-fit:cover}
+.carte b{position:absolute;inset:auto 0 0;height:18cqw;display:grid;place-items:center;font:400 9.15cqw/1 var(--titre);white-space:nowrap;color:var(--texte)}
+[class^=camp-]{flex:none;display:grid;place-items:center;border-radius:50%;color:#fff6e7}.camp-villager{background:#00724f}.camp-werewolf{background:#cf0045}[class^=camp-] svg{width:61%;height:68%}
+.carte [class^=camp-]{position:absolute;top:5.2cqw;right:5.2cqw;width:23.5cqw;height:23.5cqw}
+.carte .i-lock_badge{position:absolute;right:6.7cqw;bottom:23.4cqw;width:20.6cqw;height:20.6cqw;color:#fff6e7}
+.carte.alpha{--fond:#a00033;--texte:#f6d7b4}.alpha .art::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fa005b40 67%,#fa005b 85%)}
+.carte[aria-pressed=false]{--fond:#1c2d37;--texte:#feeed3}
+a.carte:hover .cadre{transform:translateY(-6px) rotate(-1deg)}
 /* Narrateur */
 .voix{position:relative;border-radius:26px;overflow:hidden;background:#0b0607;color:var(--creme);isolation:isolate}
 .voix>img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}

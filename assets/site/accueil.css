@@ -17,14 +17,15 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo .voix{aspect-ratio:3/4.6}.duo .voix-nyx{margin-top:44px}.duo .voix-mora{margin-bottom:44px}
 /* Ce que dit le narrateur, phrase par phrase */
 .sous-titre{min-height:3.2em;margin:18px auto 0;max-width:30rem;text-align:center;font-weight:700;font-size:1.1rem;line-height:1.5;text-wrap:balance;opacity:0;transition:opacity .25s}.sous-titre.vu{opacity:1}
-/* La Lune et le Soleil, sur la même roue */
+/* La Lune se couche derrière le village (Lolly, 29 déc. 2026) : décor, sol et jour passent devant elle. Puis le Soleil se lève. */
 .cycle{position:relative;isolation:isolate;overflow-x:clip}
 .astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
 .astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:70px;width:clamp(76px,13vw,190px)}
 /* Le soleil roule dans la bande vide au-dessus des écrans : il ne passe jamais derrière un texte */
 .soleil{position:absolute;z-index:1;top:clamp(34px,4.5vw,70px);right:max(4vw,calc((100vw - 1240px)/2));width:clamp(76px,12vw,170px);pointer-events:none}
 .roue .soleil{transform:translateX(calc((var(--t) - 1)*70vw)) rotate(calc((var(--t) - 1)*300deg))}
-.roue .lune{transform:translate(calc(var(--l)*40vw),calc(var(--l)*30vh)) rotate(calc(var(--l)*90deg))}
+.roue .lune{transform:translate(calc(var(--l)*-5vw),calc(var(--l)*30vh)) rotate(calc(var(--l)*-60deg))}
+.nuit .village,.nuit::after,.jour{z-index:2}
 .cycle>section{padding:clamp(150px,17vw,220px) 0 clamp(120px,14vw,200px)}
 .cycle .bloc{z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
 .nuit{background:linear-gradient(#240009,#1c2d37 78%);overflow:hidden}
@@ -36,13 +37,10 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .galerie{background:linear-gradient(#240009,#470011);padding:clamp(56px,8vw,110px) 0 clamp(56px,8vw,110px)}.galerie .onde{color:#240009}
 .tete{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 60px;align-items:end}.a .tete h2+p{margin:0}
 .defile{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--marge),calc((100vw - 1240px)/2));padding:36px max(var(--marge),calc((100vw - 1240px)/2)) 26px;scrollbar-width:none}.defile::-webkit-scrollbar{display:none}
-.portrait{position:relative;flex:none;width:clamp(240px,27vw,350px);aspect-ratio:3/4.35;scroll-snap-align:start;border-radius:28px;overflow:hidden;background:#240009;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
-.portrait img{position:absolute;inset:0 0 auto;width:100%;height:76%;object-fit:cover;transition:transform .5s}.portrait:hover img{transform:scale(1.03)}
-.portrait::before{content:"";position:absolute;z-index:1;inset:42% 0 0;background:linear-gradient(#71002200,#710022 52%,#470011)}
-.portrait b,.portrait span{position:relative;z-index:2}.portrait b{font:400 1.55rem/1.1 var(--titre)}.portrait span{font-size:.94rem;line-height:1.45;margin-top:8px;min-height:5.8em}
-.suite{display:flex;justify-content:space-between;align-items:center;gap:20px}.suite b,.base b{display:block;font:400 1.3rem var(--titre)}
+.alpha-role{flex:none;width:clamp(210px,21vw,280px);scroll-snap-align:start}.alpha-role p{margin-top:18px;font-size:.96rem;line-height:1.5}
+.suite{display:flex;justify-content:space-between;align-items:center;gap:20px}.suite b,.base p b{display:block;font:400 1.3rem var(--titre)}
 .fleches{display:flex;gap:10px}.fleches button{width:52px;height:52px;border-radius:50%;border:0;background:#fdeccf;color:#050505;font:700 1.7rem/1 "B612",sans-serif;box-shadow:0 4px 0 #fe7791;cursor:pointer}
-.base{margin-top:44px}.base ul{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;margin:20px 0 40px}.base li a{display:block;text-align:center;font-weight:700;font-size:.93rem;line-height:1.3;text-decoration:none}.base li a:hover{text-decoration:underline}.base li img{border-radius:22%;margin-bottom:10px}
+.base{margin-top:44px}.base ul{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;margin:20px 0 40px}
 .a .partout h2,.a .faq h2{--w:min(34vw,480px)}.a .partout{background:#1c2d37;padding:clamp(56px,8vw,110px) 0}
 .a dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px)}.a .partout .bloc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(28px,5vw,80px)}
 .a dt{font:400 1.5rem/1.15 var(--titre);margin-bottom:8px}
@@ -52,7 +50,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .fin{text-align:center;background:#170508;overflow:hidden}.fin .decor{object-position:50% 30%;opacity:.55}.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(#170508,#17050866 40%,#040404)}
 .fin .bloc{z-index:1;padding-block:clamp(90px,13vw,190px)}.a .fin h2{font-size:min(5.6rem,calc(80vw/(var(--n,14)*.69)))}.fin .badges{justify-content:center}.fin .offre{margin-inline:auto}
 .a .maquette{background:linear-gradient(#240009,#1c2d37)}
-@media(max-width:1000px){.portrait{aspect-ratio:3/5}.portrait img{height:62%}.base ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.base ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* fenêtre étroite sur ordinateur, tablette : le texte reste superposé à gauche */
 @media(min-width:601px) and (max-width:1000px){.affiche{min-height:min(var(--h),.3075*var(--w) + 130px);align-items:flex-start}.affiche .bloc{padding-block:112px 40px}.affiche h1{font-size:5.5vw}.affiche h1 small{margin-bottom:12px}.affiche .bloc>p{max-width:43vw;margin-top:16px;font-size:1rem}.affiche .bloc>p.offre{font-size:.875rem;margin-top:12px}.affiche .badges{margin-top:18px}}
 @media(max-width:600px){
@@ -64,7 +62,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
  .a .narrateur .bloc,.cycle .bloc,.tete,.a .partout .bloc,.a .faq .bloc{grid-template-columns:minmax(0,1fr)}
  .duo{gap:12px}.duo .voix-nyx{margin-top:24px}.duo .voix-mora{margin-bottom:24px}.voix{border-radius:20px}.voix button{width:calc(100% - 20px);bottom:10px;gap:8px;padding-right:10px}.voix figcaption{bottom:74px}.voix figcaption span{display:block;font-size:.85rem;padding:0 8px}.barres i{width:2px}
  .cycle>section{padding:130px 0 90px}.nuit .bloc{padding-bottom:70px}.jour .paire{order:2}.paire{max-width:320px}
- .astres img{top:16px}.fleches{display:none}.base ul{gap:16px 12px}.base li a{font-size:.82rem}
+ .astres img{top:16px}.fleches{display:none}.base ul{display:flex;gap:16px;margin-inline:calc(-1*var(--marge));padding:4px var(--marge) 14px;overflow-x:auto;scrollbar-width:none}.base ul::-webkit-scrollbar{display:none}.base li{flex:none;width:136px}.alpha-role{width:58vw;max-width:260px}
 }
 @media(max-width:480px){.a dl{grid-template-columns:minmax(0,1fr);gap:24px}}
 /* La nuit : la partie racontée étape par étape devant le village.
@@ -91,3 +89,24 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
  .pas{gap:10px;margin-top:0;padding:26px 19vw 10px}.pas li{width:62vw;scroll-snap-align:center}.pas .ecran{width:68%}.pas li:nth-child(2) .ecran{transform:rotate(3deg)}.pas b{font-size:1.3rem}.pas p{font-size:1rem}
  .a .jour .paire{order:0;margin-bottom:14px}.a .jour .bloc>div:last-child{text-align:center}.a .jour .num{margin-inline:auto}
 }
+/* « Composez vos parties » : la jauge et les cartes de l'app, à essayer */
+.composer{background:linear-gradient(#470011,#240009 45%,#1c2d37);padding:clamp(30px,5vw,70px) 0 clamp(56px,8vw,110px)}
+.composer .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.panneau{width:100%;max-width:560px;margin-inline:auto;padding:clamp(16px,2.2vw,28px);border-radius:32px;background:linear-gradient(#210c0e,#1a1418);box-shadow:0 24px 50px -16px #000b}
+.combien{text-align:center;font-weight:700;margin-bottom:14px}
+.jauge{display:flex;align-items:center;gap:12px}.jauge>[class^=camp-]{width:36px;height:36px}
+.piste{position:relative;flex:1;height:18px}.piste::before{content:"";position:absolute;inset:5px 0;border-radius:4px;background:#f6d7b4;opacity:.18}
+.piste i{position:absolute;transition:left .45s cubic-bezier(.33,1,.68,1),width .45s cubic-bezier(.33,1,.68,1),background .2s}
+.bande{left:33.5%;width:33%;top:2px;height:14px;border:1px solid #feeed3;border-radius:7px;opacity:.5}
+.plein{left:calc(min(var(--x),.5)*100%);width:calc(max(var(--x) - .5,.5 - var(--x))*100%);top:5px;height:8px;border-radius:4px;background:#00c483}
+.trait{left:calc(var(--x)*100% - 2px);top:0;width:4px;height:18px;border-radius:2px;background:#f6d7b4}
+.vers-loups .plein{background:#fa005b}
+.niveau{text-align:center;font-weight:700;margin:4px 0 16px;color:#feeed3}.niveau[data-niveau^=villagers]{color:#00c483}.niveau[data-niveau^=werewolves]{color:#ff5c8f}
+.ligne{display:flex;align-items:center;gap:14px;min-height:76px;padding:4px 16px 4px 4px;margin-top:10px;border-radius:22px;background:#feeed3;color:#1c2d37;transition:background .2s,color .2s}
+.ligne img{width:68px;border-radius:18px}.ligne b{font:400 1.08rem/1.15 var(--titre)}.ligne small{display:block;font-size:.88rem}.ligne output{margin-left:auto;width:46px;text-align:center;font:400 1.75rem/1 "Bowlby One",var(--titre)}
+.villageois output{margin-right:46px}.ligne.plus-aucun{background:#1c2d37;color:#feeed3}.complet{font-weight:700;line-height:1.35}
+.pas-a-pas{display:flex;align-items:center;gap:2px;margin-left:auto}.pas-a-pas button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:var(--sang);color:#040404;cursor:pointer;box-shadow:0 4px 0 #a71642}.pas-a-pas svg{width:18px}.pas-a-pas button:active{transform:translateY(3px);box-shadow:0 1px 0 #a71642}.pas-a-pas button:disabled{opacity:0;cursor:default}
+.choix-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:20px}
+.choix-roles .carte:active .cadre{transform:scale(.97)}
+@media(max-width:1000px){.composer .bloc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.panneau{border-radius:26px}.choix-roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-inline:8px}}

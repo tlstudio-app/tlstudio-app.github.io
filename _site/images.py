@@ -31,8 +31,9 @@ else:
     for n in ("lune", "soleil"):
         i = ouvrir(f"{DRIVE}/decor/{n}.png"); ecrire(i.crop(i.getbbox()), f"img/{n}", 560)
     v = ouvrir(f"{DRIVE}/decor/village.png"); ecrire(v.crop(v.getbbox()), "img/village", 1600)
-    ecrire(ouvrir(f"{APP}/assets/avatars/nyx_portrait.webp"), "img/nyx", 720, 78)
-    i = ouvrir(f"{DRIVE}/roles/plein-ecran/mora.png"); ecrire(i.crop((0, 0, i.width, int(i.width * 1.33))), "img/mora", 720, 78)
+    # Portraits au format de leur carte (3:4.6) : visages de la même taille, yeux à la même hauteur (Lolly, 29 déc. 2026). x, y, largeur en part de la largeur
+    for n, p, x, y, w in (("mora", f"{DRIVE}/roles/plein-ecran/mora.png", 0, .178, 1), ("nyx", f"{APP}/assets/avatars/nyx_portrait.webp", .205, .264, .714)):
+        i = ouvrir(p); ecrire(i.crop([round(i.width * k) for k in (x, y, x + w, y + w * 4.6 / 3)]), f"img/{n}", 720, 80)
     for a in ("aurelie", "anthony"): ecrire(ouvrir(f"{APP}/assets/avatars/team_{a}.webp"), f"img/{a}", 256, 88)
     for r in json.load(open(f"{ICI}/roles.json")):
         i = ouvrir(f"{APP}/assets/roles/card/{r['id']}.webp").convert("RGB")
@@ -43,11 +44,13 @@ d.crop((0, 0, 2000, 1050)).resize((1200, 630), Image.LANCZOS).save(f"{OUT}/img/p
 ECRANS = {"devorer": "werewolf_devorer-ce-joueur", "joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
               "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin"}
 
+PAR_LANGUE = {("fr", "carte"): "cursed_jester_carte", ("fr", "devorer"): "bande/werewolf_devorer-ce-joueur"}   # Lolly, 29 déc. 2026 ; le Bouffon Maudit n'a pas encore de capture EN ni ES
+
 SOUS_TITRES = json.load(open(f"{ICI}/sous_titres.json"))   # [seconde, phrase], calés sur les prises de l'app
 
 
 def langue(l):
-    for k, n in ECRANS.items(): ecrire(ouvrir(f"{DRIVE}/captures/{l}/{n}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
+    for k, n in ECRANS.items(): ecrire(ouvrir(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
     for b in ("app_store", "google_play"):
         i = ouvrir(f"{DRIVE}/ui/{l}/badge_{b}.png"); i = i.convert("RGBA"); i = i.crop(i.getchannel("A").point(lambda x: 255 * (x > 40)).getbbox())
         i = i.resize((round(i.width * 132 / i.height), 132), Image.LANCZOS); ecrire(i, f"img/{b}-{l}", 900, 90)

@@ -55,12 +55,33 @@
     bt.addEventListener("click", function () { defile.scrollBy({ left: bt.dataset.sens * (defile.firstElementChild.offsetWidth + 20) * 2, behavior: calme ? "auto" : "smooth" }); });
   });
 
-  // The moon leaves before the steps' text, then the sun rolls in above the day screens
+  // Balance gauge: same weights and thresholds as the app
+  var pan = document.querySelector(".panneau");
+  if (pan) {
+    var total = +pan.dataset.joueurs, niveaux = JSON.parse(pan.dataset.niveaux), loups = +pan.querySelector("[data-loups]").textContent;
+    var pap = tous(".pas-a-pas button", pan), choix = tous(".carte", pan), jauge = pan.querySelector(".jauge"), dit = pan.querySelector(".niveau");
+    var compter = function () {
+      var pris = choix.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; }), reste = total - loups - pris.length;
+      var score = pris.reduce(function (s, c) { return s + +c.dataset.poids; }, reste - 6 * loups), a = Math.abs(score);
+      var niveau = a <= 3 ? "balanced" : (score > 0 ? "villagers" : "werewolves") + (a >= 9 ? "Strong" : "");
+      jauge.style.setProperty("--x", Math.max(0, Math.min(1, 0.5 - score * 0.055)).toFixed(3)); jauge.classList.toggle("vers-loups", score < 0);
+      if (dit.dataset.niveau !== niveau) { dit.dataset.niveau = niveau; dit.textContent = niveaux[niveau]; }
+      pan.querySelector("[data-loups]").textContent = loups;
+      var v = pan.querySelector(".villageois"), o = v.querySelector("output"); o.textContent = reste; v.classList.toggle("plus-aucun", !reste);
+      o.hidden = v.querySelector(".reste").hidden = !reste; v.querySelector(".complet").hidden = !!reste;
+      pap[0].disabled = loups <= 1; pap[1].disabled = loups >= total / 2;
+    };
+    pap.forEach(function (b) { b.addEventListener("click", function () { loups += +b.dataset.sens; compter(); }); });
+    choix.forEach(function (c) { c.addEventListener("click", function () { c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true"); compter(); }); });
+    compter();
+  }
+
+  // The moon sets behind the village roofs, then the sun rolls in above the day screens
   var cycle = document.querySelector(".cycle");
   if (cycle && !calme) {
-    var jour = cycle.querySelector(".jour"), prevu = false;
+    var jour = cycle.querySelector(".jour"), village = cycle.querySelector(".village"), prevu = false;
     var poser = function (v, y, de, a) { cycle.style.setProperty(v, Math.max(0, Math.min(1, (innerHeight * de - y) / (innerHeight * (de - a)))).toFixed(3)); };
-    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.95, 0.35); poser("--l", y, 1.3, 0.9); };
+    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.95, 0.35); poser("--l", village.getBoundingClientRect().top, 0.85, 0.15); };
     addEventListener("scroll", function () { if (!prevu) { prevu = true; requestAnimationFrame(tourner); } }, { passive: true });
     addEventListener("resize", tourner); cycle.classList.add("roue"); tourner();
   }
