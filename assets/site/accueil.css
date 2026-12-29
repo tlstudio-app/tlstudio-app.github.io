@@ -38,7 +38,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .paire{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);max-width:440px;margin-inline:auto}.paire .ecran:first-child{transform:translateY(-22px) rotate(-2deg)}.paire .ecran:last-child{transform:translateY(22px) rotate(2deg)}
 /* Galerie */
 .galerie{background:linear-gradient(#240009,#470011);padding:var(--air) 0}.galerie .onde{color:#240009}
-.tete p{max-width:44rem}.galerie h2{--w:min(80vw,770px)}
+.tete p,.puis{max-width:44rem}.puis{margin-bottom:30px}.galerie h2{--w:min(80vw,770px)}
 .defile{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--marge),calc((100% - 1240px)/2));padding:22px max(var(--marge),calc((100% - 1240px)/2)) 34px;scrollbar-width:none}.defile::-webkit-scrollbar{display:none}
 .defile .grande{flex:none;width:clamp(250px,24vw,310px);scroll-snap-align:start}
 .suite{display:flex;justify-content:space-between;align-items:center;gap:20px}.suite b,.base p b{display:block;font:400 1.3rem var(--titre)}
