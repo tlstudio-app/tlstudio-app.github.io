@@ -190,8 +190,9 @@ def donnees(l):
 
 
 # ───────── Accueil : « Une nuit au village ». La nuit raconte la partie étape par étape, puis le jour se lève
+def lien_mail(x): return x.replace("contact@tlstudio.app", '<a href="mailto:contact@tlstudio.app">contact@tlstudio.app</a>')
 def faq(l):
-    t = T[l]["faq"]; return f'<section class="faq"><div class="bloc"><h2>{e(t["titre"])}</h2><div class="questions">' + "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(r)}</p></details>' for i, (q, r) in enumerate(t["liste"])) + '</div></div></section>'
+    t = T[l]["faq"]; return f'<section class="faq"><div class="bloc"><h2>{e(t["titre"])}</h2><div class="questions">' + "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{lien_mail(e(r))}</p></details>' for i, (q, r) in enumerate(t["liste"])) + '</div></div></section>'
 def guides(l):
     t = T[l]["guides"]; img = dict(regles="villager", roles="white_rabbit", blog="cursed_jester")
     return f'<section class="guides"><div class="bloc"><h2>{e(t["titre"])}</h2><div class="trois">' + "".join(f'<a href="{url(l, k)}"><img src="{A}/roles/{img[k]}.webp" width="720" height="720" alt="" loading="lazy"><b>{e(n)}</b><span>{e(p)}</span></a>' for k, n, p in t["liste"]) + '</div></div></section>'
