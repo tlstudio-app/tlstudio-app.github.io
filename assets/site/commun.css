@@ -79,7 +79,7 @@ a.grande:hover .cadre{transform:translateY(-6px) rotate(-1deg)}
 .relire,.pilule,.joue .lire,.fini .lire{opacity:0}.fini:not(.joue) .relire,.joue .pilule{opacity:1}.joue .relire{opacity:0}
 .pilule{display:flex;align-items:center;gap:4px;height:56px;padding:0 8px;border-radius:32px;background:#040404b3}.pilule img{width:42px;height:42px;border-radius:50%}
 .barres{display:flex;align-items:center;gap:3px;height:44px}
-.barres i{width:4px;height:4px;border-radius:2px;background:#fff6e7;transition:height .06s linear}
+.barres i{width:4px;height:4px;border-radius:2px;background:#fff6e7}
 .barres i:nth-child(-n+8),.barres i:nth-last-child(-n+8){background:#ffd8de}.barres i:nth-child(-n+5),.barres i:nth-last-child(-n+5){background:#ffaebb}.barres i:nth-child(-n+4),.barres i:nth-last-child(-n+4){background:#ff7e9a;opacity:.9}.barres i:nth-child(-n+3),.barres i:nth-last-child(-n+3){background:#ff3676;opacity:.6}.barres i:nth-child(-n+2),.barres i:nth-last-child(-n+2){background:#fa005b;opacity:.3}.barres i:first-child,.barres i:last-child{opacity:.1}
 /* Questions */
 details{border-top:2px solid}details:last-child{border-bottom:2px solid}

@@ -43,6 +43,7 @@ for l in LANGUES:
 open(f"{SORTIE}/pages/page.html", "w").write('''<!doctype html><meta charset="utf-8"><title>Page</title><script>
 var n=location.hash.slice(1).split("&")[0];fetch(n.slice(0,2)+".json").then(function(r){return r.json()}).then(function(p){document.open();document.write(p[n]);document.close()})
 </script>''')
+utiles |= {f"assets/site/{u}" for c in ("commun", "accueil") for u in re.findall(r"url\((img/[\w./-]+)\)", open(f"{RACINE}/assets/site/{c}.css").read())}
 utiles |= {f"assets/site/polices/{f}" for f in os.listdir(f"{RACINE}/assets/site/polices")}
 for u in sorted(utiles):
     os.makedirs(os.path.dirname(f"{SORTIE}/{u}"), exist_ok=True); shutil.copy(f"{RACINE}/{u}", f"{SORTIE}/{u}")

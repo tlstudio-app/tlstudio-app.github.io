@@ -93,24 +93,34 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 /* « Composez vos parties » : la jauge et les cartes de l'app, à essayer */
 .composer{background:linear-gradient(#470011,#240009 45%,#1c2d37);padding:clamp(30px,5vw,70px) 0 clamp(56px,8vw,110px)}
 .composer .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
-.panneau{width:100%;max-width:560px;margin-inline:auto;padding:clamp(16px,2.2vw,28px);border-radius:32px;background:linear-gradient(#210c0e,#1a1418);box-shadow:0 24px 50px -16px #000b}
-.combien{text-align:center;font-weight:700;margin-bottom:14px}
-.jauge{display:flex;align-items:center;gap:12px}.jauge>[class^=camp-]{width:36px;height:36px}
-.piste{position:relative;flex:1;height:18px}.piste::before{content:"";position:absolute;inset:5px 0;border-radius:4px;background:#f6d7b4;opacity:.18}
-.piste i{position:absolute;transition:left .45s cubic-bezier(.33,1,.68,1),width .45s cubic-bezier(.33,1,.68,1),background .2s}
-.bande{left:33.5%;width:33%;top:2px;height:14px;border:1px solid #feeed3;border-radius:7px;opacity:.5}
-.plein{left:calc(min(var(--x),.5)*100%);width:calc(max(var(--x) - .5,.5 - var(--x))*100%);top:5px;height:8px;border-radius:4px;background:#00c483}
-.trait{left:calc(var(--x)*100% - 2px);top:0;width:4px;height:18px;border-radius:2px;background:#f6d7b4}
-.vers-loups .plein{background:#fa005b}
-.niveau{text-align:center;font-weight:700;margin:4px 0 16px;color:#feeed3}.niveau[data-niveau^=villagers]{color:#00c483}.niveau[data-niveau^=werewolves]{color:#ff5c8f}
-.ligne{display:flex;align-items:center;gap:14px;min-height:76px;padding:4px 16px 4px 4px;margin-top:10px;border-radius:22px;background:#feeed3;color:#1c2d37;transition:background .2s,color .2s}
-.ligne img{width:68px;border-radius:18px}.ligne b{font:400 1.08rem/1.15 var(--titre)}.ligne small{display:block;font-size:.88rem}.ligne output{margin-left:auto;width:46px;text-align:center;font:400 1.75rem/1 "Bowlby One",var(--titre)}
-.villageois output{margin-right:46px}.ligne.plus-aucun{background:#1c2d37;color:#feeed3}.complet{font-weight:700;line-height:1.35}
-.pas-a-pas{display:flex;align-items:center;gap:2px;margin-left:auto}.pas-a-pas button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:var(--sang);color:#040404;cursor:pointer;box-shadow:0 4px 0 #a71642}.pas-a-pas svg{width:18px}.pas-a-pas button:active{transform:translateY(3px);box-shadow:0 1px 0 #a71642}.pas-a-pas button:disabled{opacity:0;cursor:default}
-.choix-roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:20px}
-.choix-roles .carte:active .cadre{transform:scale(.97)}
+/* L'écran « Sélection des rôles » en entier : 390 x 844, --u = un point de l'app */
+.panneau{container-type:inline-size;width:min(100%,370px);margin-inline:auto;color:#feeed3}
+.vue{--u:calc(100cqw/390);position:relative;height:calc(844*var(--u));display:flex;flex-direction:column;overflow:hidden;border-radius:calc(48*var(--u));background:#210c0e url(img/ecran-nuit.webp) center/cover;box-shadow:0 0 0 6px #0b0708,0 0 0 7px #ffffff40,0 30px 60px -16px #000c;font-size:calc(16*var(--u));line-height:1.35}
+.vue p{margin:0;font-size:inherit;line-height:inherit;max-width:none}.vue button{font:inherit;color:inherit;cursor:pointer}
+.haut-ecran{position:relative;padding:calc(56*var(--u)) calc(31*var(--u)) calc(14*var(--u));text-align:center}
+.vue .nom-ecran{font-weight:700;font-size:calc(22*var(--u));margin-bottom:calc(18*var(--u))}
+.jauge{display:flex;align-items:center;gap:calc(12*var(--u))}.jauge>[class^=camp-]{width:calc(34*var(--u));height:calc(34*var(--u))}
+.piste{position:relative;flex:1;height:calc(8*var(--u));border-radius:9px;background:#fff6e726}.piste i{position:absolute}
+.bande{left:33.5%;right:33.5%;top:calc(-3*var(--u));bottom:calc(-3*var(--u));border:1px solid #fff6e780;border-radius:9px}
+.piste .plein{top:0;bottom:0;left:calc(var(--x)*100%);right:50%;background:#00c483;transition:left .3s,right .3s}.vers-loups .plein{left:50%;right:calc(100% - var(--x)*100%);background:#fa005b}
+.trait{left:calc(var(--x)*100%);top:calc(-5*var(--u));bottom:calc(-5*var(--u));width:calc(4*var(--u));margin-left:calc(-2*var(--u));border-radius:2px;background:#feeed3;transition:left .3s}
+.vue .niveau{margin-top:calc(6*var(--u));font-weight:700;font-size:calc(14*var(--u))}.niveau[data-niveau^=villagers]{color:#00c483}.niveau[data-niveau^=werewolves]{color:#ff3676}
+.liste{flex:1;min-height:0;overflow-y:auto;padding:calc(10*var(--u)) calc(31*var(--u)) calc(190*var(--u));scrollbar-width:none}.liste::-webkit-scrollbar{display:none}
+.ligne{display:flex;align-items:center;gap:calc(10*var(--u));height:calc(84*var(--u));padding:0 calc(12*var(--u)) 0 calc(5*var(--u));margin-bottom:calc(12*var(--u));border-radius:calc(24*var(--u));background:#feeed3;color:#1c2d37;transition:background .2s,color .2s}
+.ligne img{width:calc(74*var(--u));height:auto;border-radius:calc(20*var(--u))}.ligne b{font:400 calc(14.5*var(--u))/1.2 var(--titre);white-space:nowrap}.ligne small{display:block;font-size:calc(14*var(--u));white-space:nowrap}
+.ligne output{width:calc(36*var(--u));text-align:center;font:400 calc(26*var(--u))/1 "Bowlby One",var(--titre)}
+.pas-a-pas{display:flex;align-items:center;gap:calc(3*var(--u));margin-left:auto}.pas-a-pas button{position:relative;display:grid;place-items:center;width:calc(30*var(--u));height:calc(28*var(--u));padding:0;border:0;border-radius:calc(12*var(--u));background:var(--sang);color:#040404;box-shadow:0 calc(3*var(--u)) 0 #a00033}
+.pas-a-pas button::after{content:"";position:absolute;inset:-9px -6px}.pas-a-pas svg{width:calc(16*var(--u));height:calc(16*var(--u))}.pas-a-pas button:disabled{visibility:hidden}
+.villageois output{margin-left:auto;margin-right:calc(33*var(--u))}.ligne.plus-aucun{background:#1c2d37;color:#feeed3}
+.vue .rayon{font-weight:700;font-size:calc(16*var(--u));margin:calc(22*var(--u)) 0 calc(10*var(--u))}
+.choix-roles{display:grid;grid-template-columns:1fr 1fr;gap:calc(16*var(--u))}.choix-roles .carte{width:100%}.choix-roles .carte:active .cadre{transform:scale(.97)}
+.pied-ecran{position:absolute;inset:auto 0 0;padding:calc(46*var(--u)) calc(16*var(--u)) calc(34*var(--u));background:linear-gradient(#47001100,#710022cc 38%,#cf0045 88%);pointer-events:none}.pied-ecran>*{pointer-events:auto}
+.recap{display:flex;gap:calc(8*var(--u));overflow-x:auto;padding:calc(9*var(--u)) calc(9*var(--u)) 0 0;scrollbar-width:none}.recap::-webkit-scrollbar{display:none}
+.recap span{position:relative;flex:none;width:calc(34*var(--u));height:calc(40*var(--u))}.recap img{width:100%;height:100%;object-fit:cover;border:calc(2*var(--u)) solid #feeed3;border-radius:calc(8*var(--u))}
+.recap em{position:absolute;right:calc(-8*var(--u));top:calc(-8*var(--u));min-width:calc(21*var(--u));height:calc(21*var(--u));display:grid;place-items:center;border-radius:50%;background:#1c2d37;font:400 calc(12*var(--u))/1 "Bowlby One",var(--titre)}
+.vue .jouer{display:block;width:100%;height:calc(42*var(--u));margin-top:calc(12*var(--u));border:0;border-radius:calc(21*var(--u));background:#feeed3;color:#040404;font-weight:700;font-size:calc(16*var(--u));box-shadow:0 calc(6*var(--u)) 0 #f07fa2}.jouer b{font:400 1em/1 "Bowlby One",var(--titre)}
+.vue .mot{position:absolute;left:50%;bottom:calc(100% - 38*var(--u));transform:translate(-50%,8px);width:max-content;max-width:92%;padding:calc(10*var(--u)) calc(18*var(--u));border-radius:calc(20*var(--u));background:#1c2d37;font-weight:700;font-size:calc(14*var(--u));opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}.vue .mot.vu{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1000px){.composer .bloc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.panneau{border-radius:26px}.choix-roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-inline:8px}}
 /* ───── Fiche de rôle */
 .fil{display:flex;flex-wrap:wrap;gap:4px 10px;font-weight:700;font-size:.95rem;margin-bottom:18px;color:var(--beige)}.fil a::after{content:"/";display:inline-block;margin-left:10px;color:var(--sang)}.fil a{padding:6px 0;text-underline-offset:4px}.fil span{padding:6px 0}
 .chapo{font-size:clamp(1.1rem,1rem + .45vw,1.35rem);line-height:1.55}
@@ -133,8 +143,8 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .affiche-article::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#170508b3,#17050800 30%),linear-gradient(90deg,#240009 38%,#24000900 78%)}
 .affiche-article .bloc{z-index:2;padding-block:130px 90px}.affiche-article .bloc>*{max-width:min(36rem,54vw)}.affiche-article h1{font-size:clamp(2.2rem,1rem + 4.3vw,4.6rem)}.affiche-article .chapo{margin-top:26px}.date{margin-top:14px;font-size:.92rem;color:var(--beige)}
 .papier{position:relative;background:#fbe3b8;color:var(--encre);padding:clamp(30px,4vw,50px) 0 clamp(56px,8vw,110px)}.papier .onde{color:#fbe3b8}
-.papier .bloc{max-width:calc(760px + 2*var(--marge))}.papier h2{--w:min(80vw,560px);font-size:clamp(1.8rem,1.2rem + 2.2vw,2.9rem);margin:64px 0 24px}.papier h2:first-child{margin-top:0}.papier p{font-size:1.12rem;line-height:1.7}.papier .panneau p{font-size:inherit}
-.papier .table{margin:8px 0 30px;gap:clamp(10px,1.6vw,20px)}.papier .panneau{max-width:none;margin:28px 0;color:var(--creme)}
+.papier .bloc{max-width:calc(760px + 2*var(--marge))}.papier h2{--w:min(80vw,560px);font-size:clamp(1.8rem,1.2rem + 2.2vw,2.9rem);margin:64px 0 24px}.papier h2:first-child{margin-top:0}.papier p{font-size:1.12rem;line-height:1.7}
+.papier .table{margin:8px 0 30px;gap:clamp(10px,1.6vw,20px)}.papier .panneau{margin:32px auto}.papier .vue p{font-size:calc(16*var(--u));line-height:1.35}.papier .vue .nom-ecran{font-size:calc(22*var(--u))}.papier .vue .niveau,.papier .vue .mot{font-size:calc(14*var(--u))}
 .papier .carte .cadre{box-shadow:0 0 0 1.4cqw var(--fond),0 6px 16px -4px #1c2d3773}
 .tours{margin:26px 0}.tours li{display:grid;grid-template-columns:150px auto minmax(0,1fr);gap:6px 22px;align-items:center;padding:16px 0;border-top:2px solid #1c2d3726}.tours b{font:400 1.12rem/1.15 var(--titre)}
 .jetons{display:flex;gap:7px}.jetons i{width:24px;height:24px;border-radius:50%;background:#00724f}.jetons .loup{background:var(--sang)}.jetons .mort{background:none;border:2px dashed #1c2d3780}

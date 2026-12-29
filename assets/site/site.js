@@ -22,27 +22,29 @@
   // Narrator: click to play, bars driven by the app's own envelope files
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches, enCours = null, st = document.querySelector(".sous-titre");
   tous(".voix").forEach(function (f) {
-    var bt = f.querySelector("button"), barres = tous(".barres i", f), audio, env, raf, milieu = 11;
-    function plat() { barres.forEach(function (i) { i.style.height = ""; }); }
+    var bt = f.querySelector("button"), barres = tous(".barres i", f), audio, env, raf, milieu = 11, haut = [];
+    function plat() { haut = []; barres.forEach(function (i) { i.style.height = ""; }); }
     function dessiner() {
       if (env && env.phrases) {
         var ph = env.phrases.filter(function (x) { return x[0] <= audio.currentTime + 0.1; }).pop();
         if (ph && st.textContent !== ph[1]) st.textContent = ph[1];
         st.classList.toggle("vu", !!ph);
       }
-      if (env && !calme) {
+      if (env) { // same reading as the app: 20 samples a second, eased; kept with reduced motion, as in the app
         var s = env.samples[Math.min(env.samples.length - 1, Math.floor(audio.currentTime * 1000 / env.windowMs))] || [];
-        barres.forEach(function (i, n) { i.style.height = 4 + (s[Math.abs(n - milieu)] || 0) / env.scale * 40 + "px"; });
+        barres.forEach(function (i, n) { var d = Math.abs(n - milieu), h = haut[n] || 4; haut[n] = h + (4 + (s[d] || 0) / env.scale * 40 - h) * 0.3; i.style.height = haut[n].toFixed(1) + "px"; });
       }
       raf = requestAnimationFrame(dessiner);
     }
     function stop(fini) { f.classList.toggle("fini", fini === true); audio.pause(); audio.currentTime = 0; cancelAnimationFrame(raf); plat(); st.classList.remove("vu"); f.classList.remove("joue"); bt.setAttribute("aria-label", bt.dataset.ecouter); enCours = null; }
+    function charger() { if (!env) fetch(f.dataset.voix + ".json").then(function (r) { return r.json(); }).then(function (j) { env = j; }).catch(function () {}); }
+    new IntersectionObserver(function (x, o) { if (x[0].isIntersecting) { o.disconnect(); charger(); } }, { rootMargin: "600px" }).observe(f); // bars ready before the click
     bt.addEventListener("click", function () {
       if (enCours && enCours !== stop) enCours();
       if (f.classList.contains("joue")) return stop();
+      charger();
       if (!audio) {
         audio = new Audio(f.dataset.voix + ".mp3"); audio.addEventListener("ended", function () { stop(true); });
-        fetch(f.dataset.voix + ".json").then(function (r) { return r.json(); }).then(function (j) { env = j; }).catch(function () {});
       }
       st.textContent = ""; mesurer("narrator_played", { voice: f.dataset.voix.split("/").pop().split("-")[0] }); f.classList.add("joue"); bt.setAttribute("aria-label", bt.dataset.arreter); enCours = stop;
       audio.play().then(function () { cancelAnimationFrame(raf); dessiner(); }).catch(function () { if (enCours === stop) stop(); });
@@ -58,25 +60,44 @@
   // Balance gauge: same weights and thresholds as the app
   var pan = document.querySelector(".panneau");
   if (pan) {
-    var total = +pan.dataset.joueurs, niveaux = JSON.parse(pan.dataset.niveaux), loups = +pan.querySelector("[data-loups]").textContent;
-    var pap = tous(".pas-a-pas button", pan), choix = tous(".carte", pan), jauge = pan.querySelector(".jauge"), dit = pan.querySelector(".niveau");
+    var total = +pan.dataset.joueurs, dits = JSON.parse(pan.dataset.textes), loups = +pan.querySelector("[data-loups]").textContent, reste, minuteur;
+    var pap = tous(".pas-a-pas button", pan), choix = tous(".carte", pan), jauge = pan.querySelector(".jauge"), dit = pan.querySelector(".niveau"), mot = pan.querySelector(".mot"), recap = pan.querySelector(".recap");
+    var source = {}, ordre = []; // recap thumbnails: wolves, villagers, then roles in the order they were picked
+    tous(".ligne img", pan).forEach(function (i, n) { source[n ? "villager" : "werewolf"] = i.getAttribute("src"); });
+    choix.forEach(function (c) { source[c.dataset.role] = c.querySelector("img").getAttribute("src"); if (c.getAttribute("aria-pressed") === "true") ordre.push(c.dataset.role); });
+    var carte = function (id) { return pan.querySelector('[data-role="' + id + '"]'); };
+    var annoncer = function (k) { mot.textContent = dits[k]; mot.classList.add("vu"); clearTimeout(minuteur); minuteur = setTimeout(function () { mot.classList.remove("vu"); }, 2200); };
+    var mettre = function (id, oui) { carte(id).setAttribute("aria-pressed", oui); ordre = ordre.filter(function (x) { return x !== id; }); if (oui) ordre.push(id); };
     var compter = function () {
-      var pris = choix.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; }), reste = total - loups - pris.length;
-      var score = pris.reduce(function (s, c) { return s + +c.dataset.poids; }, reste - 6 * loups), a = Math.abs(score);
+      reste = total - loups - ordre.length;
+      var score = ordre.reduce(function (s, id) { return s + +carte(id).dataset.poids; }, reste - 6 * loups), a = Math.abs(score);
       var niveau = a <= 3 ? "balanced" : (score > 0 ? "villagers" : "werewolves") + (a >= 9 ? "Strong" : "");
       jauge.style.setProperty("--x", Math.max(0, Math.min(1, 0.5 - score * 0.055)).toFixed(3)); jauge.classList.toggle("vers-loups", score < 0);
-      if (dit.dataset.niveau !== niveau) { dit.dataset.niveau = niveau; dit.textContent = niveaux[niveau]; }
+      if (dit.dataset.niveau !== niveau) { dit.dataset.niveau = niveau; dit.textContent = dits[niveau]; }
       pan.querySelector("[data-loups]").textContent = loups;
       var v = pan.querySelector(".villageois"), o = v.querySelector("output"); o.textContent = reste; v.classList.toggle("plus-aucun", !reste);
       o.hidden = v.querySelector(".reste").hidden = !reste; v.querySelector(".complet").hidden = !!reste;
       pap[0].disabled = loups <= 1; pap[1].disabled = !reste || loups >= Math.floor(total / 2);
+      recap.textContent = "";
+      [["werewolf", loups], ["villager", reste]].concat(ordre.map(function (id) { return [id, 1]; })).forEach(function (x) {
+        if (!x[1]) return;
+        var s = document.createElement("span"), i = document.createElement("img"); i.src = source[x[0]]; i.alt = ""; s.appendChild(i);
+        if (x[1] > 1) { var n = document.createElement("em"); n.textContent = x[1]; s.appendChild(n); }
+        recap.appendChild(s);
+      });
+      recap.scrollLeft = recap.scrollWidth;
     };
     pap.forEach(function (b) { b.addEventListener("click", function () { loups += +b.dataset.sens; compter(); }); });
-    choix.forEach(function (c) { c.addEventListener("click", function () { 
-      var mis = c.getAttribute("aria-pressed") === "true";
-      if (!mis && pan.querySelector("[data-villageois]").textContent === "0") { dit.textContent = pan.dataset.plein; dit.dataset.niveau = "plein"; return; } // table is full, as in the app
-      c.setAttribute("aria-pressed", !mis); compter();
+    choix.forEach(function (c) { c.addEventListener("click", function () {
+      var id = c.dataset.role, lie = id === "white_rabbit" || id === "red_riding_hood", chasseur = ordre.indexOf("hunter") >= 0;
+      if (ordre.indexOf(id) >= 0) { // the Hunter stays while a paired role needs him, as in the app
+        if (id === "hunter" && (ordre.indexOf("white_rabbit") >= 0 || ordre.indexOf("red_riding_hood") >= 0)) return annoncer("bloque");
+        mettre(id, false); return compter();
+      }
+      if (reste < (lie && !chasseur ? 2 : 1)) return annoncer("plein");
+      mettre(id, true); if (lie && !chasseur) { mettre("hunter", true); annoncer("ajoute"); } compter();
     }); });
+    pan.querySelector(".jouer").addEventListener("click", function () { document.querySelector(".fin").scrollIntoView({ behavior: calme ? "auto" : "smooth" }); });
     compter();
   }
 

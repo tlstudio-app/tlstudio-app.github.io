@@ -63,7 +63,7 @@ def vignette(r, l, sizes, bouton=None):
     bouton = True / False : carte à toucher (choisie ou non) dans « Composez vos parties »."""
     img = f'<img src="{A}/roles/{r["id"]}-360.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="{sizes}" width="360" height="360" alt="" loading="lazy" decoding="async">'
     dedans = f'<span class="cadre"><span class="art">{img}</span>{camp(r)}<b>{e(nom(r, l))}</b></span>'
-    if bouton is not None: return f'<button type="button" class="carte" data-poids="{POIDS[r["id"]]}" aria-pressed="{str(bouton).lower()}">{dedans}</button>'
+    if bouton is not None: return f'<button type="button" class="carte" data-role="{r["id"]}" data-poids="{POIDS[r["id"]]}" aria-pressed="{str(bouton).lower()}">{dedans}</button>'
     return f'<a class="carte" href="{url(l, "role:" + r["id"])}">{dedans}</a>'
 
 
@@ -74,19 +74,24 @@ def grande(r, l, sizes="(max-width:760px) 74vw, 300px"):
 
 
 # Jauge d'équilibre : mêmes poids et mêmes seuils que l'app (configs.json « balanceWeight », appConfig.balance), vérifiés le 29 déc. 2026
-POIDS = dict(villager=1, werewolf=-6, seer=5, witch=5, hunter=5, cupid=3)
+POIDS = dict(villager=1, werewolf=-6, seer=5, witch=5, hunter=5, cupid=3, little_girl=4, thief=0, protector=5, rabid_wolf=-9, white_rabbit=2, red_riding_hood=1, inquisitor=5, white_wolf=-2, necromancer=4, cursed_jester=0, elder=3, prankster_elf=3)   # dans l'ordre de la grille de l'app
 def niveau(s): return "balanced" if abs(s) <= 3 else ("villagers" if s > 0 else "werewolves") + ("Strong" if abs(s) >= 9 else "")
-def panneau(l, n, loups, exemple, pris=("seer", "witch")):
+def panneau(l, n, loups, pris=("seer", "witch")):
+    """L'écran « Sélection des rôles » de l'app en entier (RoleSelectionScreen, 390 x 844), dans un téléphone, à essayer (Lolly, 29 déc. 2026)."""
     t = T[l]["composer"]; r = {x["id"]: x for x in ROLES}; vill = n - loups - len(pris); s = loups * POIDS["werewolf"] + vill * POIDS["villager"] + sum(POIDS[i] for i in pris); niv = niveau(s)
-    x = .5 - (loups * POIDS["werewolf"] + vill * POIDS["villager"] + sum(POIDS[i] for i in pris)) * .055
     im = lambda i: f'<img src="{A}/roles/{i}-360.webp" width="360" height="360" alt="" loading="lazy" decoding="async">'
-    return (f'<div class="panneau" data-joueurs="{n}" data-plein="{e(t["plein"])}" data-niveaux="{e(json.dumps(t["niveaux"], ensure_ascii=False))}"><p class="combien">{e(exemple)}</p>'
-            f'<div class="jauge" style="--x:{x:.3f}">{camp(r["villager"])}<span class="piste"><i class="bande"></i><i class="plein"></i><i class="trait"></i></span>{camp(r["werewolf"])}</div><p class="niveau" role="status" data-niveau="{niv}">{e(t["niveaux"][niv])}</p>'
+    grille = lambda alpha: '<div class="choix-roles">' + "".join(vignette(r[i], l, "170px", i in pris) for i in POIDS if i not in ("werewolf", "villager") and r[i]["alpha"] == alpha) + "</div>"
+    recap = "".join(f'<span>{im(i)}{f"<em>{k}</em>" if k > 1 else ""}</span>' for i, k in [("werewolf", loups), ("villager", vill), *((i, 1) for i in pris)] if k)
+    return (f'<div class="panneau" data-joueurs="{n}" data-textes="{e(json.dumps({**t["niveaux"], "plein": t["plein"], "ajoute": t["chasseur_ajoute"], "bloque": t["chasseur_bloque"]}, ensure_ascii=False))}"><div class="vue">'
+            f'<div class="haut-ecran"><p class="nom-ecran">{e(t["ecran"])}</p>'
+            f'<div class="jauge" style="--x:{.5 - s * .055:.3f}">{camp(r["villager"])}<span class="piste"><i class="bande"></i><i class="plein"></i><i class="trait"></i></span>{camp(r["werewolf"])}</div><p class="niveau" role="status" data-niveau="{niv}">{e(t["niveaux"][niv])}</p></div>'
+            f'<div class="liste" tabindex="0" role="group" aria-label="{e(t["ecran"])}">'
             f'<div class="ligne">{im("werewolf")}<b>{e(t["loups"])}</b><span class="pas-a-pas"><button type="button" data-sens="-1" aria-label="{e(t["retirer"])}">{icone("minus")}</button><output data-loups>{loups}</output><button type="button" data-sens="1" aria-label="{e(t["ajouter"])}">{icone("plus")}</button></span></div>'
-            f'<div class="ligne villageois">{im("villager")}<span class="reste"><b>{e(t["villageois"])}</b><small>{e(t["completer"])}</small></span><span class="complet" hidden>{e(t["aucun"])}</span><output data-villageois>{vill}</output></div>'
-            f'<div class="choix-roles">{"".join(vignette(r[i], l, "(max-width:760px) 21vw, 130px", i in pris) for i in ("seer", "witch", "hunter", "cupid"))}</div></div>')
+            f'<div class="ligne villageois">{im("villager")}<span class="reste"><b>{e(t["villageois"])}</b><small>{e(t["completer"])}</small></span><span class="complet" hidden>{t["aucun"]}</span><output data-villageois>{vill}</output></div>'
+            f'<p class="rayon">{e(t["speciaux"])}</p>{grille(False)}<p class="rayon">{e(t["alpha"])}</p>{grille(True)}</div>'
+            f'<div class="pied-ecran"><p class="mot" role="status"></p><div class="recap" aria-hidden="true">{recap}</div><button type="button" class="jouer">{e(t["jouer"]).replace("{n}", f"<b>{n}</b>")}</button></div></div></div>')
 def composer(l):
-    t = T[l]["composer"]; return f'<section class="composer"><div class="bloc"><div>{h2(t["titre"])}{paras(t["p"])}</div>{panneau(l, 8, 2, t["exemple"])}</div></section>'
+    t = T[l]["composer"]; return f'<section class="composer"><div class="bloc"><div>{h2(t["titre"])}{paras(t["p"])}</div>{panneau(l, 8, 2)}</div></section>'
 
 
 def voix(l, v, prise=""):
@@ -193,7 +198,7 @@ def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"], 1))
     a, b = t["slogan"]
-    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1><p>{e(t["intro"])}</p>{badges(l)}<p class="offre">{e(t["offre"])}</p></div></section>
+    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1><p>{e(t["intro"])}</p>{badges(l)}</div></section>
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
 <section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre"])}<ol class="pas">{pas}</ol></div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
@@ -260,7 +265,7 @@ def article(cle):
         if k == "h2": h += h2(v)
         elif k == "p": h += f"<p>{e(v)}</p>"
         elif k == "roles": h += table(l, v)
-        elif k == "jauge": h += panneau(l, 5, 1, t["a_cinq"])
+        elif k == "jauge": h += panneau(l, 5, 1)
         elif k == "faq": h += questions(v)
         elif k == "liste": h += '<ol class="astuces">' + "".join(f"<li><b>{e(x)}</b> {e(y)}</li>" for x, y in v) + "</ol>"
         elif k == "tours": h += '<ol class="tours">' + "".join(f'<li><b>{e(x)}</b><span class="jetons" role="img" aria-label="{e(t["restent"].format(n=n))}">{"<i class=loup></i>" + "<i></i>" * (n - 1) + "<i class=mort></i>" * (5 - n)}</span><span>{e(y)}</span></li>' for x, n, y in v) + "</ol>"

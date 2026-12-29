@@ -11,7 +11,7 @@ FICHES = {("fr", "white_rabbit"): dict(
          ("lapin-fin", "Le Chasseur gagne seul", "La partie s'arrête net. Le village a perdu, et les Loups aussi.")],
     alt={"lapin-montre": "Écran de l'app la nuit : le Lapin Blanc peut déclencher un vote chaotique de 20 secondes", "vote": "Écran de l'app le jour : 20 secondes avant le vote du village",
          "lapin-tir": "Écran de l'app : le Chasseur est mort et vise Lolly, le Lapin Blanc", "lapin-fin": "Écran de fin de partie : le Chasseur a gagné, tous les autres ont perdu"},
-    ecoute="Écoutez-le|se réveiller", ecoute_p=["La nuit, le narrateur audio réveille le Lapin Blanc à voix basse. Il en profite pour lui rappeler où il risque de finir."], voix="lapin",
+    ecoute="Écoutez-le|se réveiller", ecoute_p=["La nuit, le narrateur audio réveille le Lapin Blanc. Mora et Nyx n'ont pas du tout la même façon de le faire."], voix="lapin",
     conseils=[("Si tu es le Lapin Blanc", ["Trouve le Chasseur avant tout le monde. Son dernier tir est ton vrai danger.",
                                            "Garde le chaos pour le jour où la table commence à te regarder.",
                                            "Pendant les 20 secondes, on peut encore voter contre toi. Seul le tirage au sort t'épargne.",

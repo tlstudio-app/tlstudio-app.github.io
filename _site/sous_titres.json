@@ -1,234 +1,126 @@
 {
  "mora-fr": [
   [
-   0.16,
-   "On m'appelle Mora."
+   0.08,
+   "La nuit tombe."
   ],
   [
-   2.92,
-   "Qui je suis n'a aucune importance."
+   1.56,
+   "Dans l'ombre, les griffes s'aiguisent."
   ],
   [
-   5.1,
-   "Ce soir, c'est moi le maître du jeu."
+   4.02,
+   "Fermez les yeux, braves villageois."
   ],
   [
-   7.62,
-   "Aucune règle à apprendre, personne à désigner pour arbitrer."
-  ],
-  [
-   11.26,
-   "Je distribue les rôles, je mène chaque nuit et je ne me trompe jamais."
-  ],
-  [
-   17.5,
-   "Approchez, je n'aime pas me répéter."
+   5.98,
+   "Pour certains, cette nuit sera la dernière."
   ]
  ],
  "mora-en": [
   [
-   0.16,
-   "My name is Mora."
+   0.24,
+   "Night falls."
   ],
   [
-   3.14,
-   "Who I am doesn't matter."
+   1.88,
+   "In the shadows, claws are sharpening."
   ],
   [
-   5.94,
-   "Tonight, I'm the game master."
+   5.18,
+   "Close your eyes, brave villagers."
   ],
   [
-   8.34,
-   "No rules to learn, no one to referee."
-  ],
-  [
-   11.34,
-   "I deal the roles, I lead every night, and I never make mistakes."
-  ],
-  [
-   19.12,
-   "Come closer."
-  ],
-  [
-   20.46,
-   "I don't like repeating myself."
+   7.82,
+   "For some of you, this will be the last night."
   ]
  ],
  "mora-es": [
   [
-   0.18,
-   "Me llaman Mora."
+   0.1,
+   "Cae la noche."
   ],
   [
-   3.34,
-   "Quién soy no importa."
+   2.26,
+   "En las sombras, las garras se afilan."
   ],
   [
-   5.1,
-   "Esta noche, yo soy el amo del juego."
+   5.76,
+   "Cerrad los ojos, valientes aldeanos."
   ],
   [
-   8.76,
-   "Ninguna regla que aprender, nadie que arbitrar."
-  ],
-  [
-   12.18,
-   "Reparto los roles, dirijo cada noche y nunca me equivoco."
-  ],
-  [
-   18.64,
-   "Acercaos."
-  ],
-  [
-   20.02,
-   "No me gusta repetirme."
+   8.98,
+   "Para algunos de vosotros, esta podría ser la última noche."
   ]
  ],
  "nyx-fr": [
   [
-   0.12,
-   "On m'appelle Nyx."
+   0.28,
+   "Fermez les yeux, la nuit commence."
   ],
   [
-   1.46,
-   "La nuit, c'est moi."
-  ],
-  [
-   3.06,
-   "Autant vous y faire."
-  ],
-  [
-   4.66,
-   "Ce soir, la partie m'appartient."
-  ],
-  [
-   7.04,
-   "Aucune règle à apprendre, personne à désigner pour arbitrer."
-  ],
-  [
-   10.32,
-   "Je distribue les rôles, je mène chaque nuit et rien ne m'échappe."
-  ],
-  [
-   14.48,
-   "Installez-vous."
-  ],
-  [
-   15.62,
-   "Voyons qui ment le mieux."
+   3.32,
+   "Les Loups-Garous n'attendaient que ça pour sortir les griffes."
   ]
  ],
  "nyx-en": [
   [
-   0.18,
-   "They call me Nyx."
+   0.1,
+   "Close your eyes. The night begins."
   ],
   [
-   1.82,
-   "I am the night."
-  ],
-  [
-   3.08,
-   "Get used to it."
-  ],
-  [
-   4.44,
-   "Tonight, the game belongs to me."
-  ],
-  [
-   7.06,
-   "No rules to learn, no one to pick as referee."
-  ],
-  [
-   10.3,
-   "I deal the roles, I lead every night, and nothing escapes me."
-  ],
-  [
-   14.7,
-   "Settle in."
-  ],
-  [
-   15.68,
-   "Let's see who lies best."
+   3.04,
+   "The Werewolves have been waiting for this to bare their claws."
   ]
  ],
  "nyx-es": [
   [
-   0.18,
-   "Me llaman Nyx."
+   0.12,
+   "Cerrad los ojos, empieza la noche."
   ],
   [
-   1.62,
-   "La noche soy yo."
-  ],
-  [
-   3.28,
-   "Id acostumbrándoos."
-  ],
-  [
-   4.92,
-   "Esta noche, la partida es mía."
-  ],
-  [
-   7.38,
-   "Ninguna regla que aprender, nadie a quien elegir para arbitrar."
-  ],
-  [
-   11.32,
-   "Reparto los roles, dirijo cada noche y nada se me escapa."
-  ],
-  [
-   15.46,
-   "Poneos cómodos."
-  ],
-  [
-   16.66,
-   "A ver quién miente mejor."
+   3.3,
+   "Los Lobos solo esperaban esto para sacar las garras."
   ]
  ],
  "mora-lapin-fr": [
   [
-   0.05,
+   0.22,
    "Lapin Blanc, ouvre les yeux."
   ],
   [
-   2.99,
+   3.02,
    "Le Chasseur t'imagine déjà empaillé au-dessus de sa cheminée."
   ],
   [
-   6.62,
+   6.64,
    "Toujours en retard, hein ?"
   ],
   [
-   8.46,
+   8.54,
    "Demain, tu peux être en avance sur tout le monde."
   ],
   [
-   10.88,
+   10.94,
    "Veux-tu déclencher le chaos ?"
   ]
  ],
  "nyx-lapin-fr": [
   [
-   0.13,
+   0.2,
    "Lapin Blanc, ouvre les yeux."
   ],
   [
-   2.33,
-   "Le Chasseur t'imagine déjà empaillé au-dessus de sa cheminée."
+   2.36,
+   "Le Chasseur te cherche, mais tu peux déclencher le chaos."
   ],
   [
-   5.37,
-   "Toujours en retard, hein ?"
+   5.46,
+   "Demain, le village devra voter en vitesse, et toi, tu seras intouchable."
   ],
   [
-   7.0,
-   "Demain, tu peux être en avance sur tout le monde."
-  ],
-  [
-   9.05,
-   "Veux-tu déclencher le chaos ?"
+   10.16,
+   "Tu le déclenches ?"
   ]
  ]
 }
