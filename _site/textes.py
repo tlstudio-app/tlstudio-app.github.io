@@ -48,6 +48,7 @@ T["fr"] = dict(
                  ("Musique et bruitages", "L'ambiance est déjà dans l'app. Pas de playlist à chercher.")]),
     faq=dict(titre="Avant de jouer", liste=[
         ("Faut-il quelqu'un pour mener la partie ?", "Non. Dans Loup Garou : Night Claw, le narrateur audio appelle les rôles, annonce les morts et lance le vote. Tout le monde joue, du début à la fin."),
+        ("Comment on fait pour dire qu'on mange un joueur ?", "Sans un mot. Tout le monde ferme les yeux et le narrateur audio réveille les Loups-Garous. Ils se mettent d'accord par gestes, touchent le selfie de leur victime sur le téléphone, puis « Dévorer ce joueur ». Au matin, le village découvre s'il y a un mort."),
         ("À combien peut-on jouer ?", "De 5 à 24 joueurs autour d'un seul téléphone. À 5, l'app conseille un seul Loup-Garou ; à partir de 6, au moins deux."),
         ("Faut-il des cartes ?", "Non. Chaque joueur découvre sa carte sur le téléphone, puis le passe à son voisin."),
         ("Est-ce que ça marche sans internet ?", "Oui, une partie se joue entièrement hors connexion, une fois l'app installée."),
@@ -112,6 +113,7 @@ T["en"] = dict(
                  ("Music and sound effects", "The mood is built in. No playlist to hunt for.")]),
     faq=dict(titre="Before you play", liste=[
         ("Do we need someone to run the game?", "No. In Werewolf Game: Night Claw, the audio narrator calls the roles, announces the deaths and starts the vote. Everyone plays, from start to finish."),
+        ("How do the Wolves say who they want to eat?", "Without a word. Everyone closes their eyes and the audio narrator wakes the Werewolves. They agree with gestures, tap their victim's selfie on the phone, then “Devour this player”. In the morning, the village finds out if someone died."),
         ("Is Werewolf the same as Mafia?", "They share the same idea: a hidden minority eliminates players at night, and everyone votes by day. Werewolf swaps the mafia for wolves and adds more special roles."),
         ("How many players do you need?", "From 5 to 24 players around one phone. With 5, the app suggests a single Werewolf; from 6, at least two."),
         ("Does it work offline?", "Yes. Once the app is installed, a game plays entirely without a connection, and without cards."),
@@ -176,6 +178,7 @@ T["es"] = dict(
                  ("Música y efectos", "El ambiente ya viene en la app. No hace falta buscar una playlist.")]),
     faq=dict(titre="Antes de jugar", liste=[
         ("¿Alguien tiene que dirigir la partida?", "No. En Hombre Lobo: Night Claw, el narrador de voz llama a los roles, anuncia las muertes y abre la votación. Juega todo el mundo, de principio a fin."),
+        ("¿Cómo dicen los Lobos a quién se comen?", "Sin una palabra. Todos cierran los ojos y el narrador de voz despierta a los Hombres Lobo. Se ponen de acuerdo con gestos, tocan el selfie de su víctima en el móvil y luego «Devora a este jugador». Por la mañana, el pueblo descubre si hay algún muerto."),
         ("¿Cuántos jugadores hacen falta?", "De 5 a 24 jugadores alrededor de un solo móvil. Con 5, la app propone un único Hombre Lobo; a partir de 6, al menos dos."),
         ("¿Hacen falta cartas?", "No. Cada jugador descubre su carta en el móvil y se lo pasa al siguiente."),
         ("¿Funciona sin internet?", "Sí. Una vez instalada la app, la partida se juega entera sin conexión."),
