@@ -230,7 +230,7 @@ def accueil(l):
 <section class="galerie">{onde(1)}<div class="bloc"><div class="tete">{h2(r_["titre"])}<p>{e(r_["p"])}</p></div></div>
 <div class="bloc base"><p><b>{e(r_["base"])}</b></p><ul>{"".join(f'<li>{vignette(r, l, "150px")}</li>' for r in base)}</ul></div>
 <div class="bloc"><p class="puis">{e(r_["p2"])}</p></div>
-<div class="bloc suite"><p><b>{e(r_["alpha"])}</b> {e(r_["alpha_p"])}</p><div class="fleches"><button type="button" data-sens="-1" aria-label="{e(r_["retour"])}">‹</button><button type="button" data-sens="1" aria-label="{e(r_["defiler"])}">›</button></div></div>
+<div class="bloc suite"><p><b>{e(r_["alpha"])}</b></p><div class="fleches"><button type="button" data-sens="-1" aria-label="{e(r_["retour"])}">‹</button><button type="button" data-sens="1" aria-label="{e(r_["defiler"])}">›</button></div></div>
 <div class="defile" tabindex="0" role="region" aria-label="{e(r_["alpha"])}">{"".join(grande(r, l) for r in alpha)}</div>
 <div class="bloc"><a class="bouton" href="{url(l, "roles")}">{e(r_["tous"])}</a></div></section>
 {composer(l)}
