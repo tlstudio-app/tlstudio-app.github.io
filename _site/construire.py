@@ -94,9 +94,9 @@ def composer(l):
     t = T[l]["composer"]; return f'<section class="composer"><div class="bloc"><div>{h2(t["titre"])}{paras(t["p"])}</div>{panneau(l, 8, 2)}</div></section>'
 
 
-def glisse(pas, l):
-    """Les étapes ; sur téléphone et tablette, flèches de chaque côté pour les faire défiler."""
-    a, b = T[l]["pas"]; return (f'<div class="glisse"><ol class="pas">{pas}</ol><button type="button" data-sens="-1" aria-label="{e(a)}" disabled>‹</button><button type="button" data-sens="1" aria-label="{e(b)}">›</button></div>')
+def glisse(titre_, pas, l):
+    """Les étapes ; sur téléphone et tablette, flèches à droite du titre pour les faire défiler."""
+    a, b = T[l]["pas"]; return (f'<div class="glisse"><div class="titre-fleches">{titre_}<div class="fleches"><button type="button" data-sens="-1" aria-label="{e(a)}" disabled>‹</button><button type="button" data-sens="1" aria-label="{e(b)}">›</button></div></div><ol class="pas">{pas}</ol></div>')
 
 
 def voix(l, v, prise=""):
@@ -206,7 +206,7 @@ def accueil(l):
     return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1><p>{e(t["intro"])}</p>{badges(l)}</div></section>
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
-<section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre"])}{glisse(pas, l)}</div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
+<section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{glisse(h2(et["titre"]), pas, l)}</div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
 <section class="jour">{onde(0)}<img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy">{tache("width:300px;right:-120px;bottom:12%;opacity:.25")}<div class="bloc"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
 <section class="galerie">{onde(1)}<div class="bloc"><div class="tete">{h2(r_["titre"])}<p>{e(r_["p"])}</p></div></div>
 <div class="bloc base"><p><b>{e(r_["base"])}</b> {e(r_["base_p"])}</p><ul>{"".join(f'<li>{vignette(r, l, "150px")}</li>' for r in base)}</ul></div>
@@ -256,7 +256,7 @@ def fiche(l, r):
     pas = "".join(f'<li>{ecran(k, l, alt=f["alt"][k])}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(f["pas"], 1))
     corps = (f'<section class="affiche-role"><img class="decor" src="{g}-1600.webp" srcset="{g}-900.webp 900w, {g}-1600.webp 1600w" sizes="(max-width:760px) 100vw, 62vw" width="1600" height="1600" alt="{e(nom(r, l))}" fetchpriority="high"><div class="bloc">{nav}<h1>{e(nom(r, l))}</h1>'
              f'<p class="etiquettes"><span>{camp(r)}{e(t["camp"][r["camp"]])}</span>' + (f'<span class="est-alpha">{e(t["role_alpha"])}</span>' if r["alpha"] else "") + f'</p><p class="chapo">{e(f["intro"])}</p></div></section>'
-             f'<section class="pouvoir"><div class="bloc">{h2(f["pouvoir"])}{glisse(pas, l)}</div></section>'
+             f'<section class="pouvoir"><div class="bloc">{glisse(h2(f["pouvoir"]), pas, l)}</div></section>'
              f'<section class="narrateur"><div class="bloc"><div>{h2(f["ecoute"])}{paras(f["ecoute_p"])}</div><div><div class="duo">{voix(l, "mora", f["voix"])}{voix(l, "nyx", f["voix"])}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>'
              f'<section class="conseils">{onde(1)}<div class="bloc">' + "".join(f'<div><h2>{e(a)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in b)}</ul></div>' for a, b in f["conseils"]) + '</div></section>'
              f'<section class="tablee"><div class="bloc">{h2(f["compo"]["titre"])}{paras(f["compo"]["p"])}{table(l, f["compo"]["roles"])}</div></section>'
