@@ -42,13 +42,25 @@ else:
         i = ouvrir(f"{APP}/assets/roles/card/{r['id']}.webp").convert("RGB")
         ecrire(i, f"roles/{r['id']}", 720, 78); ecrire(i, f"roles/{r['id']}-360", 360, 78)
 d = ouvrir(f"{ICI}/sources/entete-deux-loups.webp").convert("RGB"); d = d.crop((0, 0, d.width, 1000))   # entête, image donnée par Lolly (2000 px)
+def premier_plan(d):
+    """Le village de l'entête, seul (parallaxe) : la silhouette noire reliée au bas de l'image, avec ses fenêtres et son chemin. Le dessin n'est pas modifié."""
+    import numpy as np
+    from PIL import ImageDraw, ImageFilter
+    a = np.asarray(d).astype(int); clair = a.max(2); m = Image.fromarray(np.where(clair <= 6, 255, 0).astype("uint8"))
+    ImageDraw.floodfill(m, (0, d.height - 1), 100); sol = np.asarray(m) == 100
+    c = Image.fromarray(np.where(sol, 0, 255).astype("uint8")); ImageDraw.floodfill(c, (0, 0), 100)   # le ciel ; ce qu'il n'atteint pas = les fenêtres
+    plein = np.asarray(c) != 100; plein[731:, 1000:1240] = True   # le chemin
+    bord = (np.asarray(Image.fromarray((plein * 255).astype("uint8")).filter(ImageFilter.MaxFilter(3))) > 0) & ~plein
+    alpha = np.where(plein, 255, np.where(bord, np.clip((26 - clair) * 9, 0, 160), 0))
+    return Image.fromarray(np.dstack([np.where(bord[..., None], 3, a), alpha]).astype("uint8"), "RGBA")
+for w in (1200, 2000): ecrire(premier_plan(d), f"img/entete-village-{w}", w, 80)
 for w in (1200, 2000): ecrire(d, f"img/entete-{w}", w, 82)
 d.crop((0, 0, 2000, 1050)).resize((1200, 630), Image.LANCZOS).save(f"{OUT}/img/partage.jpg", quality=84)
 for r in ("white_rabbit",):   # grand dessin carré de Lolly (Drive), pour l'entête de la fiche
     g = f"{DRIVE}/roles/grand/{r}.png"
     if os.path.exists(g):
         for w in (900, 1600): ecrire(ouvrir(g).convert("RGB"), f"roles/{r}-grand-{w}", w, 80)
-ECRANS = {"devorer": "werewolf_devorer-ce-joueur", "joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
+ECRANS = {"devorer": "werewolf_devorer-ce-joueur", "sorciere": "witch_guerir-sam", "joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
               "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin"}
 ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunter_tirer-lolly", "lapin-fin": "fin_chasseur-gagne"}   # pages encore en français seulement
 VOIX_FR = {"lapin": "night_white_rabbit_intro_first"}

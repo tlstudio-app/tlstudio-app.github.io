@@ -8,6 +8,8 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .fin .decor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .affiche::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#070304d9,#070304b8 32%,#07030400 54%)}
 .affiche .bloc{z-index:2;padding-block:120px 70px}
+/* Parallaxe : les loups et la lune défilent moins vite que leur village, et le village de la nuit moins vite que les téléphones */
+.affiche .decor:not(.devant){transform:translateY(var(--fond,0))}.roue .village{transform:translateY(calc(var(--v,0)*16%))}
 .affiche h1{font-size:min(5.5vw,11svh,5.8rem);line-height:.98}
 .affiche h1 small{display:block;font:700 clamp(1.15rem,1rem + .65vw,1.6rem)/1.35 "B612",sans-serif;margin-top:24px;max-width:min(21em,42vw);text-wrap:balance;color:var(--beige)}
 /* La table : le téléphone au centre, les joueurs autour, le soupçon passe de l'un à l'autre */
@@ -31,8 +33,8 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
 .astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:70px;width:clamp(76px,13vw,190px)}
 .lever{position:relative;isolation:isolate;max-width:440px;margin-inline:auto}.soleil{position:absolute;z-index:-1;right:7%;bottom:calc(100% - 8px);width:clamp(72px,9vw,124px);height:auto;pointer-events:none}
-/* Le soleil se lève derrière les téléphones : le mouvement inverse de la lune */
-.roue .soleil{transform:translate(calc((var(--t) - 1)*3vw),calc((1 - var(--t))*130%)) rotate(calc((var(--t) - 1)*60deg))}
+/* Le soleil se couche derrière les téléphones, avec le même mouvement que la lune */
+.roue .soleil{transform:translate(calc(var(--t)*-2vw),calc(var(--t)*max(30vh,180px))) rotate(calc(var(--t)*-60deg))}
 .roue .lune{transform:translate(calc(var(--l)*-5vw),calc(var(--l)*30vh)) rotate(calc(var(--l)*-60deg))}
 .nuit .village,.nuit::after,.jour{z-index:2}
 .cycle>section{padding:clamp(150px,17vw,220px) 0 clamp(120px,14vw,200px)}
@@ -87,9 +89,9 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 /* La phrase du narrateur s'affiche dans la marge, sans en ajouter */
 .p-accueil .narrateur .bloc>:last-child{position:relative}.p-accueil .sous-titre{position:absolute;left:0;right:0;top:100%;margin-top:14px;min-height:0}
 .a .nuit .village{height:44vw;bottom:calc(var(--sol) - 1px)}.a .nuit::after{content:"";position:absolute;inset:auto 0 0;height:var(--sol);background:#030303}
-.pas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,4.5vw,66px)}
-.pas li{text-align:center}.pas .ecran{width:min(78%,205px);margin-inline:auto}
-.pas li:nth-child(1) .ecran{transform:rotate(-4deg)}.pas li:nth-child(2) .ecran{transform:translateY(-14px) rotate(3deg)}.pas li:nth-child(3) .ecran{transform:rotate(-2.5deg)}.pas li:nth-child(4) .ecran{transform:translateY(-10px) rotate(3.5deg)}
+.pas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:clamp(40px,4.5vw,66px)}
+.pas li{text-align:center}.pas .ecran{width:min(82%,190px);margin-inline:auto}
+.pas li:nth-child(1) .ecran{transform:rotate(-4deg)}.pas li:nth-child(2) .ecran{transform:translateY(-14px) rotate(3deg)}.pas li:nth-child(3) .ecran{transform:rotate(-2.5deg)}.pas li:nth-child(4) .ecran{transform:translateY(-10px) rotate(3.5deg)}.pas li:nth-child(5) .ecran{transform:rotate(-3deg)}
 .titre-fleches{display:flex;justify-content:space-between;align-items:end;gap:14px}.titre-fleches .fleches{display:none}.titre-fleches h2{white-space:nowrap}.titre-fleches button{transition:background .2s}.titre-fleches button:disabled{background:#5d4646;color:#f6d7b4;box-shadow:0 4px 0 #3d2a2d;cursor:default}
 .dire{margin-top:36px}.dire .num{margin-inline:auto}.pas b{display:block;font:400 1.35rem/1.12 var(--titre);margin:14px 0 8px;text-wrap:balance}.pas p{max-width:19rem;margin-inline:auto;text-wrap:balance}
 .num{display:grid;place-items:center;width:52px;height:52px;font:400 1.5rem/1 "Bowlby One",var(--titre);color:var(--creme);background:var(--sang);clip-path:path("M22 1.500C32 0 37.500 4.700 44.700 8.800C51.500 13 52 22.400 49.400 31.200C46.300 41 38.500 50 28.600 50.400C18.200 51.500 12.500 46.800 6.800 41.600C.5 36-.5 27 2.600 18.700C5.700 9.400 12.500 3 22 1.500z")}

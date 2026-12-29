@@ -117,12 +117,19 @@
     compter();
   }
 
-  // The moon sets behind the village roofs, then the sun rises from behind the day screens
+  // Header parallax: the wolves and the moon scroll slower than the village in front of them
+  var affiche = document.querySelector(".affiche"), devant = affiche && affiche.querySelector(".devant"), attendu = false;
+  if (devant && !calme) {
+    var fond = function () { attendu = false; if (scrollY < affiche.offsetHeight + 100) affiche.style.setProperty("--fond", (Math.max(0, scrollY) * 0.16).toFixed(1) + "px"); };
+    addEventListener("scroll", function () { if (!attendu) { attendu = true; requestAnimationFrame(fond); } }, { passive: true }); fond();
+  }
+
+  // The moon sets behind the village roofs, then the sun sets the same way behind the day screens
   var cycle = document.querySelector(".cycle");
   if (cycle && !calme) {
-    var jour = cycle.querySelector(".jour"), village = cycle.querySelector(".village"), prevu = false;
+    var jour = cycle.querySelector(".jour"), nuit = cycle.querySelector(".nuit"), village = cycle.querySelector(".village"), prevu = false;
     var poser = function (v, y, de, a) { cycle.style.setProperty(v, Math.max(0, Math.min(1, (innerHeight * de - y) / (innerHeight * (de - a)))).toFixed(3)); };
-    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.7, 0.05); poser("--l", village.getBoundingClientRect().top, 0.85, 0.15); };
+    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.5, -0.3); var h = nuit.getBoundingClientRect(); poser("--l", h.top + village.offsetTop, 0.85, 0.15); poser("--v", h.top, 0.7, -h.height / innerHeight + 0.3); };
     addEventListener("scroll", function () { if (!prevu) { prevu = true; requestAnimationFrame(tourner); } }, { passive: true });
     addEventListener("resize", tourner); cycle.classList.add("roue"); tourner();
   }
