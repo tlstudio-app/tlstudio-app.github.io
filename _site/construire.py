@@ -140,11 +140,17 @@ def histoire(l):
             f'<p class="ecrire">{e(t["ecrire"])}<br><a href="mailto:contact@tlstudio.app">contact@tlstudio.app</a></p></div></div></section>')
 
 
+def deux(s, sur=False):
+    """Une phrase du slogan sur deux lignes, coupée au plus équilibré."""
+    m = s.split(" "); k = min(range(1, len(m)), key=lambda k: max(len(" ".join(m[:k])), len(" ".join(m[k:]))))
+    return " <br>".join(f'<span class="sur"><span>{e(x)}</span></span>' if sur else e(x) for x in (" ".join(m[:k]), " ".join(m[k:])))
+
+
 def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"][:3], 1))
     a, b = t["slogan"]
-    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:760px) 270vw, 108vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1><small>{e(t["h1"])}</small>{e(a)}<br><span class="sur"><span>{e(b)}</span></span></h1><div class="suite-titre"><p>{e(t["intro"])}</p>{badges(l)}<p class="offre">{e(t["offre"])}</p></div></div></section>
+    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:760px) 270vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1><small>{e(t["h1"])}</small>{deux(a)}<br>{deux(b, True)}</h1><p>{e(t["intro"])}</p>{badges(l)}<p class="offre">{e(t["offre"])}</p></div></section>
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
 <section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre"])}<ol class="pas">{pas}</ol></div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>

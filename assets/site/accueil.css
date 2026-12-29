@@ -1,14 +1,16 @@
 /* Une nuit au village. La page suit une partie, de la nuit au jour, puis la nuit revient. */
 body{background:#170508;color:var(--creme);color-scheme:dark}
 .langues,.menu{background:#040404a6}.menu{border-radius:24px;padding:0 8px}.langues a[aria-current]{background:var(--creme);color:var(--noir)}
-/* Entête : l'image reste entière, rien n'est posé dessus. Elle s'arrête au pied du château (743 px sur 1000), le texte commence sur le sol noir */
-.affiche{background:#030303;overflow:hidden;text-align:center}
-.affiche .decor{position:absolute;left:-8.3vw;top:-9.4vw;width:108.600vw;max-width:none;height:auto;aspect-ratio:2000/743;object-fit:cover;object-position:0 0}
+/* Entête : le titre est posé sur l'image, à gauche ; l'image est agrandie pour que les deux loups remplissent la droite */
+.affiche{min-height:min(100svh,1200px);display:flex;align-items:center;background:#030303;overflow:hidden}
+.affiche .decor{position:absolute;left:-7vw;top:-10vw;width:150vw;max-width:none;height:auto;aspect-ratio:2}
 .fin .decor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.affiche .bloc{z-index:2;padding-block:31.200vw 56px}
-.affiche h1{font-size:min(4.2vw,7.6svh,5.4rem)}
-.affiche h1 small{display:block;font:700 clamp(1.05rem,.95rem + .5vw,1.4rem)/1.35 "B612",sans-serif;margin-bottom:10px;color:var(--beige)}
-.affiche p{max-width:41rem;margin:14px auto 0}.affiche p.offre{font-size:.92rem;margin-top:12px;color:var(--beige)}.affiche .badges{margin-top:18px;justify-content:center}
+.affiche::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#070304d9,#070304b8 32%,#07030400 54%)}
+@media(min-width:1700px){.affiche .decor{top:-12vw}}
+.affiche .bloc{z-index:2;padding-block:120px 70px}
+.affiche h1{font-size:min(5.5vw,11svh,5.8rem);line-height:.98}
+.affiche h1 small{display:block;font:700 clamp(1.05rem,.95rem + .5vw,1.4rem)/1.35 "B612",sans-serif;margin-bottom:18px;color:var(--beige)}
+.affiche .bloc>p{max-width:33rem;margin-top:24px;font-size:1.1rem}.affiche .bloc>p.offre{font-size:.92rem;margin-top:16px;color:var(--beige)}
 .a .narrateur{padding:clamp(56px,8vw,120px) 0;background:linear-gradient(#030303,#470011b3 60%,#240009)}
 .a .narrateur .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
 .a h2+p{margin-top:26px}.a .choix{font-weight:700}
@@ -50,9 +52,10 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .fin .bloc{z-index:1;padding-block:clamp(90px,13vw,190px)}.a .fin h2{font-size:min(5.6rem,calc(80vw/(var(--n,14)*.69)))}.fin .badges{justify-content:center}.fin .offre{margin-inline:auto}
 .a .maquette{background:linear-gradient(#240009,#1c2d37)}
 @media(max-width:1000px){.portrait{aspect-ratio:3/5}.portrait img{height:62%}.base ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:761px) and (max-width:1000px){.affiche .decor{top:-4vw}.affiche .bloc{padding-top:38vw}.affiche h1{font-size:6vw}}
+@media(min-width:761px) and (max-width:1000px){.affiche{min-height:0}.affiche .decor{width:150vw;left:-24vw;top:-7vw}.affiche::before{display:none}.affiche .bloc{padding-block:50vw 60px}.affiche h1{font-size:7.4vw}}
 @media(max-width:760px){
- .affiche .decor{width:270vw;left:-95.800vw;top:-3vw}.affiche .bloc{padding-block:99vw 44px}.affiche h1{font-size:7.400vw}.affiche p{font-size:1rem}
+ .affiche{min-height:0}.affiche .decor{width:270vw;left:-95.800vw;top:-3vw}.affiche::before{display:none}
+ .affiche .bloc{padding-block:91vw 44px}.affiche h1{font-size:clamp(2rem,10.400vw,3.8rem)}.affiche h1 small{margin-bottom:12px}.affiche .bloc>p{margin-top:18px;font-size:1rem}.affiche .badges{margin-top:20px}
  .menu{background:none;padding:0}.a .partout h2,.a .faq h2{--w:88vw}
  .a .narrateur .bloc,.cycle .bloc,.tete,.a .partout .bloc,.a .faq .bloc{grid-template-columns:minmax(0,1fr)}
  .duo{gap:12px}.duo .voix-nyx{margin-top:24px}.duo .voix-mora{margin-bottom:24px}.voix{border-radius:20px}.voix button{width:calc(100% - 20px);bottom:10px;gap:8px;padding-right:10px}.voix figcaption{bottom:74px}.voix figcaption span{display:block;font-size:.85rem;padding:0 8px}.barres i{width:2px}
