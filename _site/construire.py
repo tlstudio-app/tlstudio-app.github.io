@@ -111,15 +111,6 @@ def voix(l, v, prise=""):
 
 ONDES = ["M0 60V34C30 35 134 42 183 39C232 36 251 23 297 19C343 15 405 13 461 15C517 17 573 28 632 30C691 32 766 30 815 29C864 28 885 26 926 24C967 22 1011 16 1062 16C1113 16 1168 18 1231 21C1294 24 1405 34 1440 37V60z",
          "M0 60V16C23 19 86 33 140 33C194 33 264 13 325 14C386 15 453 38 504 40C555 42 583 32 630 29C677 26 730 22 787 22C844 22 914 31 974 31C1034 31 1084 23 1144 21C1204 19 1285 18 1334 20C1383 22 1422 33 1440 36V60z"]
-def raconter(l):
-    """Pour qui aime raconter : la feuille « Voix et ambiance » de l'app (VolumeSettingsSheet), voix à 0 %, musique à 100 % (Lolly, 29 déc. 2026)."""
-    t = T[l]["raconter"]; av = lambda v: f'<img src="{A}/img/{v}-avatar.webp" width="126" height="126" alt="" loading="lazy">'
-    def son(ic, nom_, pc):
-        k = round(pc * 18 / 100); crans = "".join(f'<i class="on" style="opacity:{.15 + .85 * (i + 1) / k:.2f}"></i>' if i < k else "<i></i>" for i in range(18))
-        return f'<div class="son"><p>{ic}<b>{e(nom_)}</b><span>{pc}%</span></p><div class="crans">{crans}</div></div>'
-    return (f'<section class="raconter"><div class="bloc"><div class="reglages" role="img" aria-label="{e(t["alt"])}"><div class="vue" aria-hidden="true"><div class="feuille"><i class="poignee"></i><span class="fermer">{icone("plus")}</span><p class="nom-feuille">{e(t["ecran"])}</p>'
-            f'{son(av("mora"), "Mora", 0)}<p class="changer"><b>{e(t["changer"])}</b><span>{av("mora")}{av("nyx")}</span>{icone("next")}</p>{son(f"<em>{icone('music')}</em>", t["musique"], 100)}<span class="tester">{e(t["tester"])}{icone("play")}</span></div></div></div>'
-            f'<div>{h2(t["titre"])}{paras(t["p"])}</div></div></section>')
 def icone(n): return open(f"{ICI}/icones/{n}.svg").read().strip().replace("<svg ", f'<svg class="i-{n}" aria-hidden="true" ', 1)   # joueurs : dessinée par Lolly ; les autres viennent de l'app
 def onde(i): return f'<svg class="onde" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="{ONDES[i % 2]}"/></svg>'
 def tache(css): return f'<svg class="tache" style="{css}" viewBox="0 0 100 100" aria-hidden="true"><path d="M43 3C62 0 72 9 86 17C99 25 100 43 95 60C89 79 74 96 55 97C35 99 24 90 13 80C1 69-1 52 5 36C11 18 24 6 43 3z"/></svg>'
@@ -224,7 +215,6 @@ def accueil(l):
     return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1>{badges(l)}</div></section>
 {autour(l)}
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
-{raconter(l)}
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
 <section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{glisse(h2(et["titre"]), pas, l)}</div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
 <section class="jour">{onde(0)}<img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy">{tache("width:300px;right:-120px;bottom:12%;opacity:.25")}<div class="bloc"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>

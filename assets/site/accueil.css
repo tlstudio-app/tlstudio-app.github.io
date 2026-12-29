@@ -139,20 +139,6 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 /* Cinq points : une seule rangée sur ordinateur ; sur tablette, le dernier prend toute la largeur */
 @media(min-width:1001px){.a .partout .bloc{grid-template-columns:minmax(0,1fr);gap:30px}.a .partout dl{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(20px,2.6vw,36px)}.a .partout dl>div{display:grid;grid-row:span 2;grid-template-rows:subgrid}}
 @media(min-width:761px) and (max-width:1000px){.a .partout dl>:last-child{grid-column:1/-1}}
-/* Pour qui aime raconter : la feuille « Voix et ambiance » de l'app, mêmes mesures */
-.raconter{background:#240009;padding:var(--air) 0 34px}.raconter .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
-.reglages{container-type:inline-size;width:min(91%,350px);margin-inline:auto;color:#feeed3;transform:rotate(-3deg)}.reglages .vue{height:auto;background:none;border-radius:calc(28*var(--u));box-shadow:0 30px 60px -16px #000c}
-.feuille{position:relative;padding:calc(34*var(--u)) calc(16*var(--u)) calc(34*var(--u));background:#560820}
-.poignee{position:absolute;top:calc(15*var(--u));left:50%;width:calc(32*var(--u));height:calc(4*var(--u));margin-left:calc(-16*var(--u));border-radius:9px;background:#feeed3;opacity:.4}
-.fermer{position:absolute;top:calc(16*var(--u));right:calc(16*var(--u));width:calc(24*var(--u));height:calc(24*var(--u))}.fermer svg{display:block;width:100%;height:100%;transform:rotate(45deg)}
-.vue .nom-feuille{padding:calc(16*var(--u)) 0 calc(48*var(--u));text-align:center;font-weight:700;font-size:calc(28*var(--u))}
-.vue .son p{display:flex;align-items:center;gap:calc(8*var(--u));margin-bottom:calc(12*var(--u))}.son img,.son em,.changer img{width:calc(42*var(--u));height:calc(42*var(--u));border-radius:50%}
-.son em{display:grid;place-items:center;background:var(--sang);color:#fff6e7}.son em svg{width:calc(20*var(--u));height:calc(23*var(--u))}.son b{flex:1;font:400 calc(20*var(--u))/1.2 var(--titre)}.son p span{font:400 calc(14*var(--u))/1 "Bowlby One",var(--titre)}
-.crans{display:flex;justify-content:space-between;gap:calc(4*var(--u))}.crans i{flex:0 1 calc(16*var(--u));height:calc(62*var(--u));border-radius:calc(8*var(--u));background:#fff6e71a}.crans .on{background:linear-gradient(#fa005b,#ffd8de 30%,#fff 50%,#ffd8de 70%,#fa005b);box-shadow:0 0 calc(36*var(--u)) #fa005b}
-.vue .changer{display:flex;align-items:center;gap:calc(8*var(--u));margin:calc(24*var(--u)) 0;padding:calc(8*var(--u)) 0 calc(32*var(--u));border-bottom:1px solid #feeed380}.changer b{flex:1}.changer span{display:flex}.changer img+img{margin-left:calc(-16*var(--u))}.changer img:first-child{position:relative;z-index:1}.changer svg{width:calc(16*var(--u));height:calc(16*var(--u))}
-.tester{display:flex;align-items:center;justify-content:center;gap:calc(8*var(--u));height:calc(56*var(--u));margin-top:calc(40*var(--u));border-radius:calc(28*var(--u));background:#feeed3;color:#040404;font-weight:700;font-size:calc(20*var(--u));box-shadow:0 calc(6*var(--u)) 0 #f07fa2}.tester svg{width:calc(24*var(--u));height:calc(24*var(--u))}
-@media(max-width:1000px){.raconter h2{--w:46vw}}
-@media(max-width:760px){.raconter h2{--w:88vw}.raconter .bloc{grid-template-columns:minmax(0,1fr)}.raconter .bloc>:last-child{order:-1}}
 /* ───── Fiche de rôle */
 .fil{display:flex;flex-wrap:wrap;gap:4px 10px;font-weight:700;font-size:.95rem;margin-bottom:18px;color:var(--beige)}.fil a::after{content:"/";display:inline-block;margin-left:10px;color:var(--sang)}.fil a{padding:6px 0;text-underline-offset:4px}.fil span{padding:6px 0}
 .chapo{font-size:clamp(1.1rem,1rem + .45vw,1.35rem);line-height:1.55}
