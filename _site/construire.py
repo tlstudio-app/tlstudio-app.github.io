@@ -117,7 +117,7 @@ def raconter(l):
     def son(ic, nom_, pc):
         k = round(pc * 18 / 100); crans = "".join(f'<i class="on" style="opacity:{.15 + .85 * (i + 1) / k:.2f}"></i>' if i < k else "<i></i>" for i in range(18))
         return f'<div class="son"><p>{ic}<b>{e(nom_)}</b><span>{pc}%</span></p><div class="crans">{crans}</div></div>'
-    return (f'<section class="raconter"><div class="bloc"><div class="telephone" role="img" aria-label="{e(t["alt"])}"><div class="vue" aria-hidden="true">{ecran("loups", l, alt=" ")}<div class="feuille"><i class="poignee"></i><span class="fermer">{icone("plus")}</span><p class="nom-feuille">{e(t["ecran"])}</p>'
+    return (f'<section class="raconter"><div class="bloc"><div class="reglages" role="img" aria-label="{e(t["alt"])}"><div class="vue" aria-hidden="true"><div class="feuille"><i class="poignee"></i><span class="fermer">{icone("plus")}</span><p class="nom-feuille">{e(t["ecran"])}</p>'
             f'{son(av("mora"), "Mora", 0)}<p class="changer"><b>{e(t["changer"])}</b><span>{av("mora")}{av("nyx")}</span>{icone("next")}</p>{son(f"<em>{icone('music')}</em>", t["musique"], 100)}<span class="tester">{e(t["tester"])}{icone("play")}</span></div></div></div>'
             f'<div>{h2(t["titre"])}{paras(t["p"])}</div></div></section>')
 def icone(n): return open(f"{ICI}/icones/{n}.svg").read().strip().replace("<svg ", f'<svg class="i-{n}" aria-hidden="true" ', 1)   # joueurs : dessinée par Lolly ; les autres viennent de l'app
