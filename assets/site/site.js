@@ -128,7 +128,7 @@
   var affiche = document.querySelector(".affiche");
   if (affiche && !calme) {
     // layer: [share of the scroll it holds back, slide with the mouse in % of the width]
-    var plans = { ciel: [0.45, 0], lune: [0.62, 3], loups: [0.4, 1.4], taches: [0.16, -2.2] }, but = [0, 0], ici = [0, 0], anime = false;
+    var plans = { ciel: [0.5, 0], lune: [0.72, 5.5], loups: [0.52, 3], taches: [0.2, -4] }, but = [0, 0], ici = [0, 0], anime = false;
     var dessiner = function () {
       ici = ici.map(function (v, i) { return v + (but[i] - v) * 0.1; });
       var y = Math.min(affiche.offsetHeight, Math.max(0, -affiche.getBoundingClientRect().top)), vw = innerWidth / 100;

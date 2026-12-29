@@ -28,7 +28,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#170
 </head>
 <body>
 <nav class="barre" aria-label="Aperçu">
-<span class="note">Aperçu privé, rien n'est en ligne</span><span class="ver">Version VERSION_APERCU</span>
+<span class="note">Aperçu privé, rien n'est en ligne</span><span class="ver">Version VERSION_APERCU<span id="mesure"></span></span>
 <div class="groupe" role="group" aria-label="Version"><button type="button" data-d="c" id="accueil">Accueil</button></div>
 <button type="button" id="plan">Plan<span class="long"> des pages</span></button>
 <div class="groupe vue" role="group" aria-label="Taille"><button type="button" data-v="">Ordinateur</button><button type="button" data-v="tel">Téléphone</button></div>
@@ -58,6 +58,8 @@ if(document.getElementById("plan"))document.getElementById("plan").addEventListe
 tous("[data-v]").forEach(function(b){b.addEventListener("click",function(){scene.classList.toggle("tel",b.dataset.v==="tel");etat(location.hash==="#plan")})});
 tous("[data-essai]").forEach(function(b){b.addEventListener("click",function(){var e=b.dataset.essai;essai.open=false;if(e!=="retour")oublier();aller("#fr-accueil",e==="retour"?"entree":"entree&nav="+e)})});
 addEventListener("blur",function(){essai.open=false});
+// Lolly ne voyait pas le parallaxe : la barre dit en direct de combien les loups ont bougé
+setInterval(function(){var t="";try{var f=cadre.contentWindow,l=f.document.querySelector(".affiche .loups");if(l)t=f.matchMedia("(prefers-reduced-motion: reduce)").matches?" · animations réduites par l'ordinateur":" · loups : "+((/\((.*)\)/.exec(l.style.transform)||[0,"0,0"])[1].split(",").slice(0,2).map(function(x){return Math.round(parseFloat(x))+" px"}).join(" / "))}catch(x){t=" · ?"}document.getElementById("mesure").textContent=t},200);
 lire();
 })();
 </script>
