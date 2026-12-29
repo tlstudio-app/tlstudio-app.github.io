@@ -1,4 +1,4 @@
-"""Ajoute à l'aperçu les trois premières versions de l'accueil (A, B, C), pour comparer.  python3 _site/avant.py <dossier de l'aperçu>
+"""Ajoute à l'aperçu les premières versions de l'accueil (A et B) à côté de l'actuelle (C), pour comparer.  python3 _site/avant.py <dossier de l'aperçu>
 Elles sont reconstruites depuis l'historique git ; seuls les fichiers qui ont changé depuis sont copiés, dans avant/."""
 import filecmp, glob, os, re, shutil, subprocess, sys, tempfile
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SORTIE = os.path.abspath(sys.argv[1]); COMMIT = "b37c57a"
@@ -14,6 +14,10 @@ with tempfile.TemporaryDirectory() as t:
         h = open(p).read(); open(p, "w").write(re.sub(r"\.\./(assets/[\w./-]+)", lambda m: m[0] if m[1] in propres else "../" + m[0], h))
     for p in glob.glob(f"{SORTIE}/avant/assets/site/*.css"):
         h = open(p).read(); open(p, "w").write(h.replace("url(polices/", "url(../../../assets/site/polices/"))
-    open(f"{SORTIE}/avant/index.html", "w").write(open(f"{t}/a/index.html").read().replace("url(assets/", "url(../assets/").replace("</style>", ".barre{justify-content:center}.note,.vue,.barre details{display:none!important}</style>", 1))
+    # C, la direction choisie, ouvre l'accueil actuel : l'ancien C prêtait à confusion
+    barre = open(f"{t}/a/index.html").read()
+    for a, b in (('"pages/page.html#"+nom', '(nom.slice(0,2)==="c-"?"../pages/page.html#"+nom.slice(2):"pages/page.html#"+nom)'), (" : La nuit, étape par étape", " : la version actuelle")):
+        assert a in barre, a; barre = barre.replace(a, b)
+    open(f"{SORTIE}/avant/index.html", "w").write(barre.replace("url(assets/", "url(../assets/").replace("</style>", ".barre{justify-content:center}.note,.vue,.barre details{display:none!important}</style>", 1))
 p = f"{SORTIE}/index.html"; h = open(p).read(); open(p, "w").write(h.replace('id="avant" hidden', 'id="avant"'))
 print(len(propres), "fichiers propres aux anciennes versions")
