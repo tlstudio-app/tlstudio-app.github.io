@@ -120,3 +120,10 @@ details p{padding:0 40px 22px 0;max-width:44rem}
 }
 @media(max-width:560px){.tapis.grandes{display:flex;gap:16px;margin-inline:calc(-1*var(--marge));padding:4px var(--marge) 20px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.tapis.grandes::-webkit-scrollbar{display:none}.tapis.grandes .grande{flex:none;width:74vw;max-width:300px;scroll-snap-align:center}.tapis{grid-template-columns:repeat(2,minmax(0,1fr))}.badges{gap:8px}.badges img{height:clamp(40px,12vw,46px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Tous les rôles : sur téléphone, deux cartes par ligne, la description sous le dessin pour rester lisible */
+.tous [hidden]{display:none!important}.tous .groupe::first-letter{text-transform:uppercase}
+.filtre{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.filtre button{min-height:46px;padding:0 20px;border:2px solid #f6d7b466;border-radius:23px;background:none;color:var(--creme);font:700 1rem "B612",sans-serif;cursor:pointer}.filtre button:hover{border-color:var(--creme)}.filtre [aria-pressed=true]{background:var(--sang);border-color:var(--sang);color:#fff}.filtre span{margin-left:4px;font-weight:400}
+@media(max-width:560px){.filtre{gap:8px}.filtre button{padding:0 13px;font-size:.95rem}}
+.tous .groupe{margin-top:40px}.tous .tapis.grandes{margin-top:20px}
+@media(max-width:560px){.tous .tapis.grandes{display:grid;gap:12px;margin-inline:0;padding:0;overflow:visible}.tous .tapis.grandes .grande{width:auto;max-width:none;display:flex}.tous .grande .cadre{aspect-ratio:auto;flex:1;display:block}.tous .grande .texte{position:static;display:block;height:auto;padding:8px 8px 12px}.tous .grande b{font-size:min(8.6cqw,1rem)}.tous .grande .texte span{font-size:.8rem;line-height:1.35}}

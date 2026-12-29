@@ -65,11 +65,12 @@ T["fr"] = dict(
               independant="Jeu indépendant, sans lien avec Les Loups-Garous de Thiercelieux."),
     reseaux=[("Instagram", "https://www.instagram.com/night_claw_loup_garou"), ("TikTok", "https://www.tiktok.com/@nightclawgame"), ("YouTube", "https://www.youtube.com/@night_claw_loup_garou")],
     bandeau=("Tu préfères lire en français ?", "Voir en français", "Fermer"),
+    filtre=("Filtrer par camp", "Tous", "Loups", "Villageois"),
     camp=dict(villagers="Camp du village", werewolves="Camp des Loups-Garous", white_wolf="Joue en solitaire"),
     bientot="Page en préparation", retour_accueil="Retour à l'accueil",
     pages=dict(
         regles=("Règles du Loup-Garou : le déroulé d'une partie", "Voici ce que cette page expliquera.", ["Le but du jeu, en trois phrases", "Combien de Loups selon le nombre de joueurs, de 5 à 24", "La nuit, rôle par rôle, dans l'ordre", "Le jour : les morts, le débat, le vote, le Chef de Village", "Qui gagne, et le cas des Amoureux", "Jouer avec le narrateur audio"]),
-        roles=("Tous les rôles du Loup-Garou", "Les 18 rôles de Loup Garou : Night Claw. Chacun aura sa page complète.", []),
+        roles=("Tous les rôles du Loup-Garou", "Les 18 rôles de Loup Garou : Night Claw : ce que fait chaque carte, en une phrase ou deux.", []),
         blog=("Le blog", "Les sujets seront proposés à Lolly avant d'être écrits. On y trouvera :", ["Des compositions prêtes à jouer selon le nombre de joueurs", "Des conseils pour jouer un rôle, ou pour le démasquer", "Des histoires de vraies parties", "Les nouveaux rôles et leurs coulisses"]),
         role=("Sur cette page, bientôt :", ["Son pouvoir, expliqué avec un exemple", "Comment bien le jouer, et comment le démasquer", "Avec quels rôles l'associer", "Les questions qu'on se pose en pleine partie"])),
 )
@@ -133,11 +134,12 @@ T["en"] = dict(
     pied=dict(privacy="Privacy policy", terms="Terms of use", halloween="Halloween 2026", jeu="The game", studio="T&L Studio", suivre="Follow us", independant="An independent game by T&L Studio."),
     reseaux=[("Instagram", "https://www.instagram.com/night_claw_werewolf"), ("YouTube", "https://www.youtube.com/@night_claw_werewolf")],
     bandeau=("Would you rather read this in English?", "View in English", "Close"),
+    filtre=("Filter by side", "All", "Wolves", "Villagers"),
     camp=dict(villagers="Village side", werewolves="Werewolf side", white_wolf="Plays alone"),
     bientot="Page in progress", retour_accueil="Back to home",
     pages=dict(
         regles=("Werewolf rules: how a game works", "Here is what this page will cover.", ["The goal, in three sentences", "How many Werewolves for 5 to 24 players", "The night, role by role, in order", "The day: deaths, debate, vote, Village Chief", "Who wins, and what happens with the Lovers", "Werewolf and Mafia: what changes"]),
-        roles=("All the Werewolf roles", "The 18 roles in Werewolf Game: Night Claw. Each one will get its own page.", []),
+        roles=("All the Werewolf roles", "The 18 roles in Werewolf Game: Night Claw, and what each card does, in a sentence or two.", []),
         blog=("The blog", "What you will find here:", ["Ready-made role setups by number of players", "How to play a role, or catch the person playing it", "Stories from real games", "New roles and how they were made"]),
         role=("Coming to this page:", ["Its power, explained with an example", "How to play it well, and how to spot it", "Which roles go well with it", "Questions that come up mid-game"])),
 )
@@ -201,11 +203,12 @@ T["es"] = dict(
     pied=dict(privacy="Política de privacidad", terms="Condiciones de uso", halloween="Halloween 2026", jeu="El juego", studio="T&L Studio", suivre="Síguenos", independant="Un juego independiente de T&L Studio."),
     reseaux=[("Instagram", "https://www.instagram.com/night_claw_hombre_lobo"), ("YouTube", "https://www.youtube.com/@night_claw_hombre_lobo")],
     bandeau=("¿Prefieres leerlo en español?", "Ver en español", "Cerrar"),
+    filtre=("Filtrar por bando", "Todos", "Lobos", "Aldeanos"),
     camp=dict(villagers="Bando del pueblo", werewolves="Bando de los Hombres Lobo", white_wolf="Juega en solitario"),
     bientot="Página en preparación", retour_accueil="Volver al inicio",
     pages=dict(
         regles=("Reglas del Hombre Lobo: cómo va una partida", "Esto es lo que explicará esta página.", ["El objetivo, en tres frases", "Cuántos Lobos según el número de jugadores, de 5 a 24", "La noche, rol por rol, en orden", "El día: las muertes, el debate, la votación, el Líder de la Aldea", "Quién gana, y el caso de los Enamorados", "Jugar con el narrador de voz"]),
-        roles=("Todos los roles del Hombre Lobo", "Los 18 roles de Hombre Lobo: Night Claw. Cada uno tendrá su propia página.", []),
+        roles=("Todos los roles del Hombre Lobo", "Los 18 roles de Hombre Lobo: Night Claw y lo que hace cada carta, en una o dos frases.", []),
         blog=("El blog", "Aquí encontrarás:", ["Repartos listos según el número de jugadores", "Cómo jugar un rol, o cómo descubrirlo", "Historias de partidas reales", "Los nuevos roles y cómo se crearon"]),
         role=("Muy pronto en esta página:", ["Su poder, con un ejemplo", "Cómo jugarlo bien y cómo descubrirlo", "Con qué roles combinarlo", "Las dudas que surgen en plena partida"])),
 )

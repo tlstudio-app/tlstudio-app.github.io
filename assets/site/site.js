@@ -65,6 +65,15 @@
   });
 
   // Balance gauge: same weights and thresholds as the app
+  // All the roles: show one side only (the headings follow the number of cards left)
+  tous(".filtre button").forEach(function (bt) { bt.addEventListener("click", function () {
+    tous(".filtre button").forEach(function (x) { x.setAttribute("aria-pressed", x === bt); });
+    tous(".tous .tapis").forEach(function (g) {
+      var n = tous(".grande", g).filter(function (c) { c.hidden = !!bt.dataset.camp && c.dataset.camp !== bt.dataset.camp; return !c.hidden; }).length, h = g.previousElementSibling, nb = h.querySelector("span");
+      g.hidden = h.hidden = !n; nb.hidden = !!bt.dataset.camp;
+    });
+  }); });
+
   var pan = document.querySelector(".panneau");
   if (pan) {
     var total = +pan.dataset.joueurs, dits = JSON.parse(pan.dataset.textes), loups = +pan.querySelector("[data-loups]").textContent, reste, minuteur;
@@ -108,12 +117,12 @@
     compter();
   }
 
-  // The moon sets behind the village roofs, then the sun rolls in above the day screens
+  // The moon sets behind the village roofs, then the sun rises from behind the day screens
   var cycle = document.querySelector(".cycle");
   if (cycle && !calme) {
     var jour = cycle.querySelector(".jour"), village = cycle.querySelector(".village"), prevu = false;
     var poser = function (v, y, de, a) { cycle.style.setProperty(v, Math.max(0, Math.min(1, (innerHeight * de - y) / (innerHeight * (de - a)))).toFixed(3)); };
-    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.8, -0.05); poser("--l", village.getBoundingClientRect().top, 0.85, 0.15); };
+    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.7, 0.05); poser("--l", village.getBoundingClientRect().top, 0.85, 0.15); };
     addEventListener("scroll", function () { if (!prevu) { prevu = true; requestAnimationFrame(tourner); } }, { passive: true });
     addEventListener("resize", tourner); cycle.classList.add("roue"); tourner();
   }

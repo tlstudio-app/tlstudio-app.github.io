@@ -53,6 +53,8 @@ serveur.listen(0, async () => {
       const trop = await f.evaluate(() => { const W = document.documentElement.clientWidth; return [document.documentElement.scrollWidth - W, [...document.querySelectorAll("h1,h2,h3,.sur,p,summary,.badges,.haut a")].filter(x => !x.closest(".defile,.pas,.eventail,.main,.passer,.notice ol") && !x.matches(".passer")).filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1); }).map(x => x.textContent.slice(0, 30))]; });
       if (trop[0] > 0 || trop[1].length) dire(false, `débordement ${l} ${c}`, JSON.stringify(trop));
     }
+    await p.evaluate(() => { location.hash = "#fr-roles"; }); f = await attendre(p, "fr-roles");
+    for (const [c, n] of [["werewolves", 3], ["villagers", 15], ["", 18]]) { await f.click(`.filtre [data-camp="${c}"]`); const vus = await f.evaluate(() => [...document.querySelectorAll(".tous .grande")].filter(x => x.offsetWidth).length); dire(vus === n, "filtre des rôles " + (c || "tous"), vus); }
     dire(!p.soucis.length, "aucune erreur ni fichier manquant", p.soucis.slice(0, 3).join(" | ")); await p.context().close();
   }));
   if (images) await Promise.all([["ordi", 1440, 900, "#fr-accueil"], ["tab", 820, 1100, "#fr-accueil"], ["mob", 390, 800, "#fr-accueil"], ["ordi-role", 1440, 900, "#fr-role-white_rabbit"]].map(async ([n, w, h, x]) => { const p = await ouvrir(w, h, x); await p.waitForTimeout(600); await p.screenshot({ path: `${images}/${n}.png` }); await p.context().close(); }));

@@ -30,9 +30,9 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .cycle{position:relative;isolation:isolate;overflow-x:clip}
 .astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
 .astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:70px;width:clamp(76px,13vw,190px)}
-/* Le soleil roule dans la bande vide au-dessus des écrans : il ne passe jamais derrière un texte */
-.soleil{position:absolute;z-index:1;top:clamp(20px,1.8vw,26px);right:max(4vw,calc((100% - 1240px)/2));width:clamp(72px,9.600vw,144px);pointer-events:none}
-.roue .soleil{transform:translateX(calc((var(--t) - 1)*70vw)) rotate(calc((var(--t) - 1)*360deg))}
+.lever{position:relative;isolation:isolate;max-width:440px;margin-inline:auto}.soleil{position:absolute;z-index:-1;right:7%;bottom:calc(100% - 8px);width:clamp(72px,9vw,124px);height:auto;pointer-events:none}
+/* Le soleil se lève derrière les téléphones : le mouvement inverse de la lune */
+.roue .soleil{transform:translate(calc((var(--t) - 1)*3vw),calc((1 - var(--t))*130%)) rotate(calc((var(--t) - 1)*60deg))}
 .roue .lune{transform:translate(calc(var(--l)*-5vw),calc(var(--l)*30vh)) rotate(calc(var(--l)*-60deg))}
 .nuit .village,.nuit::after,.jour{z-index:2}
 .cycle>section{padding:clamp(150px,17vw,220px) 0 clamp(120px,14vw,200px)}
