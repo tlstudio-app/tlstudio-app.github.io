@@ -1,0 +1,43 @@
+# Site de Loup Garou : Night Claw (tlstudio.app)
+
+Site public de l'app, fait avec Lolly (Aurélie, product designer et illustratrice) et Tito (Anthony, développeur). Lolly ne code pas et ne touche pas à git : lui parler en français, simplement, et montrer plutôt qu'expliquer. Lui poser une question seulement si elle seule peut trancher.
+
+## Règle absolue : rien en ligne sans accord
+
+- `main` = le site en ligne. Travailler seulement sur la branche de la session.
+- Aucune fusion ni push dans `main`, aucune pull request, sans l'accord explicite de Lolly **et** de Tito. (La règle « fusion dans main dès validation » du dépôt marketing concerne les vidéos, pas ce site.)
+- Dépôt public : une branche poussée est lisible par tous. Rien de confidentiel ici (stats, chiffres, stratégie, recherches visées). Le plan des pages et la stratégie vivent dans le dépôt privé `night-claw-marketing`, dossier `strategie/`.
+
+## Ne jamais modifier
+
+`/nightclaw/index.html` (redirection vers les stores, utilisée par l'app), `/nightclaw/halloween-2026/`, `/nightclaw/privacy/`, `/nightclaw/terms/`, `.well-known/`, `CNAME`, et les images dont ces pages se servent dans `assets/`.
+
+## Adresses et langues
+
+- Le site de l'app est à la racine. T&L Studio et l'histoire de Lolly et Tito sont en bas de page.
+- Français à la racine, sans `/fr/` : `/`, `/regles/`, `/roles/` + une page par rôle, `/blog/`. Anglais sous `/en/`, espagnol sous `/es/`, adresses traduites (`/en/rules/`, `/es/reglas/`).
+- Sélecteur FR / EN / ES en haut de toutes les pages, qui garde le visiteur sur la même page. Article absent dans une langue : le sélecteur mène au blog de cette langue.
+- Langue choisie = retenue (`localStorage.lang`, la clé de l'ancien accueil) : à la visite suivante sur la racine, le visiteur va sur cette version. Première visite : jamais de redirection selon le navigateur, seulement un bandeau « View in English » / « Ver en español ».
+- EN et ES sont adaptés, pas traduits mot à mot. En anglais, parler aussi de « Mafia ».
+
+## Textes
+
+- Règles du jeu et noms de rôles : `night-claw-app/src/locales/{fr,en,es}.json` et le code font foi, puis les fiches stores. Une doc plus ancienne ne prime jamais.
+- « Maître du jeu » et « gratuit » sont autorisés ici (interdits dans les vidéos). « Gratuit » doit être exact : des parties sont offertes au début, l'app entière n'est pas gratuite. Nombre de parties : `free-game-limit` dans l'app (`appConfig.ts`) **et** dans PostHog, à revérifier avant chaque publication (2 au 29 déc. 2026).
+- Aucun avis, chiffre ou témoignage inventé. Ne jamais promettre une position sur Google.
+- Ne pas laisser croire à un lien avec Les Loups-Garous de Thiercelieux.
+- Slogan, à ne jamais modifier : « Pose ton téléphone. La soirée commence. »
+- Articles utiles, nourris de nos rôles et de vraies parties, pas de remplissage.
+
+## Bases Google (chaque page)
+
+Contenu dans le HTML (pas ajouté par JavaScript), un titre et une description uniques, canonical, hreflang fr / en / es + x-default, sitemap, données structurées adaptées, images légères avec dimensions, liens entre rôles, règles et articles.
+
+## Comment c'est fait
+
+- `_site/` = la source. `python3 _site/construire.py` écrit les pages HTML ; ne pas modifier une page construite à la main.
+  - `_site/textes.py` : les textes des 3 langues. `_site/roles.json` : noms et descriptions, tirés de l'app (`python3 _site/importer_app.py`).
+  - `_site/images.py` : images, polices et voix allégées dans `assets/site/`, depuis l'app et le Drive. Couleurs jamais retouchées (Display P3 converti en sRGB par le profil).
+- `python3 _site/apercu.py <dossier> [plan.html]` (barre : `_site/apercu.html`) fabrique l'aperçu navigable de Lolly **à partir des pages construites**. Un seul artefact privé, toujours le même lien, mis à jour à chaque retour.
+- Avant de donner l'aperçu : `node _site/tester.js <dossier>` (navigation, langues, mobile, ordinateur), puis regarder les images.
+- Étape 1 (29 déc. 2026) : deux directions d'accueil dans `_directions/a/` et `_directions/b/` (noindex). L'accueil en ligne `index.html` n'est pas touché. Une fois la direction choisie : supprimer `_directions/`, construire à la racine, reprendre de l'ancien accueil la balise `google-site-verification` et les statistiques PostHog, mettre à jour `sitemap.xml`.

@@ -1,0 +1,59 @@
+/* Direction A : une nuit au village. La page suit une partie, de la nuit au jour, puis la nuit revient. */
+body{background:#170508;color:var(--creme);color-scheme:dark}
+.langues,.menu{background:#040404a6}.menu{border-radius:24px;padding:0 8px}.langues a[aria-current]{background:var(--creme);color:var(--noir)}
+.affiche{min-height:min(100svh,980px);display:flex;align-items:center;background:#1a0f14;overflow:hidden}
+.affiche .decor,.fin .decor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 40%}
+.affiche::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#120509d9,#12050999 38%,#12050900 62%),linear-gradient(0deg,#170508,#17050800 22%)}
+.affiche .bloc{z-index:2;padding-block:120px 70px}
+.affiche h1{font-size:min(5.5vw,11svh,5.8rem);line-height:.98}
+.affiche h1 small{display:block;font:700 clamp(1.05rem,.95rem + .5vw,1.4rem)/1.35 "B612",sans-serif;margin-bottom:18px;color:var(--beige)}
+.affiche .bloc>p{max-width:33rem;margin-top:24px;font-size:1.1rem}.affiche .bloc>p.offre{font-size:.92rem;margin-top:16px;color:var(--beige)}
+.a .narrateur{padding:clamp(56px,8vw,120px) 0;background:linear-gradient(#170508,#47001199 60%,#240009)}
+.a .narrateur .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.a h2+p{margin-top:26px}.a .choix{font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo .voix{aspect-ratio:3/4.6}.duo .voix-nyx{margin-top:44px}.duo .voix-mora{margin-bottom:44px}
+/* La Lune et le Soleil, sur la même roue */
+.cycle{position:relative;isolation:isolate;overflow-x:clip}
+.astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
+.astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:70px;width:clamp(76px,13vw,190px)}
+.soleil{visibility:hidden}.roue .soleil{visibility:visible;transform:translate(calc((var(--t) - 1)*110vw),calc((1 - var(--t))*40vh)) rotate(calc((var(--t) - 1)*180deg))}
+.roue .lune{transform:translate(calc(var(--t)*40vw),calc(var(--t)*30vh)) rotate(calc(var(--t)*90deg))}
+.cycle>section{padding:clamp(150px,17vw,220px) 0 clamp(120px,14vw,200px)}
+.cycle .bloc{z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.nuit{background:linear-gradient(#240009,#1c2d37 78%);overflow:hidden}
+.nuit .village{position:absolute;left:0;bottom:-2px;width:100%;height:clamp(230px,31vw,470px);max-width:none;object-fit:cover;object-position:50% 0}
+.nuit .bloc{align-items:start;padding-bottom:7vw}.nuit .bloc>div:first-child{padding-top:3vw}
+.jour{background:linear-gradient(#f9dfb0,#fba95c);color:var(--encre);--c:#f9dfb0}.jour .onde{color:#f9dfb0}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);max-width:560px;margin-inline:auto}.paire .ecran:first-child{transform:translateY(-22px) rotate(-2deg)}.paire .ecran:last-child{transform:translateY(22px) rotate(2deg)}
+/* Galerie */
+.galerie{background:linear-gradient(#240009,#470011);padding:clamp(56px,8vw,110px) 0 clamp(56px,8vw,110px)}.galerie .onde{color:#240009}
+.tete{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 60px;align-items:end}.a .tete h2+p{margin:0}
+.defile{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--marge),calc((100vw - 1240px)/2));padding:36px max(var(--marge),calc((100vw - 1240px)/2)) 26px;scrollbar-width:none}.defile::-webkit-scrollbar{display:none}
+.portrait{position:relative;flex:none;width:clamp(240px,27vw,350px);aspect-ratio:3/4.35;scroll-snap-align:start;border-radius:28px;overflow:hidden;background:#240009;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.portrait img{position:absolute;inset:0 0 auto;width:100%;height:76%;object-fit:cover;transition:transform .5s}.portrait:hover img{transform:scale(1.03)}
+.portrait::before{content:"";position:absolute;z-index:1;inset:42% 0 0;background:linear-gradient(#71002200,#710022 52%,#470011)}
+.portrait b,.portrait span{position:relative;z-index:2}.portrait b{font:400 1.55rem/1.1 var(--titre)}.portrait span{font-size:.94rem;line-height:1.45;margin-top:8px;min-height:5.8em}
+.suite{display:flex;justify-content:space-between;align-items:center;gap:20px}.suite b,.base b{display:block;font:400 1.3rem var(--titre)}
+.fleches{display:flex;gap:10px}.fleches button{width:52px;height:52px;border-radius:50%;border:0;background:#fdeccf;color:#050505;font:700 1.7rem/1 "B612",sans-serif;box-shadow:0 4px 0 #fe7791;cursor:pointer}
+.base{margin-top:44px}.base ul{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;margin:20px 0 40px}.base li a{display:block;text-align:center;font-weight:700;font-size:.93rem;line-height:1.3;text-decoration:none}.base li a:hover{text-decoration:underline}.base li img{border-radius:22%;margin-bottom:10px}
+.a .partout h2,.a .faq h2{--w:min(34vw,480px)}.a .partout{background:#1c2d37;padding:clamp(56px,8vw,110px) 0}
+.a dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px)}.a .partout .bloc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(28px,5vw,80px)}
+.a dt{font:400 1.5rem/1.15 var(--titre);margin-bottom:8px}
+.a .faq{background:#fbe3b8;color:var(--encre);padding:clamp(56px,8vw,110px) 0}.a .faq .bloc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(28px,5vw,80px);align-items:start}
+.a .guides{background:#170508;padding:clamp(56px,8vw,110px) 0 0}.a .histoire{background:#170508;padding:clamp(64px,9vw,130px) 0}
+.fin{text-align:center;background:#170508;overflow:hidden}.fin .decor{object-position:50% 30%;opacity:.55}.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(#170508,#17050866 40%,#040404)}
+.fin .bloc{z-index:1;padding-block:clamp(90px,13vw,190px)}.a .fin h2{font-size:min(5.6rem,calc(80vw/(var(--n,14)*.69)))}.fin .badges{justify-content:center}.fin .offre{margin-inline:auto}
+.a .maquette{background:linear-gradient(#240009,#1c2d37)}
+@media(max-width:1000px){.base ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1000px){.affiche{align-items:flex-end;min-height:0;padding-top:46vw}.affiche .decor{height:auto;aspect-ratio:16/10;bottom:auto}.affiche::before{background:linear-gradient(180deg,#17050800 30vw,#170508 62vw)}.affiche .bloc{padding-block:0 60px}.affiche h1{font-size:7.4vw}}
+@media(max-width:760px){.jour .tache:nth-of-type(3){display:none}
+ .affiche{align-items:flex-end;min-height:0;padding-top:74vw}.affiche .decor{height:auto;aspect-ratio:1080/1054;bottom:auto;top:0}
+ .affiche::before{background:linear-gradient(180deg,#170508b3,#17050800 26%,#17050800 30vw,#170508 100vw)}
+ .affiche .bloc{padding-block:0 44px}.affiche h1{font-size:clamp(2.1rem,11vw,3.8rem)}.affiche h1 small{margin-bottom:12px}.affiche .bloc>p{margin-top:18px;font-size:1rem}.affiche .badges{margin-top:20px}
+ .menu{background:none;padding:0}.a .partout h2,.a .faq h2{--w:88vw}
+ .a .narrateur .bloc,.cycle .bloc,.tete,.a .partout .bloc,.a .faq .bloc{grid-template-columns:minmax(0,1fr)}
+ .duo{gap:12px}.duo .voix-nyx{margin-top:24px}.duo .voix-mora{margin-bottom:24px}.voix{border-radius:20px}.voix button{width:calc(100% - 20px);bottom:10px;gap:8px;padding-right:10px}.voix figcaption{bottom:74px}.voix figcaption span{display:block;font-size:.85rem;padding:0 8px}.barres i{width:2px}
+ .cycle>section{padding:130px 0 90px}.nuit .bloc{padding-bottom:70px}.jour .paire{order:2}.paire{max-width:400px}
+ .astres img{top:16px}.fleches{display:none}.base ul{gap:16px 12px}.base li a{font-size:.82rem}
+}
+@media(max-width:480px){.a dl{grid-template-columns:minmax(0,1fr);gap:24px}}

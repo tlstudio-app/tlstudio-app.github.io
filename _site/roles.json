@@ -1,0 +1,416 @@
+[
+ {
+  "id": "werewolf",
+  "alpha": false,
+  "camp": "werewolves",
+  "fr": {
+   "nom": "Loup-Garou",
+   "slug": "loup-garou",
+   "court": "Chaque nuit, les Loups-Garous dévorent un Villageois.",
+   "carte": "Chaque nuit, tu dévores un Villageois avec ta meute."
+  },
+  "en": {
+   "nom": "Werewolf",
+   "slug": "werewolf",
+   "court": "Each night, the Werewolves devour a Villager.",
+   "carte": "Each night, you devour a Villager with your pack."
+  },
+  "es": {
+   "nom": "Hombre Lobo",
+   "slug": "hombre-lobo",
+   "court": "Cada noche, los Hombres Lobo devoran a un Aldeano.",
+   "carte": "Cada noche, devoras a un Aldeano con tu manada."
+  }
+ },
+ {
+  "id": "villager",
+  "alpha": false,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Villageois",
+   "slug": "villageois",
+   "court": "Chaque jour, il enquête et débusque les Loups-Garous.",
+   "carte": "Chaque jour, tu enquêtes et débusques les Loups-Garous."
+  },
+  "en": {
+   "nom": "Villager",
+   "slug": "villager",
+   "court": "Each day, he investigates to unmask the Werewolves.",
+   "carte": "Each day, you investigate to unmask the Werewolves."
+  },
+  "es": {
+   "nom": "Aldeano",
+   "slug": "aldeano",
+   "court": "Cada día, investiga para desenmascarar a los Hombres Lobo.",
+   "carte": "Cada día, investigas para desenmascarar a los Hombres Lobo."
+  }
+ },
+ {
+  "id": "seer",
+  "alpha": false,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Voyante",
+   "slug": "voyante",
+   "court": "Chaque nuit, elle découvre le rôle d'un joueur.",
+   "carte": "Chaque nuit, tu découvres le rôle d'un joueur."
+  },
+  "en": {
+   "nom": "Seer",
+   "slug": "seer",
+   "court": "Each night, she discovers a player's role.",
+   "carte": "Each night, you discover a player's role."
+  },
+  "es": {
+   "nom": "Vidente",
+   "slug": "vidente",
+   "court": "Cada noche, descubre el rol de un jugador.",
+   "carte": "Cada noche, descubres el rol de un jugador."
+  }
+ },
+ {
+  "id": "witch",
+  "alpha": false,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Sorcière",
+   "slug": "sorciere",
+   "court": "Une fois par partie, elle peut utiliser 2 potions : vie et mort.",
+   "carte": "Une fois par partie, tu peux utiliser 2 potions : vie et mort."
+  },
+  "en": {
+   "nom": "Witch",
+   "slug": "witch",
+   "court": "Once per game, she can use 2 potions: life and death.",
+   "carte": "Once per game, you can use 2 potions: life and death."
+  },
+  "es": {
+   "nom": "Bruja",
+   "slug": "bruja",
+   "court": "Una vez por partida, puede usar 2 pociones: vida y muerte.",
+   "carte": "Una vez por partida, puedes usar 2 pociones: vida y muerte."
+  }
+ },
+ {
+  "id": "hunter",
+  "alpha": false,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Chasseur",
+   "slug": "chasseur",
+   "court": "Quand il meurt, il tue le joueur de son choix.",
+   "carte": "Quand tu meurs, tu tues le joueur de ton choix."
+  },
+  "en": {
+   "nom": "Hunter",
+   "slug": "hunter",
+   "court": "When he dies, he kills the player of his choice.",
+   "carte": "When you die, you kill the player of your choice."
+  },
+  "es": {
+   "nom": "Cazador",
+   "slug": "cazador",
+   "court": "Al morir, mata al jugador que elija.",
+   "carte": "Al morir, matas al jugador que elijas."
+  }
+ },
+ {
+  "id": "cupid",
+  "alpha": false,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Cupidon",
+   "slug": "cupidon",
+   "court": "Une fois par partie, il relie 2 joueurs par l'amour. Si l'un meurt, l'autre meurt avec lui.",
+   "carte": "Une fois par partie, tu relies 2 joueurs par l'amour. Si l'un meurt, l'autre meurt avec lui."
+  },
+  "en": {
+   "nom": "Cupid",
+   "slug": "cupid",
+   "court": "Once per game, he links 2 players by love. If one dies, the other dies with him.",
+   "carte": "Once per game, you link 2 players by love. If one dies, the other dies with them."
+  },
+  "es": {
+   "nom": "Cupido",
+   "slug": "cupido",
+   "court": "Una vez por partida, une a 2 jugadores por amor. Si uno muere, el otro muere con él.",
+   "carte": "Una vez por partida, unes a 2 jugadores por amor. Si uno muere, el otro muere con él."
+  }
+ },
+ {
+  "id": "little_girl",
+  "alpha": false,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Petite fille",
+   "slug": "petite-fille",
+   "court": "Durant le tour des Loups-Garous, elle peut entrouvrir les yeux pour les espionner.",
+   "carte": "Durant le tour des Loups-Garous, tu peux entrouvrir les yeux pour les espionner."
+  },
+  "en": {
+   "nom": "Little Girl",
+   "slug": "little-girl",
+   "court": "During the Werewolves' turn, she can peek to spy on them.",
+   "carte": "During the Werewolves' turn, you can peek to spy on them."
+  },
+  "es": {
+   "nom": "Niña pequeña",
+   "slug": "nina-pequena",
+   "court": "Durante el turno de los Hombres Lobo, puede entreabrir los ojos para espiarlos.",
+   "carte": "Durante el turno de los Hombres Lobo, puedes entreabrir los ojos para espiarlos."
+  }
+ },
+ {
+  "id": "thief",
+  "alpha": false,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Voleur",
+   "slug": "voleur",
+   "court": "Une fois par partie, il choisit entre 2 rôles et devient ce personnage.",
+   "carte": "Une fois par partie, tu choisis entre 2 rôles et deviens ce personnage."
+  },
+  "en": {
+   "nom": "Thief",
+   "slug": "thief",
+   "court": "Once per game, he chooses between 2 roles and becomes that character.",
+   "carte": "Once per game, you choose between 2 roles and become that character."
+  },
+  "es": {
+   "nom": "Ladrón",
+   "slug": "ladron",
+   "court": "Una vez por partida, elige entre 2 roles y se convierte en ese personaje.",
+   "carte": "Una vez por partida, eliges entre 2 roles y te conviertes en ese personaje."
+  }
+ },
+ {
+  "id": "prankster_elf",
+  "alpha": true,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Lutin Farceur",
+   "slug": "lutin-farceur",
+   "court": "Chaque nuit, il cache un cadeau piégé chez un joueur. Une fois par partie, il peut tous les faire exploser au petit matin.",
+   "carte": "Chaque nuit, tu caches un cadeau piégé chez un joueur. Une fois par partie, tu peux tous les faire exploser au petit matin."
+  },
+  "en": {
+   "nom": "Prankster Elf",
+   "slug": "prankster-elf",
+   "court": "Each night, he hides a booby-trapped gift at a player's home. Once per game, he can blow them all up at dawn.",
+   "carte": "Each night, you hide a booby-trapped gift at a player's home. Once per game, you can blow them all up at dawn."
+  },
+  "es": {
+   "nom": "Duende Bromista",
+   "slug": "duende-bromista",
+   "court": "Cada noche, esconde un regalo trampa en casa de un jugador. Una vez por partida, puede hacerlos explotar todos al amanecer.",
+   "carte": "Cada noche, escondes un regalo trampa en casa de un jugador. Una vez por partida, puedes hacerlos explotar todos al amanecer."
+  }
+ },
+ {
+  "id": "elder",
+  "alpha": true,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Ancien",
+   "slug": "ancien",
+   "court": "Il survit à la première attaque des Loups-Garous. Si les Villageois l'éliminent, ils perdent leurs pouvoirs.",
+   "carte": "Tu survis à la première attaque des Loups-Garous. Si les Villageois t'éliminent, ils perdent leurs pouvoirs."
+  },
+  "en": {
+   "nom": "Elder",
+   "slug": "elder",
+   "court": "He survives the first Werewolf attack. If the Villagers take him out, they lose their powers.",
+   "carte": "You survive the first Werewolf attack. If the Villagers take you out, they lose their powers."
+  },
+  "es": {
+   "nom": "Anciano",
+   "slug": "anciano",
+   "court": "Sobrevive al primer ataque de los Hombres Lobo. Si los Aldeanos lo eliminan, pierden sus poderes.",
+   "carte": "Sobrevives al primer ataque de los Hombres Lobo. Si los Aldeanos te eliminan, pierden sus poderes."
+  }
+ },
+ {
+  "id": "cursed_jester",
+  "alpha": true,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Bouffon Maudit",
+   "slug": "bouffon-maudit",
+   "court": "Si le village l'élimine au premier vote, il gagne seul. Sinon, il joue avec le village.",
+   "carte": "Si le village t'élimine au premier vote, tu gagnes seul. Sinon, tu joues avec le village."
+  },
+  "en": {
+   "nom": "Cursed Jester",
+   "slug": "cursed-jester",
+   "court": "If the village eliminates him in the first vote, he wins alone. Otherwise, he plays with the village.",
+   "carte": "If the village eliminates you in the first vote, you win alone. Otherwise, you play with the village."
+  },
+  "es": {
+   "nom": "Bufón Maldito",
+   "slug": "bufon-maldito",
+   "court": "Si el pueblo lo elimina en la primera votación, gana solo. Si no, juega con el pueblo.",
+   "carte": "Si el pueblo te elimina en la primera votación, ganas solo. Si no, juegas con el pueblo."
+  }
+ },
+ {
+  "id": "necromancer",
+  "alpha": true,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Nécromancienne",
+   "slug": "necromancienne",
+   "court": "La nuit, elle se réveille avec tous les morts durant un temps limité pour qu'ils lui révèlent ce qu'ils savent, en silence.",
+   "carte": "La nuit, tu te réveilles avec tous les morts durant un temps limité pour qu'ils te révèlent ce qu'ils savent, en silence."
+  },
+  "en": {
+   "nom": "Necromancer",
+   "slug": "necromancer",
+   "court": "At night, she wakes up with all the dead for a limited time so they can reveal what they know, in silence.",
+   "carte": "At night, you wake up with all the dead for a limited time so they can reveal what they know, in silence."
+  },
+  "es": {
+   "nom": "Nigromante",
+   "slug": "nigromante",
+   "court": "Por la noche, se despierta con todos los muertos durante un tiempo limitado para que le revelen lo que saben, en silencio.",
+   "carte": "Por la noche, te despiertas con todos los muertos durante un tiempo limitado para que te revelen lo que saben, en silencio."
+  }
+ },
+ {
+  "id": "white_wolf",
+  "alpha": true,
+  "camp": "white_wolf",
+  "fr": {
+   "nom": "Loup Blanc",
+   "slug": "loup-blanc",
+   "court": "Chasse avec la meute, mais une nuit sur deux, il dévore seul un joueur, même protégé. Objectif : finir seul.",
+   "carte": "Tu chasses avec la meute, mais une nuit sur deux, tu dévores seul un joueur, même protégé. Objectif : finir seul."
+  },
+  "en": {
+   "nom": "White Wolf",
+   "slug": "white-wolf",
+   "court": "Hunts with the pack, but every other night, he alone devours a player, even a protected one. Goal: be the last one standing.",
+   "carte": "You hunt with the pack, but every other night, you alone devour a player, even a protected one. Goal: be the last one standing."
+  },
+  "es": {
+   "nom": "Lobo Blanco",
+   "slug": "lobo-blanco",
+   "court": "Caza con la manada, pero una noche de cada dos, devora solo a un jugador, incluso protegido. Objetivo: ser el último en pie.",
+   "carte": "Cazas con la manada, pero una noche de cada dos, devoras solo a un jugador, incluso protegido. Objetivo: ser el último en pie."
+  }
+ },
+ {
+  "id": "inquisitor",
+  "alpha": true,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Inquisiteur",
+   "slug": "inquisiteur",
+   "court": "Chaque nuit, il surveille un joueur. S'il est condamné par le village, il sonde son âme et décide de son sort.",
+   "carte": "Chaque nuit, tu surveilles un joueur. S'il est condamné par le village, tu sondes son âme et décides de son sort."
+  },
+  "en": {
+   "nom": "Inquisitor",
+   "slug": "inquisitor",
+   "court": "Every night, he watches a player. If they are condemned by the village, he probes their soul and decides their fate.",
+   "carte": "Every night, you watch a player. If they are condemned by the village, you probe their soul and decide their fate."
+  },
+  "es": {
+   "nom": "Inquisidor",
+   "slug": "inquisidor",
+   "court": "Cada noche, vigila a un jugador. Si es condenado por el pueblo, sondea su alma y decide su destino.",
+   "carte": "Cada noche, vigilas a un jugador. Si es condenado por el pueblo, sondeas su alma y decides su destino."
+  }
+ },
+ {
+  "id": "white_rabbit",
+  "alpha": true,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Lapin Blanc",
+   "slug": "lapin-blanc",
+   "court": "Le Chasseur gagne seul s'il le tue. Une fois par partie, il fuit via un vote chaotique et reste immunisé.",
+   "carte": "Le Chasseur gagne seul s'il te tue. Une fois par partie, tu fuis via un vote chaotique et restes immunisé."
+  },
+  "en": {
+   "nom": "White Rabbit",
+   "slug": "white-rabbit",
+   "court": "The Hunter wins alone if he kills him. Once per game, he escapes through a chaotic vote and stays immune.",
+   "carte": "The Hunter wins alone if he kills you. Once per game, you escape through a chaotic vote and stay immune."
+  },
+  "es": {
+   "nom": "Conejo Blanco",
+   "slug": "conejo-blanco",
+   "court": "El Cazador gana él solo si lo mata. Una vez por partida, escapa mediante una votación caótica y permanece inmune.",
+   "carte": "El Cazador gana él solo si te mata. Una vez por partida, escapas mediante una votación caótica y permaneces inmune."
+  }
+ },
+ {
+  "id": "red_riding_hood",
+  "alpha": true,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Chaperon Rouge",
+   "slug": "chaperon-rouge",
+   "court": "Si le Chasseur est en vie, elle est protégée des attaques des Loups-Garous.",
+   "carte": "Si le Chasseur est en vie, tu es protégée des attaques des Loups-Garous."
+  },
+  "en": {
+   "nom": "Red Riding Hood",
+   "slug": "red-riding-hood",
+   "court": "As long as the Hunter is alive, she is protected from Werewolf attacks.",
+   "carte": "As long as the Hunter is alive, you are protected from Werewolf attacks."
+  },
+  "es": {
+   "nom": "Caperucita roja",
+   "slug": "caperucita-roja",
+   "court": "Mientras el Cazador esté vivo, está protegida de los ataques de los Hombres Lobo.",
+   "carte": "Mientras el Cazador esté vivo, estás protegida de los ataques de los Hombres Lobo."
+  }
+ },
+ {
+  "id": "rabid_wolf",
+  "alpha": true,
+  "camp": "werewolves",
+  "fr": {
+   "nom": "Loup Enragé",
+   "slug": "loup-enrage",
+   "court": "Une fois par partie, il peut infecter la victime des Loups-Garous. Elle devient Loup-Garou.",
+   "carte": "Une fois par partie, tu peux infecter la victime de la meute. Elle devient Loup-Garou."
+  },
+  "en": {
+   "nom": "Rabid Wolf",
+   "slug": "rabid-wolf",
+   "court": "Once per game, he can infect the Werewolves' victim. They become a Werewolf.",
+   "carte": "Once per game, you can infect the pack's victim. They become a Werewolf."
+  },
+  "es": {
+   "nom": "Lobo Rabioso",
+   "slug": "lobo-rabioso",
+   "court": "Una vez por partida, puede infectar a la víctima de los Hombres Lobo. Se convierte en Hombre Lobo.",
+   "carte": "Una vez por partida, puedes infectar a la víctima de la manada. Se convierte en Hombre Lobo."
+  }
+ },
+ {
+  "id": "protector",
+  "alpha": true,
+  "camp": "villagers",
+  "fr": {
+   "nom": "Protecteur",
+   "slug": "protecteur",
+   "court": "Chaque nuit, il protège un joueur des Loups-Garous mais pas le même 2 nuits de suite.",
+   "carte": "Chaque nuit, tu protèges un joueur des Loups-Garous, mais pas le même 2 nuits de suite."
+  },
+  "en": {
+   "nom": "Protector",
+   "slug": "protector",
+   "court": "Each night, he protects a player from the Werewolves, but never the same player two nights in a row.",
+   "carte": "Each night, you protect a player from the Werewolves, but never the same player two nights in a row."
+  },
+  "es": {
+   "nom": "Guardián",
+   "slug": "guardian",
+   "court": "Cada noche, protege a un jugador de los Hombres Lobo, pero nunca al mismo dos noches seguidas.",
+   "carte": "Cada noche, proteges a un jugador de los Hombres Lobo, pero nunca al mismo dos noches seguidas."
+  }
+ }
+]

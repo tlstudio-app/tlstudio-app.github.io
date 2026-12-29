@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aperçu du site Night Claw</title>
+<meta name="claude:search" content="Aperçu privé du futur site de Loup Garou : Night Claw, avec deux directions pour l'accueil et le plan des pages">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"B612";src:url(assets/site/polices/b612.woff2) format("woff2")}
+@font-face{font-family:"B612";src:url(assets/site/polices/b612-gras.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#0f171c;color:#fff6e7;font:400 14px/1.3 "B612",system-ui,sans-serif;color-scheme:dark}
+.barre{display:flex;align-items:center;gap:8px 14px;padding:6px 14px;position:relative;z-index:5}
+.note{margin-right:auto;color:#c9d0cd}
+button{font:700 14px/1.2 "B612",system-ui,sans-serif;color:inherit;background:none;border:0;min-height:44px;padding:0 14px;border-radius:22px;cursor:pointer;white-space:nowrap}
+button:hover{background:#ffffff1c}button:focus-visible,summary:focus-visible{outline:3px solid #ff7e9a;outline-offset:2px}
+button[aria-pressed=true]{background:#fff6e7;color:#1c2d37}
+.groupe{display:flex;background:#ffffff14;border-radius:22px}
+details{position:relative}summary{list-style:none;font-weight:700;min-height:44px;padding:0 14px;display:flex;align-items:center;border-radius:22px;cursor:pointer}summary::-webkit-details-marker{display:none}summary:hover{background:#ffffff1c}
+.menu{position:absolute;right:0;top:50px;width:min(330px,calc(100vw - 28px));padding:8px;border-radius:18px;background:#1c2d37;box-shadow:0 14px 40px #000a}.menu button{display:block;width:100%;text-align:left;white-space:normal;padding:12px 14px}.menu small{display:block;font-weight:400;color:#c9d0cd;margin-top:3px}
+.scene{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#170508}
+.tel iframe{inset:auto;width:390px;height:min(800px,calc(100% - 28px));border-radius:34px;outline:9px solid #000}
+.court{display:none}
+@media(max-width:860px){.vue,.note,.long{display:none}.court{display:inline}.barre{padding:4px 10px;gap:4px;justify-content:space-between}.barre button,summary{padding:0 13px}}
+</style>
+</head>
+<body>
+<nav class="barre" aria-label="Aperçu">
+<span class="note">Aperçu privé, rien n'est en ligne</span>
+<div class="groupe" role="group" aria-label="Direction"><button type="button" data-d="a">A<span class="long"> : Une nuit au village</span></button><button type="button" data-d="b">B<span class="long"> : La boîte de jeu</span></button></div>
+<button type="button" id="plan">Plan<span class="long"> des pages</span></button>
+<div class="groupe vue" role="group" aria-label="Taille"><button type="button" data-v="">Ordinateur</button><button type="button" data-v="tel">Téléphone</button></div>
+<details><summary>Essayer<span class="long">&nbsp;les langues</span></summary><div class="menu">
+<button type="button" data-essai="en">Un visiteur anglais arrive<small>Première visite : un bandeau lui propose l'anglais.</small></button>
+<button type="button" data-essai="es">Un visiteur espagnol arrive<small>Première visite : un bandeau lui propose l'espagnol.</small></button>
+<button type="button" data-essai="retour">Le visiteur revient demain<small>Il retrouve la dernière langue choisie avec FR / EN / ES.</small></button>
+<button type="button" data-essai="fr">Tout remettre à zéro<small>Retour à l'accueil en français.</small></button></div></details>
+</nav>
+<main class="scene"></main>
+<script>
+(function(){
+var scene=document.querySelector(".scene"),cadre,d="a",page="fr-accueil",essai=document.querySelector("details");
+var tous=function(s){return [].slice.call(document.querySelectorAll(s))};
+var oublier=function(){try{localStorage.removeItem("lang");localStorage.removeItem("bandeau")}catch(x){}};
+function etat(plan){tous("[data-d]").forEach(function(b){b.setAttribute("aria-pressed",!plan&&b.dataset.d===d)});var p=document.getElementById("plan");if(p)p.setAttribute("aria-pressed",!!plan);
+ tous("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",scene.classList.contains("tel")===(b.dataset.v==="tel"))})}
+// A new frame per page: the old one stays until the next is ready, and the browser's back button follows our hash only
+function montrer(nom,arrivee){var f=document.createElement("iframe"),vieux=cadre;f.title="Page du site";f.allow="autoplay";f.style.visibility=vieux?"hidden":"";
+ f.addEventListener("load",function(){if(f!==cadre)return;f.style.visibility="";[].slice.call(scene.children).forEach(function(x){if(x!==f)x.remove()})});f.src="pages/"+nom+".html"+(arrivee?"#"+arrivee:"");cadre=f;scene.appendChild(f);etat(nom==="plan")}
+function lire(arrivee){var m=/^#([ab])-([a-z]{2}-[\w-]+)$/.exec(location.hash);if(location.hash==="#plan"&&document.getElementById("plan"))return montrer("plan");if(m){d=m[1];page=m[2]}montrer(d+"-"+page,arrivee)}
+function aller(h,arrivee){if(location.hash===h)return lire(arrivee);suite=arrivee;location.hash=h}
+var suite;addEventListener("hashchange",function(){var a=suite;suite=null;lire(a)});
+addEventListener("message",function(x){if(!cadre||x.source!==cadre.contentWindow||!x.data||!/^[a-z]{2}-[\w-]+$/.test(x.data.page||""))return;aller("#"+d+"-"+x.data.page)});
+tous("[data-d]").forEach(function(b){b.addEventListener("click",function(){aller("#"+b.dataset.d+"-"+page)})});
+if(document.getElementById("plan"))document.getElementById("plan").addEventListener("click",function(){aller("#plan")});
+tous("[data-v]").forEach(function(b){b.addEventListener("click",function(){scene.classList.toggle("tel",b.dataset.v==="tel");etat(location.hash==="#plan")})});
+tous("[data-essai]").forEach(function(b){b.addEventListener("click",function(){var e=b.dataset.essai;essai.open=false;if(e!=="retour")oublier();aller("#"+d+"-fr-accueil",e==="retour"?"entree":"entree&nav="+e)})});
+addEventListener("blur",function(){essai.open=false});
+lire();
+})();
+</script>
+</body>
+</html>
