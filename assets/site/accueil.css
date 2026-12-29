@@ -29,12 +29,13 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 /* Ce que dit le narrateur, phrase par phrase */
 .sous-titre{min-height:3.2em;margin:18px auto 0;max-width:30rem;text-align:center;font-weight:700;font-size:1.1rem;line-height:1.5;text-wrap:balance;opacity:0;transition:opacity .25s}.sous-titre.vu{opacity:1}
 /* La Lune se couche derrière le village (Lolly, 29 déc. 2026) : décor, sol et jour passent devant elle. Puis le Soleil se lève. */
-.cycle{position:relative;isolation:isolate;overflow-x:clip}
+/* --astre : la Lune et le Soleil ont la même taille (Lolly, 30 déc. 2026) */
+.cycle{--astre:clamp(220px,26vw,400px);position:relative;isolation:isolate;overflow-x:clip}
 .astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
-.astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:14px;width:clamp(220px,26vw,400px);height:auto}
-.lever{position:relative;isolation:isolate;max-width:440px;margin-inline:auto}.soleil{position:absolute;z-index:-1;right:7%;bottom:calc(100% - 8px);width:clamp(72px,9vw,124px);height:auto;pointer-events:none}
+.astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:14px;width:var(--astre);height:auto}
+.lever{position:relative;isolation:isolate;max-width:440px;margin-inline:auto}.soleil{position:absolute;z-index:-1;left:calc(50% - var(--astre)/2);top:calc(var(--astre)*-.66);width:var(--astre);max-width:none;height:auto;pointer-events:none}
 /* Le soleil se couche derrière les téléphones, avec le même mouvement que la lune */
-.roue .soleil{transform:translate(calc(var(--t)*-2vw),calc(var(--t)*max(30vh,180px))) rotate(calc(var(--t)*-60deg))}
+.roue .soleil{transform:translate(calc(var(--t)*-2vw),calc(var(--t)*var(--astre)*.8)) rotate(calc(var(--t)*-60deg))}
 .roue .lune{transform:translate(calc(var(--l)*-5vw),calc(var(--l)*30vh)) rotate(calc(var(--l)*-60deg))}
 .nuit .village,.nuit::after,.jour{z-index:2}
 .cycle>section{padding:clamp(150px,17vw,220px) 0 clamp(120px,14vw,200px)}
@@ -95,7 +96,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .titre-fleches{display:flex;justify-content:space-between;align-items:end;gap:14px}.titre-fleches .fleches{display:none}.titre-fleches h2{white-space:nowrap}.titre-fleches button{transition:background .2s}.titre-fleches button:disabled{background:#5d4646;color:#f6d7b4;box-shadow:0 4px 0 #3d2a2d;cursor:default}
 .dire{margin-top:36px}.dire .num{margin-inline:auto}.pas b{display:block;font:400 1.35rem/1.12 var(--titre);margin:14px 0 8px;text-wrap:balance}.pas p{max-width:19rem;margin-inline:auto;text-wrap:balance}
 .num{display:grid;place-items:center;width:52px;height:52px;font:400 1.5rem/1 "Bowlby One",var(--titre);color:var(--creme);background:var(--sang);clip-path:path("M22 1.500C32 0 37.500 4.700 44.700 8.800C51.500 13 52 22.400 49.400 31.200C46.300 41 38.500 50 28.600 50.400C18.200 51.500 12.500 46.800 6.800 41.600C.5 36-.5 27 2.600 18.700C5.700 9.400 12.500 3 22 1.500z")}
-.a .jour h2{margin-top:16px}.a .cycle>.jour{padding-top:clamp(108px,9.500vw,136px);padding-bottom:clamp(56px,5.500vw,80px)}
+.a .jour h2{margin-top:16px}.a .cycle>.jour{padding-top:calc(var(--astre)*.66 + clamp(30px,4vw,56px));padding-bottom:clamp(56px,5.500vw,80px)}
 @media(max-width:1000px){.a .nuit{--sol:360px}
  /* On fait glisser les étapes au doigt : la suivante dépasse toujours à droite */
  .pas{display:flex;gap:26px;margin:20px calc(-1*var(--marge)) 0;padding:30px var(--marge) 10px;scroll-padding-inline:var(--marge);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pas::-webkit-scrollbar{display:none}
@@ -182,5 +183,6 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 @media(max-width:760px){.autour .bloc>:last-child{order:-1}.ronde{width:min(100%,420px)}}
 
 /* La lune descend à gauche des flèches sur tablette, sous les flèches sur téléphone : jamais derrière elles */
-@media(min-width:761px) and (max-width:1000px){.p-accueil .astres img{top:14px;right:calc(var(--marge) + 132px);width:calc(52vw - 248px)}:lang(en) .p-accueil .astres img,:lang(es) .p-accueil .astres img,.p-accueil:lang(en) .astres img,.p-accueil:lang(es) .astres img{top:220px;right:4vw;width:36vw}}
-@media(max-width:760px){.p-accueil .astres img{top:calc(88px + 12vw);right:3vw;width:clamp(150px,44vw,240px)}}
+@media(min-width:761px) and (max-width:1000px){.p-accueil .astres img{top:14px;right:calc(var(--marge) + 132px)}.cycle{--astre:calc(52vw - 248px)}:lang(en) .cycle,:lang(es) .cycle{--astre:36vw}:lang(en) .p-accueil .astres img,:lang(es) .p-accueil .astres img,.p-accueil:lang(en) .astres img,.p-accueil:lang(es) .astres img{top:220px;right:4vw}}
+@media(max-width:760px){.p-accueil .astres img{top:calc(88px + 12vw);right:3vw}.cycle{--astre:clamp(150px,44vw,240px)}}
+@media(min-width:761px){.jour .bloc>div:last-child{margin-top:calc(var(--astre)*-.5)}}

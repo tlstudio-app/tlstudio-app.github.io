@@ -254,7 +254,7 @@ def accueil(l):
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="709" height="709" alt=""></div>
 <section class="nuit"><div class="bloc">{glisse(h2(et["titre"]), pas, l)}</div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
-<section class="jour">{onde(0)}<div class="bloc"><div class="lever"><img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div></div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
+<section class="jour">{onde(0)}<div class="bloc"><div class="lever"><img class="soleil" src="{A}/img/soleil.webp" width="710" height="710" alt="" loading="lazy"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div></div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
 <section class="galerie">{onde(1)}<div class="bloc"><div class="tete">{h2(r_["titre"])}<p>{e(r_["p"])}</p></div></div>
 <div class="bloc base"><p><b>{e(r_["base"])}</b></p><ul>{"".join(f'<li>{vignette(r, l, "150px")}</li>' for r in base)}</ul></div>
 <div class="bloc"><p class="puis">{e(r_["p2"])}</p></div>
