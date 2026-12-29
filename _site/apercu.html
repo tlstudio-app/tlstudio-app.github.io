@@ -11,7 +11,7 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:#0f171c;color:#fff6e7;font:400 14px/1.3 "B612",system-ui,sans-serif;color-scheme:dark}
 .barre{display:flex;align-items:center;gap:8px 14px;padding:6px 14px;position:relative;z-index:5}
-.note{margin-right:auto;color:#c9d0cd}
+.note{color:#c9d0cd}.ver{margin-right:auto;font-size:12px;color:#c9d0cd;white-space:nowrap}@media(max-width:600px){.ver{display:none}}
 button{font:700 14px/1.2 "B612",system-ui,sans-serif;color:inherit;background:none;border:0;min-height:44px;padding:0 14px;border-radius:22px;cursor:pointer;white-space:nowrap}
 button:hover{background:#ffffff1c}button:focus-visible,summary:focus-visible{outline:3px solid #ff7e9a;outline-offset:2px}
 button[aria-pressed=true]{background:#fff6e7;color:#1c2d37}
@@ -28,7 +28,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#170
 </head>
 <body>
 <nav class="barre" aria-label="Aperçu">
-<span class="note">Aperçu privé, rien n'est en ligne</span>
+<span class="note">Aperçu privé, rien n'est en ligne</span><span class="ver">Version VERSION_APERCU</span>
 <div class="groupe" role="group" aria-label="Version"><button type="button" data-d="c" id="accueil">Accueil</button></div>
 <button type="button" id="plan">Plan<span class="long"> des pages</span></button>
 <div class="groupe vue" role="group" aria-label="Taille"><button type="button" data-v="">Ordinateur</button><button type="button" data-v="tel">Téléphone</button></div>
@@ -48,7 +48,7 @@ function etat(plan){tous("[data-d]").forEach(function(b){b.setAttribute("aria-pr
  tous("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",scene.classList.contains("tel")===(b.dataset.v==="tel"))})}
 // A new frame per page: the old one stays until the next is ready, and the browser's back button follows our hash only
 function montrer(nom,arrivee){var f=document.createElement("iframe"),vieux=cadre;f.title="Page du site";f.allow="autoplay";f.style.visibility=vieux?"hidden":"";
- f.addEventListener("load",function(){if(f!==cadre)return;f.style.visibility="";[].slice.call(scene.children).forEach(function(x){if(x!==f)x.remove()})});f.src=nom==="plan"?"pages/plan.html":(d==="c"?"pages/page.html#":"avant/pages/page.html#"+d+"-")+nom+(arrivee?"&"+arrivee:"");cadre=f;scene.appendChild(f);etat(nom==="plan")}
+ f.addEventListener("load",function(){if(f!==cadre)return;f.style.visibility="";[].slice.call(scene.children).forEach(function(x){if(x!==f)x.remove()})});f.src=nom==="plan"?"pages/plan.html?v=EMPREINTE":(d==="c"?"pages/page.html?v=EMPREINTE#":"avant/pages/page.html#"+d+"-")+nom+(arrivee?"&"+arrivee:"");cadre=f;scene.appendChild(f);etat(nom==="plan")}
 function lire(arrivee){var m=/^#(?:([abc])-)?([a-z]{2}-[\w-]+)$/.exec(location.hash);if(location.hash==="#plan"&&document.getElementById("plan"))return montrer("plan");if(m){d=m[1]||"c";page=m[2]}montrer(page,arrivee)}
 function aller(h,arrivee){if(location.hash===h)return lire(arrivee);suite=arrivee;location.hash=h}
 var suite;addEventListener("hashchange",function(){var a=suite;suite=null;lire(a)});

@@ -124,21 +124,21 @@
     addEventListener("scroll", monter, { passive: true }); addEventListener("resize", monter); monter();
   }
 
-  // Header parallax: Lolly's five layers, each at its own speed (--p in accueil.css), the village in front
-  var affiche = document.querySelector(".affiche"), attendu = false;
+  // Header parallax: Lolly's five layers, the village in front. Each one moves at its own speed with the scroll, and slides with the mouse
+  var affiche = document.querySelector(".affiche");
   if (affiche && !calme) {
-    var fond = function () { attendu = false; var y = Math.max(0, -affiche.getBoundingClientRect().top); if (y < affiche.offsetHeight + 100) affiche.style.setProperty("--fond", y.toFixed(1) + "px"); };
-    addEventListener("scroll", function () { if (!attendu) { attendu = true; requestAnimationFrame(fond); } }, { passive: true }); fond();
-    // They also follow the mouse, softly: --d is each layer's depth, the village stays still
-    var but = [0, 0], ici = [0, 0], suit = false;
-    var suivre = function () {
-      ici = ici.map(function (v, i) { return v + (but[i] - v) * 0.08; });
-      affiche.style.setProperty("--sx", ici[0].toFixed(4)); affiche.style.setProperty("--sy", ici[1].toFixed(4));
-      suit = Math.abs(but[0] - ici[0]) + Math.abs(but[1] - ici[1]) > 0.002; if (suit) requestAnimationFrame(suivre);
+    // layer: [share of the scroll it holds back, slide with the mouse in % of the width]
+    var plans = { ciel: [0.45, 0], lune: [0.62, 3], loups: [0.4, 1.4], taches: [0.16, -2.2] }, but = [0, 0], ici = [0, 0], anime = false;
+    var dessiner = function () {
+      ici = ici.map(function (v, i) { return v + (but[i] - v) * 0.1; });
+      var y = Math.min(affiche.offsetHeight, Math.max(0, -affiche.getBoundingClientRect().top)), vw = innerWidth / 100;
+      for (var n in plans) affiche.querySelector("." + n).style.transform = "translate3d(" + (ici[0] * plans[n][1] * vw).toFixed(1) + "px," + (y * plans[n][0] + ici[1] * plans[n][1] * vw / 2).toFixed(1) + "px,0)";
+      anime = Math.abs(but[0] - ici[0]) + Math.abs(but[1] - ici[1]) > 0.002; if (anime) requestAnimationFrame(dessiner);
     };
-    var viser = function (x, y) { but = [x, y]; if (!suit) { suit = true; requestAnimationFrame(suivre); } };
-    affiche.addEventListener("pointermove", function (x) { if (x.pointerType !== "touch") viser(x.clientX / innerWidth * 2 - 1, Math.max(-1, Math.min(1, x.clientY / innerHeight * 2 - 1))); });
-    affiche.addEventListener("pointerleave", function () { viser(0, 0); });
+    var relancer = function () { if (!anime) { anime = true; requestAnimationFrame(dessiner); } };
+    addEventListener("scroll", relancer, { passive: true }); dessiner();
+    affiche.addEventListener("pointermove", function (x) { if (x.pointerType === "touch") return; but = [x.clientX / innerWidth * 2 - 1, x.clientY / innerHeight * 2 - 1]; relancer(); });
+    affiche.addEventListener("pointerleave", function () { but = [0, 0]; relancer(); });
   }
 
   // The moon sets behind the village roofs, then the sun sets the same way behind the day screens

@@ -2,6 +2,8 @@
 Aucune page n'est réécrite ici : on les relit, on rend les adresses relatives et on pose une barre au-dessus.
 Le plan des pages reste hors de ce dépôt public : on donne son chemin en second argument."""
 import hashlib, json, os, re, shutil, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI); sys.path.insert(0, ICI)
 from construire import LANGUES, PAGES, url
 SORTIE = os.path.abspath(sys.argv[1]); PLAN = sys.argv[2] if len(sys.argv) > 2 else None
@@ -43,13 +45,15 @@ for l in LANGUES:
         lot[nom(l, c)] = h
     json.dump(lot, open(f"{SORTIE}/pages/{l}.json", "w"), ensure_ascii=False)
 open(f"{SORTIE}/pages/page.html", "w").write('''<!doctype html><meta charset="utf-8"><title>Page</title><script>
-var n=location.hash.slice(1).split("&")[0];fetch(n.slice(0,2)+".json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(p){document.open();document.write(p[n]);document.close()})
+var n=location.hash.slice(1).split("&")[0];fetch(n.slice(0,2)+".json"+location.search,{cache:"no-cache"}).then(function(r){return r.json()}).then(function(p){document.open();document.write(p[n]);document.close()})
 </script>''')
 utiles |= {f"assets/site/{u}" for c in ("commun", "accueil") for u in re.findall(r"url\((img/[\w./-]+)\)", open(f"{RACINE}/assets/site/{c}.css").read())}
 utiles |= {f"assets/site/polices/{f}" for f in os.listdir(f"{RACINE}/assets/site/polices")}
 for u in sorted(utiles):
     os.makedirs(os.path.dirname(f"{SORTIE}/{u}"), exist_ok=True); shutil.copy(f"{RACINE}/{u}", f"{SORTIE}/{u}")
 if PLAN: open(f"{SORTIE}/pages/plan.html", "w").write(open(PLAN).read())
-barre = open(f"{ICI}/apercu.html").read()
+# Toute la chaîne porte l'empreinte du contenu (page.html, puis le .json, puis CSS et JS) : rien d'ancien ne reste affiché. L'heure est écrite dans la barre pour que Lolly dise ce qu'elle voit.
+empreinte = hashlib.md5(b"".join(open(f"{SORTIE}/pages/{f}", "rb").read() for f in sorted(os.listdir(f"{SORTIE}/pages")))).hexdigest()[:8]
+barre = open(f"{ICI}/apercu.html").read().replace("EMPREINTE", empreinte).replace("VERSION_APERCU", datetime.now(ZoneInfo("Europe/Paris")).strftime("%H h %M"))
 open(f"{SORTIE}/index.html", "w").write(barre if PLAN else re.sub(r"<button[^>]*id=\"plan\".*?</button>", "", barre))
 n = sum(len(f) for _, _, f in os.walk(SORTIE)); print(n, "fichiers", "(trop : 256 au maximum par envoi)" if n > 256 else "")
