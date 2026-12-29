@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aperçu du site Night Claw</title>
-<meta name="claude:search" content="Aperçu privé du futur site de Loup Garou : Night Claw, avec deux directions pour l'accueil et le plan des pages">
+<meta name="claude:search" content="Aperçu privé du futur site de Loup Garou : Night Claw et plan des pages">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:"B612";src:url(assets/site/polices/b612.woff2) format("woff2")}
@@ -29,7 +29,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#170
 <body>
 <nav class="barre" aria-label="Aperçu">
 <span class="note">Aperçu privé, rien n'est en ligne</span>
-<div class="groupe" role="group" aria-label="Direction"><button type="button" data-d="a">A<span class="long"> : Une nuit au village</span></button><button type="button" data-d="b">B<span class="long"> : La boîte de jeu</span></button><button type="button" data-d="c">C<span class="long"> : La nuit, étape par étape</span></button></div>
+<button type="button" id="accueil">Accueil</button>
 <button type="button" id="plan">Plan<span class="long"> des pages</span></button>
 <div class="groupe vue" role="group" aria-label="Taille"><button type="button" data-v="">Ordinateur</button><button type="button" data-v="tel">Téléphone</button></div>
 <details><summary>Essayer<span class="long">&nbsp;les langues</span></summary><div class="menu">
@@ -41,22 +41,22 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#170
 <main class="scene"></main>
 <script>
 (function(){
-var scene=document.querySelector(".scene"),cadre,d="c",page="fr-accueil",essai=document.querySelector("details");
+var scene=document.querySelector(".scene"),cadre,page="fr-accueil",essai=document.querySelector("details");
 var tous=function(s){return [].slice.call(document.querySelectorAll(s))};
 var oublier=function(){try{localStorage.removeItem("lang");localStorage.removeItem("bandeau")}catch(x){}};
-function etat(plan){tous("[data-d]").forEach(function(b){b.setAttribute("aria-pressed",!plan&&b.dataset.d===d)});var p=document.getElementById("plan");if(p)p.setAttribute("aria-pressed",!!plan);
+function etat(plan){var p=document.getElementById("plan");if(p)p.setAttribute("aria-pressed",!!plan);
  tous("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",scene.classList.contains("tel")===(b.dataset.v==="tel"))})}
 // A new frame per page: the old one stays until the next is ready, and the browser's back button follows our hash only
 function montrer(nom,arrivee){var f=document.createElement("iframe"),vieux=cadre;f.title="Page du site";f.allow="autoplay";f.style.visibility=vieux?"hidden":"";
  f.addEventListener("load",function(){if(f!==cadre)return;f.style.visibility="";[].slice.call(scene.children).forEach(function(x){if(x!==f)x.remove()})});f.src=nom==="plan"?"pages/plan.html":"pages/page.html#"+nom+(arrivee?"&"+arrivee:"");cadre=f;scene.appendChild(f);etat(nom==="plan")}
-function lire(arrivee){var m=/^#([abc])-([a-z]{2}-[\w-]+)$/.exec(location.hash);if(location.hash==="#plan"&&document.getElementById("plan"))return montrer("plan");if(m){d=m[1];page=m[2]}montrer(d+"-"+page,arrivee)}
+function lire(arrivee){var m=/^#(?:[abc]-)?([a-z]{2}-[\w-]+)$/.exec(location.hash);if(location.hash==="#plan"&&document.getElementById("plan"))return montrer("plan");if(m)page=m[1];montrer(page,arrivee)}
 function aller(h,arrivee){if(location.hash===h)return lire(arrivee);suite=arrivee;location.hash=h}
 var suite;addEventListener("hashchange",function(){var a=suite;suite=null;lire(a)});
-addEventListener("message",function(x){if(!cadre||x.source!==cadre.contentWindow||!x.data||!/^[a-z]{2}-[\w-]+$/.test(x.data.page||""))return;aller("#"+d+"-"+x.data.page)});
-tous("[data-d]").forEach(function(b){b.addEventListener("click",function(){aller("#"+b.dataset.d+"-"+page)})});
+addEventListener("message",function(x){if(!cadre||x.source!==cadre.contentWindow||!x.data||!/^[a-z]{2}-[\w-]+$/.test(x.data.page||""))return;aller("#"+x.data.page)});
+document.getElementById("accueil").addEventListener("click",function(){aller("#"+page.slice(0,2)+"-accueil")});
 if(document.getElementById("plan"))document.getElementById("plan").addEventListener("click",function(){aller("#plan")});
 tous("[data-v]").forEach(function(b){b.addEventListener("click",function(){scene.classList.toggle("tel",b.dataset.v==="tel");etat(location.hash==="#plan")})});
-tous("[data-essai]").forEach(function(b){b.addEventListener("click",function(){var e=b.dataset.essai;essai.open=false;if(e!=="retour")oublier();aller("#"+d+"-fr-accueil",e==="retour"?"entree":"entree&nav="+e)})});
+tous("[data-essai]").forEach(function(b){b.addEventListener("click",function(){var e=b.dataset.essai;essai.open=false;if(e!=="retour")oublier();aller("#fr-accueil",e==="retour"?"entree":"entree&nav="+e)})});
 addEventListener("blur",function(){essai.open=false});
 lire();
 })();

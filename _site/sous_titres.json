@@ -1,0 +1,190 @@
+{
+ "mora-fr": [
+  [
+   0.16,
+   "On m'appelle Mora."
+  ],
+  [
+   2.92,
+   "Qui je suis n'a aucune importance."
+  ],
+  [
+   5.1,
+   "Ce soir, c'est moi le maître du jeu."
+  ],
+  [
+   7.62,
+   "Aucune règle à apprendre, personne à désigner pour arbitrer."
+  ],
+  [
+   11.26,
+   "Je distribue les rôles, je mène chaque nuit et je ne me trompe jamais."
+  ],
+  [
+   17.5,
+   "Approchez, je n'aime pas me répéter."
+  ]
+ ],
+ "mora-en": [
+  [
+   0.16,
+   "My name is Mora."
+  ],
+  [
+   3.14,
+   "Who I am doesn't matter."
+  ],
+  [
+   5.94,
+   "Tonight, I'm the game master."
+  ],
+  [
+   8.34,
+   "No rules to learn, no one to referee."
+  ],
+  [
+   11.34,
+   "I deal the roles, I lead every night, and I never make mistakes."
+  ],
+  [
+   19.12,
+   "Come closer."
+  ],
+  [
+   20.46,
+   "I don't like repeating myself."
+  ]
+ ],
+ "mora-es": [
+  [
+   0.18,
+   "Me llaman Mora."
+  ],
+  [
+   3.34,
+   "Quién soy no importa."
+  ],
+  [
+   5.1,
+   "Esta noche, yo soy el amo del juego."
+  ],
+  [
+   8.76,
+   "Ninguna regla que aprender, nadie que arbitrar."
+  ],
+  [
+   12.18,
+   "Reparto los roles, dirijo cada noche y nunca me equivoco."
+  ],
+  [
+   18.64,
+   "Acercaos."
+  ],
+  [
+   20.02,
+   "No me gusta repetirme."
+  ]
+ ],
+ "nyx-fr": [
+  [
+   0.12,
+   "On m'appelle Nyx."
+  ],
+  [
+   1.46,
+   "La nuit, c'est moi."
+  ],
+  [
+   3.06,
+   "Autant vous y faire."
+  ],
+  [
+   4.66,
+   "Ce soir, la partie m'appartient."
+  ],
+  [
+   7.04,
+   "Aucune règle à apprendre, personne à désigner pour arbitrer."
+  ],
+  [
+   10.32,
+   "Je distribue les rôles, je mène chaque nuit et rien ne m'échappe."
+  ],
+  [
+   14.48,
+   "Installez-vous."
+  ],
+  [
+   15.62,
+   "Voyons qui ment le mieux."
+  ]
+ ],
+ "nyx-en": [
+  [
+   0.18,
+   "They call me Nyx."
+  ],
+  [
+   1.82,
+   "I am the night."
+  ],
+  [
+   3.08,
+   "Get used to it."
+  ],
+  [
+   4.44,
+   "Tonight, the game belongs to me."
+  ],
+  [
+   7.06,
+   "No rules to learn, no one to pick as referee."
+  ],
+  [
+   10.3,
+   "I deal the roles, I lead every night, and nothing escapes me."
+  ],
+  [
+   14.7,
+   "Settle in."
+  ],
+  [
+   15.68,
+   "Let's see who lies best."
+  ]
+ ],
+ "nyx-es": [
+  [
+   0.18,
+   "Me llaman Nyx."
+  ],
+  [
+   1.62,
+   "La noche soy yo."
+  ],
+  [
+   3.28,
+   "Id acostumbrándoos."
+  ],
+  [
+   4.92,
+   "Esta noche, la partida es mía."
+  ],
+  [
+   7.38,
+   "Ninguna regla que aprender, nadie a quien elegir para arbitrar."
+  ],
+  [
+   11.32,
+   "Reparto los roles, dirijo cada noche y nada se me escapa."
+  ],
+  [
+   15.46,
+   "Poneos cómodos."
+  ],
+  [
+   16.66,
+   "A ver quién miente mejor."
+  ]
+ ]
+}

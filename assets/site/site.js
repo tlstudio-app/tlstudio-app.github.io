@@ -5,8 +5,11 @@
   var garder = function (k, v) { try { localStorage.setItem(k, v); } catch (x) {} };
   var tous = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  var mesurer = function (nom, infos) { if (window.posthog) window.posthog.capture(nom, Object.assign({ language: LANG }, infos)); };
+  tous("a[data-store]").forEach(function (a) { a.addEventListener("click", function () { mesurer("store_clicked", { store: a.dataset.store, section: a.closest("section").className }); }); });
+
   // A chosen language is remembered (the root page reads it on the next visit)
-  tous("a[data-lang]").forEach(function (a) { a.addEventListener("click", function () { garder(CLE, a.dataset.lang); }); });
+  tous("a[data-lang]").forEach(function (a) { a.addEventListener("click", function () { garder(CLE, a.dataset.lang); mesurer("language_selected", { language: a.dataset.lang }); }); });
 
   // First visit: offer the browser's language, never redirect
   if (!lire(CLE) && !lire("bandeau")) {
@@ -17,18 +20,23 @@
   }
 
   // Narrator: click to play, bars driven by the app's own envelope files
-  var calme = matchMedia("(prefers-reduced-motion: reduce)").matches, enCours = null;
+  var calme = matchMedia("(prefers-reduced-motion: reduce)").matches, enCours = null, st = document.querySelector(".sous-titre");
   tous(".voix").forEach(function (f) {
     var bt = f.querySelector("button"), barres = tous(".barres i", f), audio, env, raf, milieu = 11;
     function plat() { barres.forEach(function (i) { i.style.height = ""; }); }
     function dessiner() {
+      if (env && env.phrases) {
+        var ph = env.phrases.filter(function (x) { return x[0] <= audio.currentTime + 0.1; }).pop();
+        if (ph && st.textContent !== ph[1]) st.textContent = ph[1];
+        st.classList.toggle("vu", !!ph);
+      }
       if (env && !calme) {
         var s = env.samples[Math.min(env.samples.length - 1, Math.floor(audio.currentTime * 1000 / env.windowMs))] || [];
         barres.forEach(function (i, n) { i.style.height = 4 + (s[Math.abs(n - milieu)] || 0) / env.scale * 24 + "px"; });
       }
       raf = requestAnimationFrame(dessiner);
     }
-    function stop() { audio.pause(); audio.currentTime = 0; cancelAnimationFrame(raf); plat(); f.classList.remove("joue"); bt.setAttribute("aria-label", bt.dataset.ecouter); enCours = null; }
+    function stop() { audio.pause(); audio.currentTime = 0; cancelAnimationFrame(raf); plat(); st.classList.remove("vu"); f.classList.remove("joue"); bt.setAttribute("aria-label", bt.dataset.ecouter); enCours = null; }
     bt.addEventListener("click", function () {
       if (enCours && enCours !== stop) enCours();
       if (f.classList.contains("joue")) return stop();
@@ -36,41 +44,35 @@
         audio = new Audio(f.dataset.voix + ".mp3"); audio.addEventListener("ended", stop);
         fetch(f.dataset.voix + ".json").then(function (r) { return r.json(); }).then(function (j) { env = j; }).catch(function () {});
       }
-      f.classList.add("joue"); bt.setAttribute("aria-label", bt.dataset.arreter); enCours = stop;
+      st.textContent = ""; mesurer("narrator_played", { voice: f.dataset.voix.split("/").pop().split("-")[0] }); f.classList.add("joue"); bt.setAttribute("aria-label", bt.dataset.arreter); enCours = stop;
       audio.play().then(function () { cancelAnimationFrame(raf); dessiner(); }).catch(function () { if (enCours === stop) stop(); });
     });
   });
 
-  // Role gallery (direction A)
+  // Role gallery
   var defile = document.querySelector(".defile");
   if (defile) tous(".fleches button").forEach(function (bt) {
     bt.addEventListener("click", function () { defile.scrollBy({ left: bt.dataset.sens * (defile.firstElementChild.offsetWidth + 20) * 2, behavior: calme ? "auto" : "smooth" }); });
   });
 
-  // Moon and sun share one wheel (direction A): the moon leaves right while the sun comes from the left
+  // The moon leaves before the steps' text, then the sun rolls in above the day screens
   var cycle = document.querySelector(".cycle");
   if (cycle && !calme) {
-    var jour = cycle.querySelector(".jour"), prevu = false, etapes = cycle.querySelector(".pas"); // With steps, neither star may cross their text: the moon leaves early, the sun rises late
+    var jour = cycle.querySelector(".jour"), prevu = false;
     var poser = function (v, y, de, a) { cycle.style.setProperty(v, Math.max(0, Math.min(1, (innerHeight * de - y) / (innerHeight * (de - a)))).toFixed(3)); };
-    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, etapes ? 0.4 : 0.75, etapes ? 0.05 : 0.1); poser("--l", y, etapes ? 1.3 : 0.75, etapes ? 0.9 : 0.1); };
+    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.95, 0.35); poser("--l", y, 1.3, 0.9); };
     addEventListener("scroll", function () { if (!prevu) { prevu = true; requestAnimationFrame(tourner); } }, { passive: true });
     addEventListener("resize", tourner); cycle.classList.add("roue"); tourner();
   }
 
-  // Draw a card (direction B)
-  var pioche = document.querySelector(".pioche");
-  if (pioche) {
-    var jeu = JSON.parse(pioche.querySelector(".jeu").textContent), t = pioche.querySelector(".tiree"), bt = pioche.querySelector("button"), dernier = "white_rabbit";
-    bt.addEventListener("click", function () {
-      var choix = jeu.filter(function (r) { return r[0] !== dernier; }), r = choix[Math.floor(Math.random() * choix.length)]; dernier = r[0];
-      var img = new Image(); img.src = t.querySelector(".recto img").getAttribute("src").replace(/[^/]+$/, r[0] + ".webp");
-      bt.disabled = true; t.classList.add("dos");
-      var pret = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
-      Promise.all([pret, new Promise(function (ok) { setTimeout(ok, calme ? 0 : 480); })]).then(function () {
-        var c = t.querySelector(".recto img"); c.removeAttribute("srcset"); c.src = img.src; c.alt = r[1]; t.querySelector(".recto b").textContent = r[1];
-        var p = pioche.querySelector(".pouvoir"); p.innerHTML = "<b></b> "; p.firstChild.textContent = r[1] + "."; p.appendChild(document.createTextNode(r[2]));
-        pioche.querySelector(".tirage a").href = r[3]; t.classList.remove("dos"); bt.disabled = false; bt.textContent = bt.dataset.encore;
-      });
-    });
+  // Lolly drawing: starts when it comes into view (never with reduced motion), and can always be paused
+  var film = document.querySelector(".film");
+  if (film) {
+    var v = film.querySelector("video"), bf = film.querySelector("button"), joue = !calme;
+    var maj = function () { film.classList.toggle("tourne", !v.paused); bf.setAttribute("aria-label", v.paused ? bf.dataset.lire : bf.dataset.pause); };
+    var lancer = function () { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); };
+    v.addEventListener("play", maj); v.addEventListener("pause", maj);
+    bf.addEventListener("click", function () { joue = v.paused; if (v.paused) lancer(); else v.pause(); });
+    new IntersectionObserver(function (x) { if (!x[0].isIntersecting) v.pause(); else if (joue) lancer(); }, { threshold: 0.35 }).observe(film);
   }
 })();

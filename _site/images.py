@@ -27,27 +27,23 @@ def ecrire(i, nom, w, q=80):
 
 if "--tout" not in sys.argv and os.path.exists(f"{OUT}/img/partage.jpg"): print("décors déjà faits (--tout pour les refaire)")
 else:
-    p = ouvrir(f"{DRIVE}/decor/night_claw_paysage.png").convert("RGB"); W, H = p.size
-    for w in (1280, 1920, 2560): ecrire(p, f"img/nuit-{w}", w, 78)
-    m = p.crop((int(W * .47), 0, W, int(H * .92)))            # cadrage téléphone : le loup et la lune
-    for w in (640, 1080): ecrire(m, f"img/nuit-mobile-{w}", w, 78)
-    og = p.crop((0, int(H * .04), W, int(H * .04) + int(W * 630 / 1200))).resize((1200, 630), Image.LANCZOS); og.save(f"{OUT}/img/partage.jpg", quality=84)
+    ecrire(ouvrir(f"{DRIVE}/decor/night_claw_paysage.png").convert("RGB"), "img/nuit-1920", 1920, 78)      # bas de page
     for n in ("lune", "soleil"):
         i = ouvrir(f"{DRIVE}/decor/{n}.png"); ecrire(i.crop(i.getbbox()), f"img/{n}", 560)
     v = ouvrir(f"{DRIVE}/decor/village.png"); ecrire(v.crop(v.getbbox()), "img/village", 1600)
-    j = ouvrir(f"{DRIVE}/decor/jour.png"); J = j.width
-    ecrire(j, "img/jour", 1600, 76)
-    ecrire(ouvrir(f"{APP}/assets/backgrounds/verso.webp"), "img/verso", 440)
     ecrire(ouvrir(f"{APP}/assets/avatars/nyx_portrait.webp"), "img/nyx", 720, 78)
     i = ouvrir(f"{DRIVE}/roles/plein-ecran/mora.png"); ecrire(i.crop((0, 0, i.width, int(i.width * 1.33))), "img/mora", 720, 78)
     for a in ("aurelie", "anthony"): ecrire(ouvrir(f"{APP}/assets/avatars/team_{a}.webp"), f"img/{a}", 256, 88)
     for r in json.load(open(f"{ICI}/roles.json")):
         i = ouvrir(f"{APP}/assets/roles/card/{r['id']}.webp").convert("RGB")
         ecrire(i, f"roles/{r['id']}", 720, 78); ecrire(i, f"roles/{r['id']}-360", 360, 78)
-d = ouvrir(f"{ICI}/sources/entete-deux-loups.webp").convert("RGB"); d = d.crop((0, 0, d.width, 1000))   # entête C, image donnée par Lolly (2000 px)
+d = ouvrir(f"{ICI}/sources/entete-deux-loups.webp").convert("RGB"); d = d.crop((0, 0, d.width, 1000))   # entête, image donnée par Lolly (2000 px)
 for w in (1200, 2000): ecrire(d, f"img/entete-{w}", w, 82)
-ECRANS = {"joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "devorer": "white_wolf_devorer-etan", "vote": "vote_villageois_20s_selfies",
-              "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin", "roles": "store_selection-roles"}
+d.crop((0, 0, 2000, 1050)).resize((1200, 630), Image.LANCZOS).save(f"{OUT}/img/partage.jpg", quality=84)
+ECRANS = {"joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
+              "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin"}
+
+SOUS_TITRES = json.load(open(f"{ICI}/sous_titres.json"))   # [seconde, phrase], calés sur les prises de l'app
 
 
 def langue(l):
@@ -57,7 +53,7 @@ def langue(l):
         i = i.resize((round(i.width * 132 / i.height), 132), Image.LANCZOS); ecrire(i, f"img/{b}-{l}", 900, 90)
     for v in ("mora", "nyx"):
         d = f"{APP}/assets/audio/game-master/{v}/{l}/onboarding_story0"
-        shutil.copy(d + ".mp3", f"{OUT}/voix/{v}-{l}.mp3"); shutil.copy(d + ".envelope.json", f"{OUT}/voix/{v}-{l}.json")
+        shutil.copy(d + ".mp3", f"{OUT}/voix/{v}-{l}.mp3"); json.dump({**json.load(open(d + ".envelope.json")), "phrases": SOUS_TITRES[f"{v}-{l}"]}, open(f"{OUT}/voix/{v}-{l}.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 
 with ProcessPoolExecutor() as ex: list(ex.map(langue, ("fr", "en", "es")))
