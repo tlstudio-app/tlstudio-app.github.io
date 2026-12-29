@@ -113,7 +113,7 @@
   if (cycle && !calme) {
     var jour = cycle.querySelector(".jour"), village = cycle.querySelector(".village"), prevu = false;
     var poser = function (v, y, de, a) { cycle.style.setProperty(v, Math.max(0, Math.min(1, (innerHeight * de - y) / (innerHeight * (de - a)))).toFixed(3)); };
-    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.95, 0.35); poser("--l", village.getBoundingClientRect().top, 0.85, 0.15); };
+    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.8, -0.05); poser("--l", village.getBoundingClientRect().top, 0.85, 0.15); };
     addEventListener("scroll", function () { if (!prevu) { prevu = true; requestAnimationFrame(tourner); } }, { passive: true });
     addEventListener("resize", tourner); cycle.classList.add("roue"); tourner();
   }

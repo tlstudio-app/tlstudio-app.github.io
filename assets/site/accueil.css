@@ -25,8 +25,8 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
 .astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:70px;width:clamp(76px,13vw,190px)}
 /* Le soleil roule dans la bande vide au-dessus des écrans : il ne passe jamais derrière un texte */
-.soleil{position:absolute;z-index:1;top:clamp(34px,4.5vw,70px);right:max(4vw,calc((100% - 1240px)/2));width:clamp(76px,12vw,170px);pointer-events:none}
-.roue .soleil{transform:translateX(calc((var(--t) - 1)*70vw)) rotate(calc((var(--t) - 1)*300deg))}
+.soleil{position:absolute;z-index:1;top:clamp(30px,3.4vw,50px);right:max(4vw,calc((100% - 1240px)/2));width:clamp(76px,12vw,170px);pointer-events:none}
+.roue .soleil{transform:translateX(calc((var(--t) - 1)*70vw)) rotate(calc((var(--t) - 1)*360deg))}
 .roue .lune{transform:translate(calc(var(--l)*-5vw),calc(var(--l)*30vh)) rotate(calc(var(--l)*-60deg))}
 .nuit .village,.nuit::after,.jour{z-index:2}
 .cycle>section{padding:clamp(150px,17vw,220px) 0 clamp(120px,14vw,200px)}
