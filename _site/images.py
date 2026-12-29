@@ -31,9 +31,11 @@ else:
     for n in ("lune", "soleil"):
         i = ouvrir(f"{DRIVE}/decor/{n}.png"); ecrire(i.crop(i.getbbox()), f"img/{n}", 560)
     v = ouvrir(f"{DRIVE}/decor/village.png"); ecrire(v.crop(v.getbbox()), "img/village", 1600)
-    # Portraits au format de leur carte (3:4.6) : visages de la même taille, yeux à la même hauteur (Lolly, 29 déc. 2026). x, y, largeur en part de la largeur
-    for n, p, x, y, w in (("mora", f"{DRIVE}/roles/plein-ecran/mora.png", 0, .178, 1), ("nyx", f"{APP}/assets/avatars/nyx_portrait.webp", .205, .264, .714)):
-        i = ouvrir(p); ecrire(i.crop([round(i.width * k) for k in (x, y, x + w, y + w * 4.6 / 3)]), f"img/{n}", 720, 80)
+    # Mora et Nyx : cadrage de la carte « Qui mène la partie ? » de l'app (narratorVoices.ts, cardCrop : largeur, gauche, haut, sur une carte de 289 x 408)
+    for n, p, w, x, y in (("mora", "backgrounds/onboarding_story0", 320, 15, 180), ("nyx", "avatars/nyx_portrait", 447, 84, 185)):
+        i = ouvrir(f"{APP}/assets/{p}.webp").convert("RGB"); k = i.width / w
+        ecrire(i.crop([round(z * k) for z in (x, y, x + 289, y + 408)]), f"img/{n}", 867, 80)
+        ecrire(ouvrir(f"{APP}/assets/avatars/{n}.webp").convert("RGB"), f"img/{n}-avatar", 126, 84)
     for a in ("aurelie", "anthony"): ecrire(ouvrir(f"{APP}/assets/avatars/team_{a}.webp"), f"img/{a}", 256, 88)
     for r in json.load(open(f"{ICI}/roles.json")):
         i = ouvrir(f"{APP}/assets/roles/card/{r['id']}.webp").convert("RGB")
@@ -41,22 +43,38 @@ else:
 d = ouvrir(f"{ICI}/sources/entete-deux-loups.webp").convert("RGB"); d = d.crop((0, 0, d.width, 1000))   # entête, image donnée par Lolly (2000 px)
 for w in (1200, 2000): ecrire(d, f"img/entete-{w}", w, 82)
 d.crop((0, 0, 2000, 1050)).resize((1200, 630), Image.LANCZOS).save(f"{OUT}/img/partage.jpg", quality=84)
+for r in ("white_rabbit",):   # grand dessin carré de Lolly (Drive), pour l'entête de la fiche
+    g = f"{DRIVE}/roles/grand/{r}.png"
+    if os.path.exists(g):
+        for w in (900, 1600): ecrire(ouvrir(g).convert("RGB"), f"roles/{r}-grand-{w}", w, 80)
 ECRANS = {"devorer": "werewolf_devorer-ce-joueur", "joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
               "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin"}
+ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunter_tirer-lolly", "lapin-fin": "fin_chasseur-gagne"}   # pages encore en français seulement
+VOIX_FR = {"lapin": "night_white_rabbit_intro_first"}
 
-PAR_LANGUE = {("fr", "carte"): "cursed_jester_carte", ("fr", "devorer"): "bande/werewolf_devorer-ce-joueur"}   # Lolly, 29 déc. 2026 ; le Bouffon Maudit n'a pas encore de capture EN ni ES
+PAR_LANGUE = {("fr", "carte"): "cursed_jester_carte"}   # Lolly, 29 déc. 2026 ; le Bouffon Maudit n'a pas encore de capture EN ni ES
 
 SOUS_TITRES = json.load(open(f"{ICI}/sous_titres.json"))   # [seconde, phrase], calés sur les prises de l'app
 
 
+def loups_fr():
+    """Les loups choisissent, en français avec les vrais selfies : pas de capture (seulement les personnages 3D ou Halloween).
+    Deux captures du même écran, superposables : la grille vient de l'anglaise (prénoms identiques), les textes de la française. À remplacer dès qu'une vraie capture existe."""
+    fr = ouvrir(f"{DRIVE}/captures/fr/bande/werewolf_devorer-ce-joueur.png").convert("RGB")
+    fr.paste(ouvrir(f"{DRIVE}/captures/en/werewolf_devorer-ce-joueur.png").convert("RGB").crop((0, 0, 1206, 1700)), (0, 0)); return fr
+
+
 def langue(l):
-    for k, n in ECRANS.items(): ecrire(ouvrir(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
+    if l == "fr": ecrire(loups_fr(), "ecrans/devorer-fr", 560, 80)
+    for k, n in {**ECRANS, **(ECRANS_FR if l == "fr" else {})}.items():
+        if (l, k) != ("fr", "devorer"): ecrire(ouvrir(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
     for b in ("app_store", "google_play"):
         i = ouvrir(f"{DRIVE}/ui/{l}/badge_{b}.png"); i = i.convert("RGBA"); i = i.crop(i.getchannel("A").point(lambda x: 255 * (x > 40)).getbbox())
         i = i.resize((round(i.width * 132 / i.height), 132), Image.LANCZOS); ecrire(i, f"img/{b}-{l}", 900, 90)
     for v in ("mora", "nyx"):
-        d = f"{APP}/assets/audio/game-master/{v}/{l}/onboarding_story0"
-        shutil.copy(d + ".mp3", f"{OUT}/voix/{v}-{l}.mp3"); json.dump({**json.load(open(d + ".envelope.json")), "phrases": SOUS_TITRES[f"{v}-{l}"]}, open(f"{OUT}/voix/{v}-{l}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        for suite, prise in (("", "onboarding_story0"), *((f"-{k}", p) for k, p in (VOIX_FR if l == "fr" else {}).items())):
+            d = f"{APP}/assets/audio/game-master/{v}/{l}/{prise}"; n = f"{v}{suite}-{l}"
+            shutil.copy(d + ".mp3", f"{OUT}/voix/{n}.mp3"); json.dump({**json.load(open(d + ".envelope.json")), "phrases": SOUS_TITRES[n]}, open(f"{OUT}/voix/{n}.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 
 with ProcessPoolExecutor() as ex: list(ex.map(langue, ("fr", "en", "es")))

@@ -3,13 +3,13 @@ Aucune page n'est réécrite ici : on les relit, on rend les adresses relatives 
 Le plan des pages reste hors de ce dépôt public : on donne son chemin en second argument."""
 import json, os, re, shutil, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI); sys.path.insert(0, ICI)
-from construire import CLES, LANGUES, url
+from construire import LANGUES, PAGES, url
 SORTIE = os.path.abspath(sys.argv[1]); PLAN = sys.argv[2] if len(sys.argv) > 2 else None
 if os.path.exists(SORTIE) and os.listdir(SORTIE) and not os.path.exists(f"{SORTIE}/pages"): sys.exit("Ce dossier contient autre chose qu'un aperçu.")
 shutil.rmtree(SORTIE, ignore_errors=True); os.makedirs(f"{SORTIE}/pages")
 
 nom = lambda l, c: f"{l}-{c.replace(':', '-')}"
-ADRESSES = {url(l, c): nom(l, c) for l in LANGUES for c in CLES}
+ADRESSES = {url(l, c): nom(l, c) for l, c in PAGES}
 SITE = "https://tlstudio.app"
 
 # Ce que le vrai navigateur fait tout seul, et que l'aperçu doit simuler
@@ -35,7 +35,7 @@ def transformer(h):
 utiles = set()
 for l in LANGUES:
     lot = {}
-    for c in CLES:
+    for c in [c for x, c in PAGES if x == l]:
         h = transformer(open(f"{RACINE}{url(l, c)}index.html").read())
         utiles |= set(re.findall(r"\.\./(assets/[\w./-]+\.\w+)", h)) | {x + s for x in re.findall(r'data-voix="\.\./([^"]+)"', h) for s in (".mp3", ".json")}
         lot[nom(l, c)] = h

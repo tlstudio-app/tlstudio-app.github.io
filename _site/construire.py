@@ -4,6 +4,7 @@ import datetime, html, json, os, re, shutil, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI); sys.path.insert(0, ICI)
 from PIL import Image
 from textes import T, APP_STORE, PLAY
+from contenus import ARTICLES, BLOG, FICHES
 ROLES = json.load(open(f"{ICI}/roles.json")); SITE = "https://tlstudio.app"; LANGUES = ("fr", "en", "es")
 
 
@@ -24,7 +25,12 @@ def url(l, page):
     if page == "accueil": return b
     if page.startswith("role:"):
         r = next(r for r in ROLES if r["id"] == page[5:]); return f"{b}{SEG[l]['roles']}/{r[l]['slug']}/"
+    if page.startswith("article:"):   # un article absent dans une langue mène au blog de cette langue
+        a = ARTICLES[page[8:]]; return f"{b}{SEG[l]['blog']}/" + (f"{a['slug']}/" if a["l"] == l else "")
     return f"{b}{SEG[l][page]}/"
+
+
+def existe(l, page): return not page.startswith("article:") or ARTICLES[page[8:]]["l"] == l
 
 
 def titre(s):
@@ -42,8 +48,8 @@ def badges(l, cls=""):
         for u, k, a, s in ((APP_STORE, "app_store", "badge_ios", "ios"), (PLAY, "google_play", "badge_android", "android"))) + "</div>"
 
 
-def ecran(k, l, cls="", lazy=True):
-    return f'<img class="ecran {cls}" src="{A}/ecrans/{k}-{l}.webp" width="560" height="{Image.open(f"{RACINE}{A}/ecrans/{k}-{l}.webp").height}" alt="{e(T[l]["alt"][k])}"{" loading=lazy" if lazy else ""} decoding="async">'
+def ecran(k, l, cls="", lazy=True, alt=None):
+    return f'<img class="ecran {cls}" src="{A}/ecrans/{k}-{l}.webp" width="560" height="{Image.open(f"{RACINE}{A}/ecrans/{k}-{l}.webp").height}" alt="{e(alt or T[l]["alt"][k])}"{" loading=lazy" if lazy else ""} decoding="async">'
 
 
 def camp(r):
@@ -53,33 +59,44 @@ def camp(r):
 
 
 def vignette(r, l, sizes, bouton=None):
-    """La carte de rôle de l'app (RoleCard) : crème pour un rôle de base, framboise avec voile rose et cadenas pour un rôle Alpha.
+    """La carte de rôle de l'app (RoleCard) : crème quand le rôle est choisi. Sert aux compositions et aux rôles de base.
     bouton = True / False : carte à toucher (choisie ou non) dans « Composez vos parties »."""
     img = f'<img src="{A}/roles/{r["id"]}-360.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="{sizes}" width="360" height="360" alt="" loading="lazy" decoding="async">'
-    dedans = f'<span class="cadre"><span class="art">{img}</span>{camp(r)}{icone("lock_badge") if r["alpha"] else ""}<b>{e(nom(r, l))}</b></span>'
+    dedans = f'<span class="cadre"><span class="art">{img}</span>{camp(r)}<b>{e(nom(r, l))}</b></span>'
     if bouton is not None: return f'<button type="button" class="carte" data-poids="{POIDS[r["id"]]}" aria-pressed="{str(bouton).lower()}">{dedans}</button>'
-    return f'<a class="carte{" alpha" if r["alpha"] else ""}" href="{url(l, "role:" + r["id"])}">{dedans}</a>'
+    return f'<a class="carte" href="{url(l, "role:" + r["id"])}">{dedans}</a>'
+
+
+def grande(r, l, sizes="(max-width:760px) 74vw, 300px"):
+    """La carte du carrousel « Les rôles sélectionnés pour ta partie » (RoleCarouselCard) : c'est ainsi qu'on présente un rôle Alpha (Lolly, 29 déc. 2026)."""
+    return (f'<a class="grande" href="{url(l, "role:" + r["id"])}"><span class="cadre"><img src="{A}/roles/{r["id"]}.webp" srcset="{A}/roles/{r["id"]}-360.webp 360w, {A}/roles/{r["id"]}.webp 720w" sizes="{sizes}" width="720" height="720" alt="" loading="lazy" decoding="async">'
+            f'{camp(r)}<span class="texte"><b>{e(nom(r, l))}</b><span>{e(r[l]["court"])}</span></span></span></a>')
 
 
 # Jauge d'équilibre : mêmes poids et mêmes seuils que l'app (configs.json « balanceWeight », appConfig.balance), vérifiés le 29 déc. 2026
 POIDS = dict(villager=1, werewolf=-6, seer=5, witch=5, hunter=5, cupid=3)
-def composer(l):
-    t = T[l]["composer"]; r = {x["id"]: x for x in ROLES}; n, loups, pris = 8, 2, ("seer", "witch"); vill = n - loups - len(pris)
+def niveau(s): return "balanced" if abs(s) <= 3 else ("villagers" if s > 0 else "werewolves") + ("Strong" if abs(s) >= 9 else "")
+def panneau(l, n, loups, exemple, pris=("seer", "witch")):
+    t = T[l]["composer"]; r = {x["id"]: x for x in ROLES}; vill = n - loups - len(pris); s = loups * POIDS["werewolf"] + vill * POIDS["villager"] + sum(POIDS[i] for i in pris); niv = niveau(s)
     x = .5 - (loups * POIDS["werewolf"] + vill * POIDS["villager"] + sum(POIDS[i] for i in pris)) * .055
     im = lambda i: f'<img src="{A}/roles/{i}-360.webp" width="360" height="360" alt="" loading="lazy" decoding="async">'
-    return (f'<section class="composer"><div class="bloc"><div>{h2(t["titre"])}{paras(t["p"])}</div>'
-            f'<div class="panneau" data-joueurs="{n}" data-niveaux="{e(json.dumps(t["niveaux"], ensure_ascii=False))}"><p class="combien">{e(t["exemple"])}</p>'
-            f'<div class="jauge" style="--x:{x:.3f}">{camp(r["villager"])}<span class="piste"><i class="bande"></i><i class="plein"></i><i class="trait"></i></span>{camp(r["werewolf"])}</div><p class="niveau" role="status" data-niveau="balanced">{e(t["niveaux"]["balanced"])}</p>'
+    return (f'<div class="panneau" data-joueurs="{n}" data-plein="{e(t["plein"])}" data-niveaux="{e(json.dumps(t["niveaux"], ensure_ascii=False))}"><p class="combien">{e(exemple)}</p>'
+            f'<div class="jauge" style="--x:{x:.3f}">{camp(r["villager"])}<span class="piste"><i class="bande"></i><i class="plein"></i><i class="trait"></i></span>{camp(r["werewolf"])}</div><p class="niveau" role="status" data-niveau="{niv}">{e(t["niveaux"][niv])}</p>'
             f'<div class="ligne">{im("werewolf")}<b>{e(t["loups"])}</b><span class="pas-a-pas"><button type="button" data-sens="-1" aria-label="{e(t["retirer"])}">{icone("minus")}</button><output data-loups>{loups}</output><button type="button" data-sens="1" aria-label="{e(t["ajouter"])}">{icone("plus")}</button></span></div>'
             f'<div class="ligne villageois">{im("villager")}<span class="reste"><b>{e(t["villageois"])}</b><small>{e(t["completer"])}</small></span><span class="complet" hidden>{e(t["aucun"])}</span><output data-villageois>{vill}</output></div>'
-            f'<div class="choix-roles">{"".join(vignette(r[i], l, "(max-width:760px) 21vw, 130px", i in pris) for i in ("seer", "witch", "hunter", "cupid"))}</div></div></div></section>')
+            f'<div class="choix-roles">{"".join(vignette(r[i], l, "(max-width:760px) 21vw, 130px", i in pris) for i in ("seer", "witch", "hunter", "cupid"))}</div></div>')
+def composer(l):
+    t = T[l]["composer"]; return f'<section class="composer"><div class="bloc"><div>{h2(t["titre"])}{paras(t["p"])}</div>{panneau(l, 8, 2, t["exemple"])}</div></section>'
 
 
-def voix(l, v):
+def voix(l, v, prise=""):
+    """La carte de l'écran « Qui mène la partie ? » de l'app (VoiceChoiceCard) : bouton, puis barres de la voix, puis « Réécouter »."""
     t = T[l]["voix"]; n = v.capitalize(); barres = "<i></i>" * 23
-    return (f'<figure class="voix voix-{v}" data-voix="{A}/voix/{v}-{l}"><img src="{A}/img/{v}.webp" width="720" height="1104" alt="" loading="lazy" decoding="async">'
+    return (f'<figure class="voix voix-{v}" data-voix="{A}/voix/{v}{prise and "-" + prise}-{l}"><img src="{A}/img/{v}.webp" width="867" height="1224" alt="" loading="lazy" decoding="async">'
             f'<figcaption><b>{n}</b><span>{e(t[v])}</span></figcaption>'
-            f'<button type="button" aria-label="{e(t["ecouter"].format(n=n))}" data-ecouter="{e(t["ecouter"].format(n=n))}" data-arreter="{e(t["arreter"].format(n=n))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lire" d="M7 4.5v15l13-7.5z"/><path class="stop" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span class="barres" aria-hidden="true">{barres}</span></button></figure>')
+            f'<button type="button" aria-label="{e(t["ecouter"].format(n=n))}" data-ecouter="{e(t["ecouter"].format(n=n))}" data-arreter="{e(t["arreter"].format(n=n))}">'
+            f'<span class="lire">{icone("play")}{e(t["lire"])}</span><span class="relire">{icone("replay")}{e(t["relire"])}</span>'
+            f'<span class="pilule" aria-hidden="true"><img src="{A}/img/{v}-avatar.webp" width="126" height="126" alt="" loading="lazy" decoding="async"><span class="barres">{barres}</span></span></button></figure>')
 
 
 ONDES = ["M0 60V34C30 35 134 42 183 39C232 36 251 23 297 19C343 15 405 13 461 15C517 17 573 28 632 30C691 32 766 30 815 29C864 28 885 26 926 24C967 22 1011 16 1062 16C1113 16 1168 18 1231 21C1294 24 1405 34 1440 37V60z",
@@ -91,7 +108,7 @@ def tache(css): return f'<svg class="tache" style="{css}" viewBox="0 0 100 100" 
 
 def entete(l, page):
     t = T[l]; m = t["menu"]
-    liens = "".join(f'<a href="{url(l, k)}"{" aria-current=page" if page == k or (k == "roles" and page.startswith("role:")) else ""}>{e(m[k])}</a>' for k in ("regles", "roles", "blog"))
+    liens = "".join(f'<a href="{url(l, k)}"{" aria-current=page" if page == k or (k == "roles" and page.startswith("role:")) or (k == "blog" and page.startswith("article:")) else ""}>{e(m[k])}</a>' for k in ("regles", "roles", "blog"))
     langs = "".join(f'<a href="{url(x, page)}" hreflang="{x}" lang="{x}" data-lang="{x}" title="{T[x]["nom_langue"]}"{" aria-current=true" if x == l else ""}>{x.upper()}</a>' for x in LANGUES)
     bands = "".join(f'<div class="bandeau" lang="{x}" data-pour="{x}" hidden><span>{e(T[x]["bandeau"][0])}</span><a href="{url(x, page)}" hreflang="{x}" data-lang="{x}">{e(T[x]["bandeau"][1])}</a><button type="button" aria-label="{e(T[x]["bandeau"][2])}">×</button></div>' for x in LANGUES if x != l)
     return (f'<a class="passer" href="#contenu">{e(t["passer"])}</a>{bands}<header class="haut"><a class="marque" href="{url(l, "accueil")}"><img src="/assets/icon.webp" width="40" height="40" alt=""><span>{e(t["app"].split(":")[0].strip())}<br>Night Claw</span></a>'
@@ -108,7 +125,7 @@ def pied(l):
 
 def page(l, cle, corps, ttl, desc, ld=None):
     u = SITE + url(l, cle)
-    alt = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{url(x, cle)}">' for x in LANGUES) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url("fr", cle)}">'
+    alt = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{url(x, cle)}">' for x in LANGUES if existe(x, cle)) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url("fr", cle)}">'
     # Seule la racine renvoie vers la langue choisie lors d'une visite précédente, jamais selon le navigateur
     saut = '<script>(function(){try{var c=localStorage.getItem("lang"),interne=document.referrer.indexOf(location.origin+"/")===0;if(!interne&&(c==="en"||c==="es"))location.replace("/"+c+"/")}catch(x){}})()</script>' if cle == "accueil" and l == "fr" else ""
     loc = dict(fr="fr_FR", en="en_US", es="es_ES")[l]
@@ -176,13 +193,13 @@ def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"], 1))
     a, b = t["slogan"]
-    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1><small>{e(t["h1"])}</small>{deux(a)}<br>{deux(b, True)}</h1><p>{e(t["intro"])}</p>{badges(l)}<p class="offre">{e(t["offre"])}</p></div></section>
+    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1><p>{e(t["intro"])}</p>{badges(l)}<p class="offre">{e(t["offre"])}</p></div></section>
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
 <section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{h2(et["titre"])}<ol class="pas">{pas}</ol></div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
 <section class="jour">{onde(0)}<img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy">{tache("width:300px;right:-120px;bottom:12%;opacity:.25")}<div class="bloc"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
 <section class="galerie">{onde(1)}<div class="bloc"><div class="tete">{h2(r_["titre"])}<p>{e(r_["p"])}</p></div></div>
-<div class="defile" tabindex="0" role="region" aria-label="{e(r_["alpha"])}">{"".join(f'<div class="alpha-role">{vignette(r, l, "(max-width:760px) 62vw, 300px")}<p>{e(r[l]["court"])}</p></div>' for r in alpha)}</div>
+<div class="defile" tabindex="0" role="region" aria-label="{e(r_["alpha"])}">{"".join(grande(r, l) for r in alpha)}</div>
 <div class="bloc suite"><p><b>{e(r_["alpha"])}</b> {e(r_["alpha_p"])}</p><div class="fleches"><button type="button" data-sens="-1" aria-label="{e(r_["retour"])}">‹</button><button type="button" data-sens="1" aria-label="{e(r_["defiler"])}">›</button></div></div>
 <div class="bloc base"><p><b>{e(r_["base"])}</b> {e(r_["base_p"])}</p><ul>{"".join(f'<li>{vignette(r, l, "150px")}</li>' for r in base)}</ul><a class="bouton" href="{url(l, "roles")}">{e(r_["tous"])}</a></div></section>
 {composer(l)}
@@ -198,22 +215,86 @@ def maquette(l, cle):
         r = next(r for r in ROLES if r["id"] == cle[5:]); intro, pts = t["pages"]["role"]
         return (f'<section class="maquette fiche"><div class="bloc"><img src="{A}/roles/{r["id"]}.webp" width="720" height="720" alt="{e(nom(r, l))}"><div><p class="statut">{e(t["bientot"])}</p><h1>{e(nom(r, l))}</h1><p class="camp">{e(t["camp"][r["camp"]])}</p><p class="court">{e(r[l]["court"])}</p><p>{e(intro)}</p><ul>' + "".join(f"<li>{e(p)}</li>" for p in pts) + f'</ul><a class="bouton" href="{url(l, "roles")}">{e(t["roles"]["tous"])}</a></div></div></section>', f'{nom(r, l)} | {t["app"]}', r[l]["court"])
     h, intro, pts = t["pages"][cle]
-    grille = '<div class="tapis">' + "".join(vignette(r, l, "(max-width:560px) 45vw, 230px") for r in ROLES) + "</div>" if cle == "roles" else "<ul>" + "".join(f"<li>{e(p)}</li>" for p in pts) + "</ul>"
+    grille = '<div class="tapis">' + "".join(vignette(r, l, "(max-width:560px) 45vw, 230px") for r in ROLES if not r["alpha"]) + f'</div><h2 class="groupe">{e(t["roles"]["alpha"])}</h2><div class="tapis grandes">' + "".join(grande(r, l) for r in ROLES if r["alpha"]) + "</div>" if cle == "roles" else "<ul>" + "".join(f"<li>{e(p)}</li>" for p in pts) + "</ul>"
     return (f'<section class="maquette"><div class="bloc"><p class="statut">{e(t["bientot"])}</p><h1>{e(h)}</h1><p>{e(intro)}</p>{grille}<a class="bouton" href="{url(l, "accueil")}">{e(t["retour_accueil"])}</a></div></section>', f'{h} | {t["app"]}', intro)
 
 
-CLES = ["accueil", "regles", "roles", "blog"] + ["role:" + r["id"] for r in ROLES]
+# ───────── Fiche de rôle et article : les modèles
+def fil(l, *etapes):
+    """Fil d'Ariane visible, et sa version pour Google."""
+    ld = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate(etapes, 1)]}
+    return '<nav class="fil" aria-label="' + e(T[l]["fil"]) + '">' + "".join(f'<a href="{u}">{e(n)}</a>' for n, u in etapes[:-1]) + f'<span aria-current="page">{e(etapes[-1][0])}</span></nav>', ld
+
+
+def table(l, roles):
+    """Une composition en cartes, avec le nombre d'exemplaires."""
+    r = {x["id"]: x for x in ROLES}
+    return '<ul class="table">' + "".join(f'<li>{vignette(r[i], l, "(max-width:760px) 30vw, 170px")}{f"<em>×{n}</em>" if n > 1 else ""}</li>' for i, n in roles) + "</ul>"
+
+
+def questions(liste): return '<div class="questions">' + "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(x)}</p></details>' for i, (q, x) in enumerate(liste)) + "</div>"
+def voisins(l, v, suite, texte):
+    r = {x["id"]: x for x in ROLES}
+    return f'<section class="voisins"><div class="bloc">{h2(v[0])}<div class="tapis grandes">{"".join(grande(r[i], l) for i in v[1])}</div><a class="bouton" href="{suite}">{e(texte)}</a></div></section>'
+def final(l):
+    t = T[l]; return f'<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}<p class="offre">{e(t["offre_court"])}</p></div></section>'
+
+
+def fiche(l, r):
+    t = T[l]; f = FICHES[(l, r["id"])]; nav, ld = fil(l, (t["menu"]["roles"], url(l, "roles")), (nom(r, l), url(l, "role:" + r["id"]))); g = f"{A}/roles/{r['id']}-grand"
+    pas = "".join(f'<li>{ecran(k, l, alt=f["alt"][k])}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(f["pas"], 1))
+    corps = (f'<section class="affiche-role"><img class="decor" src="{g}-1600.webp" srcset="{g}-900.webp 900w, {g}-1600.webp 1600w" sizes="(max-width:760px) 100vw, 62vw" width="1600" height="1600" alt="{e(nom(r, l))}" fetchpriority="high"><div class="bloc">{nav}<h1>{e(nom(r, l))}</h1>'
+             f'<p class="etiquettes"><span>{camp(r)}{e(t["camp"][r["camp"]])}</span>' + (f'<span class="est-alpha">{e(t["role_alpha"])}</span>' if r["alpha"] else "") + f'</p><p class="chapo">{e(f["intro"])}</p></div></section>'
+             f'<section class="pouvoir"><div class="bloc">{h2(f["pouvoir"])}<ol class="pas">{pas}</ol></div></section>'
+             f'<section class="narrateur"><div class="bloc"><div>{h2(f["ecoute"])}{paras(f["ecoute_p"])}</div><div><div class="duo">{voix(l, "mora", f["voix"])}{voix(l, "nyx", f["voix"])}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>'
+             f'<section class="conseils">{onde(1)}<div class="bloc">' + "".join(f'<div><h2>{e(a)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in b)}</ul></div>' for a, b in f["conseils"]) + '</div></section>'
+             f'<section class="tablee"><div class="bloc">{h2(f["compo"]["titre"])}{paras(f["compo"]["p"])}{table(l, f["compo"]["roles"])}</div></section>'
+             f'<section class="idee"><div class="bloc">{h2(f["idee"]["titre"])}{paras(f["idee"]["p"])}<p><a class="bouton" href="mailto:contact@tlstudio.app">{e(t["proposer"])}</a></p></div></section>'
+             f'<section class="faq"><div class="bloc"><h2>{e(t["questions"])}</h2>{questions(f["faq"])}</div></section>' + voisins(l, f["voisins"], url(l, "roles"), t["roles"]["tous"]) + final(l))
+    return corps, f["ttl"], f["desc"], {"@context": "https://schema.org", "@graph": [ld]}
+
+
+def article(cle):
+    a = ARTICLES[cle]; l = a["l"]; t = T[l]; plat = a["h1"].replace("|", " "); u = url(l, "article:" + cle); nav, ld = fil(l, (t["menu"]["blog"], url(l, "blog")), (plat, u)); h = ""
+    for k, v in a["corps"]:
+        if k == "h2": h += h2(v)
+        elif k == "p": h += f"<p>{e(v)}</p>"
+        elif k == "roles": h += table(l, v)
+        elif k == "jauge": h += panneau(l, 5, 1, t["a_cinq"])
+        elif k == "faq": h += questions(v)
+        elif k == "liste": h += '<ol class="astuces">' + "".join(f"<li><b>{e(x)}</b> {e(y)}</li>" for x, y in v) + "</ol>"
+        elif k == "tours": h += '<ol class="tours">' + "".join(f'<li><b>{e(x)}</b><span class="jetons" role="img" aria-label="{e(t["restent"].format(n=n))}">{"<i class=loup></i>" + "<i></i>" * (n - 1) + "<i class=mort></i>" * (5 - n)}</span><span>{e(y)}</span></li>' for x, n, y in v) + "</ol>"
+    jour = datetime.date.fromisoformat(a["date"]); lisible = f"{jour.day} {t['mois'][jour.month - 1]} {jour.year}"
+    corps = (f'<section class="affiche-article"><img class="decor" src="{A}/roles/{a["image"]}.webp" width="720" height="720" alt="" fetchpriority="high"><div class="bloc">{nav}<h1>{titre(a["h1"])}</h1><p class="chapo">{e(a["chapo"])}</p><p class="date"><time datetime="{a["date"]}">{lisible}</time></p></div></section>'
+             f'<article class="papier">{onde(0)}<div class="bloc">{h}</div></article>' + voisins(l, a["voisins"], url(l, "roles"), t["roles"]["tous"]) + final(l))
+    return corps, a["ttl"], a["desc"], {"@context": "https://schema.org", "@graph": [ld, {"@type": "Article", "headline": plat, "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": l, "image": f"{SITE}{A}/roles/{a['image']}.webp", "mainEntityOfPage": SITE + u,
+        "author": {"@type": "Organization", "name": "T&L Studio", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "T&L Studio", "logo": SITE + "/assets/icon.png"}}]}
+
+
+def blog(l):
+    t = T[l]; b = BLOG[l]
+    return (f'<section class="maquette"><div class="bloc"><h1>{e(b["h1"])}</h1><p>{e(b["intro"])}</p><div class="trois">' + "".join(f'<a href="{url(l, "article:" + c)}"><img src="{A}/roles/{a["image"]}.webp" width="720" height="720" alt="" decoding="async"><b>{e(a["h1"].replace("|", " "))}</b><span>{e(a["court"])}</span></a>' for c, a in ARTICLES.items() if a["l"] == l) + '</div></div></section>', f'{b["h1"]} | {t["app"]}', b["intro"])
+
+
+def contenu(l, c):
+    if c == "accueil": s = T[l]["seo"]; return accueil(l), s["titre"], s["desc"], donnees(l)
+    if c.startswith("article:"): return article(c[8:])
+    if c == "blog" and l in BLOG: return blog(l)
+    if c.startswith("role:") and (l, c[5:]) in FICHES: return fiche(l, next(r for r in ROLES if r["id"] == c[5:]))
+    return maquette(l, c)
+
+
+CLES = ["accueil", "regles", "roles", "blog"] + ["role:" + r["id"] for r in ROLES] + ["article:" + c for c in ARTICLES]
+PAGES = [(l, c) for l in LANGUES for c in CLES if existe(l, c)]
 DOSSIERS = ("regles", "roles", "blog", "en", "es")   # entièrement construits : on les efface avant d'écrire
 FIXES = (("/nightclaw/halloween-2026/", "2026-10-06"),)
 if __name__ == "__main__":
     for d in DOSSIERS: shutil.rmtree(f"{RACINE}/{d}", ignore_errors=True)
     jour = datetime.date.today().isoformat(); n = 0; carte_site = ""
-    for l in LANGUES:
-        for c in CLES:
-            if c == "accueil": s = T[l]["seo"]; h = page(l, c, accueil(l), s["titre"], s["desc"], donnees(l))
-            else: h = page(l, c, *maquette(l, c))
+    for l, c in PAGES:
+            h = page(l, c, *contenu(l, c))
             p = f"{RACINE}{url(l, c)}index.html"; os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w").write(h); n += 1
-            if c in FINIES: carte_site += f"<url><loc>{SITE}{url(l, c)}</loc><lastmod>{jour}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{h_}" href="{SITE}{url(x, c)}"/>' for h_, x in [(x, x) for x in LANGUES] + [("x-default", "fr")]) + "</url>\n"
+            if c in FINIES: carte_site += f"<url><loc>{SITE}{url(l, c)}</loc><lastmod>{jour}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{h_}" href="{SITE}{url(x, c)}"/>' for h_, x in [(x, x) for x in LANGUES if existe(x, c)] + [("x-default", "fr")]) + "</url>\n"
     carte_site += "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{j}</lastmod></url>\n" for u, j in FIXES)
     open(f"{RACINE}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + carte_site + "</urlset>\n")
     print(n, "pages")

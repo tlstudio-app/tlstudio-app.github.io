@@ -32,16 +32,16 @@
       }
       if (env && !calme) {
         var s = env.samples[Math.min(env.samples.length - 1, Math.floor(audio.currentTime * 1000 / env.windowMs))] || [];
-        barres.forEach(function (i, n) { i.style.height = 4 + (s[Math.abs(n - milieu)] || 0) / env.scale * 24 + "px"; });
+        barres.forEach(function (i, n) { i.style.height = 4 + (s[Math.abs(n - milieu)] || 0) / env.scale * 40 + "px"; });
       }
       raf = requestAnimationFrame(dessiner);
     }
-    function stop() { audio.pause(); audio.currentTime = 0; cancelAnimationFrame(raf); plat(); st.classList.remove("vu"); f.classList.remove("joue"); bt.setAttribute("aria-label", bt.dataset.ecouter); enCours = null; }
+    function stop(fini) { f.classList.toggle("fini", fini === true); audio.pause(); audio.currentTime = 0; cancelAnimationFrame(raf); plat(); st.classList.remove("vu"); f.classList.remove("joue"); bt.setAttribute("aria-label", bt.dataset.ecouter); enCours = null; }
     bt.addEventListener("click", function () {
       if (enCours && enCours !== stop) enCours();
       if (f.classList.contains("joue")) return stop();
       if (!audio) {
-        audio = new Audio(f.dataset.voix + ".mp3"); audio.addEventListener("ended", stop);
+        audio = new Audio(f.dataset.voix + ".mp3"); audio.addEventListener("ended", function () { stop(true); });
         fetch(f.dataset.voix + ".json").then(function (r) { return r.json(); }).then(function (j) { env = j; }).catch(function () {});
       }
       st.textContent = ""; mesurer("narrator_played", { voice: f.dataset.voix.split("/").pop().split("-")[0] }); f.classList.add("joue"); bt.setAttribute("aria-label", bt.dataset.arreter); enCours = stop;
@@ -69,10 +69,14 @@
       pan.querySelector("[data-loups]").textContent = loups;
       var v = pan.querySelector(".villageois"), o = v.querySelector("output"); o.textContent = reste; v.classList.toggle("plus-aucun", !reste);
       o.hidden = v.querySelector(".reste").hidden = !reste; v.querySelector(".complet").hidden = !!reste;
-      pap[0].disabled = loups <= 1; pap[1].disabled = loups >= total / 2;
+      pap[0].disabled = loups <= 1; pap[1].disabled = !reste || loups >= Math.floor(total / 2);
     };
     pap.forEach(function (b) { b.addEventListener("click", function () { loups += +b.dataset.sens; compter(); }); });
-    choix.forEach(function (c) { c.addEventListener("click", function () { c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true"); compter(); }); });
+    choix.forEach(function (c) { c.addEventListener("click", function () { 
+      var mis = c.getAttribute("aria-pressed") === "true";
+      if (!mis && pan.querySelector("[data-villageois]").textContent === "0") { dit.textContent = pan.dataset.plein; dit.dataset.niveau = "plein"; return; } // table is full, as in the app
+      c.setAttribute("aria-pressed", !mis); compter();
+    }); });
     compter();
   }
 

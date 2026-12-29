@@ -186,5 +186,49 @@
    16.66,
    "A ver quién miente mejor."
   ]
+ ],
+ "mora-lapin-fr": [
+  [
+   0.05,
+   "Lapin Blanc, ouvre les yeux."
+  ],
+  [
+   2.99,
+   "Le Chasseur t'imagine déjà empaillé au-dessus de sa cheminée."
+  ],
+  [
+   6.62,
+   "Toujours en retard, hein ?"
+  ],
+  [
+   8.46,
+   "Demain, tu peux être en avance sur tout le monde."
+  ],
+  [
+   10.88,
+   "Veux-tu déclencher le chaos ?"
+  ]
+ ],
+ "nyx-lapin-fr": [
+  [
+   0.13,
+   "Lapin Blanc, ouvre les yeux."
+  ],
+  [
+   2.33,
+   "Le Chasseur t'imagine déjà empaillé au-dessus de sa cheminée."
+  ],
+  [
+   5.37,
+   "Toujours en retard, hein ?"
+  ],
+  [
+   7.0,
+   "Demain, tu peux être en avance sur tout le monde."
+  ],
+  [
+   9.05,
+   "Veux-tu déclencher le chaos ?"
+  ]
  ]
 }
