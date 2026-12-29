@@ -154,7 +154,7 @@ def entete(l, page):
 
 # Le nom du jeu en très grand, pour finir chaque page (Lolly, 29 déc. 2026). Le nombre = la largeur de la ligne dans la police (en em) : chaque ligne remplit la largeur.
 ENSEIGNE = dict(fr=(("LOUP GAROU", 7.227), ("NIGHT CLAW", 7.043)), en=(("WEREWOLF", 6.155), ("NIGHT CLAW", 7.043)), es=(("HOMBRE LOBO", 8.137), ("NIGHT CLAW", 7.043)))
-def enseigne(l): return '<div class="enseigne" aria-hidden="true">' + "".join(f'<span style="--em:{n}">{"".join(c if c == " " else f"<i>{c}</i>" for c in x)}</span>' for x, n in ENSEIGNE[l]) + "</div>"
+def enseigne(l): return '<div class="enseigne" aria-hidden="true">' + "".join(f'<span style="--em:{n}">{x}</span>' for x, n in ENSEIGNE[l]) + "</div>"
 
 
 def flash(l): return f'<aside class="flash"><img src="/assets/icon.webp" width="48" height="48" alt=""><p>{e(T[l]["qr"][0])}</p><img class="qr" src="{A}/img/qr-app.svg" width="104" height="104" alt="{e(T[l]["qr"][1])}"></aside>'

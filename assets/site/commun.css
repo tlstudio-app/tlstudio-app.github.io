@@ -134,9 +134,6 @@ details p{padding:0 40px 22px 0;max-width:44rem}
 /* QR code : sur ordinateur seulement, une carte qui flotte et suit le défilement */
 .flash{display:none}
 @media(min-width:1001px) and (min-height:560px) and (hover:hover){.flash{position:fixed;z-index:15;right:20px;bottom:20px;display:block;width:148px;padding:34px 12px 12px;border-radius:22px;border:1px solid #fff6e759;background:#fff6e79e;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--encre);text-align:center}.flash .qr{padding:13px;border-radius:14px;background:var(--creme);width:122px;height:122px}.flash img{display:block;margin:auto}.flash img:first-child{position:absolute;left:49px;top:-20px;border-radius:13px}.flash p{margin:0 0 10px;font-size:.88rem;font-weight:700;line-height:1.25}}
-/* Les lettres montent une par une quand le rideau s'ouvre, et repartent quand on remonte (Lolly, 30 déc. 2026) */
-.enseigne i{display:inline-block;font-style:normal;transition:transform .8s cubic-bezier(.16,1,.3,1) calc(var(--n,0)*55ms)}
-.enseigne.cachee span{clip-path:inset(-4% -2% 0)}.enseigne.cachee i{transform:translateY(112%) rotate(9deg);transition:none}.enseigne.monte span{clip-path:inset(-4% -2% 0)}
 @media(prefers-reduced-motion:reduce){.enseigne{position:relative}}
 /* Gouttes de sang au fond de chaque partie, en parallaxe (site.js) */
 .gouttes{position:absolute;inset:0;overflow:clip;pointer-events:none;fill:#e3205c}.gouttes svg{position:absolute;aspect-ratio:1;overflow:visible}.gouttes .pale{opacity:.2}

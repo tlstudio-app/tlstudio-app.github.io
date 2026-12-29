@@ -124,18 +124,6 @@
     addEventListener("scroll", monter, { passive: true }); addEventListener("resize", monter); monter();
   }
 
-  // The game's name: its letters rise one by one once the curtain is almost half open, and get ready again when the visitor scrolls back up
-  var enseigne = document.querySelector(".enseigne");
-  if (enseigne && rideau && !calme) {
-    [].forEach.call(enseigne.querySelectorAll("i"), function (i, n) { i.style.setProperty("--n", n); });
-    var ouvrir = function () {
-      var vu = innerHeight - rideau.getBoundingClientRect().bottom, h = Math.min(enseigne.offsetHeight, innerHeight);
-      if (vu > h * 0.45) { enseigne.classList.remove("cachee"); enseigne.classList.add("monte"); }
-      else if (vu < 8) { enseigne.classList.remove("monte"); enseigne.classList.add("cachee"); }
-    };
-    addEventListener("scroll", ouvrir, { passive: true }); addEventListener("resize", ouvrir); ouvrir();
-  }
-
   // Header parallax: Lolly's five layers, the village in front. Each one moves at its own speed with the scroll, and slides with the mouse
   var affiche = document.querySelector(".affiche");
   if (affiche && !calme) {
