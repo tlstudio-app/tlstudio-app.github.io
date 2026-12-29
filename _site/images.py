@@ -30,7 +30,7 @@ else:
     ecrire(ouvrir(f"{DRIVE}/decor/night_claw_paysage.png").convert("RGB"), "img/nuit-1920", 1920, 78)      # bas de page
     ecrire(ouvrir(f"{APP}/assets/backgrounds/player_night.webp").convert("RGB"), "img/ecran-nuit", 780, 76)      # fond de l'écran « Sélection des rôles »
     for n in ("lune", "soleil"):
-        i = ouvrir(f"{DRIVE}/decor/{n}.png"); ecrire(i.crop(i.getbbox()), f"img/{n}", 560)
+        i = ouvrir(f"{DRIVE}/decor/{n}.png"); ecrire(i.crop(i.getbbox()), f"img/{n}", 900 if n == "lune" else 560)
     v = ouvrir(f"{DRIVE}/decor/village.png"); ecrire(v.crop(v.getbbox()), "img/village", 1600)
     # Mora et Nyx : cadrage de la carte « Qui mène la partie ? » de l'app (narratorVoices.ts, cardCrop : largeur, gauche, haut, sur une carte de 289 x 408)
     for n, p, w, x, y in (("mora", "backgrounds/onboarding_story0", 320, 15, 180), ("nyx", "avatars/nyx_portrait", 447, 84, 185)):

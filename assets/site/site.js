@@ -128,7 +128,7 @@
   var affiche = document.querySelector(".affiche");
   if (affiche && !calme) {
     // layer: [share of the scroll it holds back, slide with the mouse in % of the width]
-    var plans = { ciel: [0.5, 0], lune: [0.72, 5.5], loups: [0.52, 3], taches: [0.2, -4] }, but = [0, 0], ici = [0, 0], anime = false, dernier = 0;
+    var plans = { ciel: [0.5, 0], lune: [0.72, 5.5], loups: [0.52, 3], taches: [0.2, -2] }, but = [0, 0], ici = [0, 0], anime = false, dernier = 0;
     var dessiner = function (net) {
       ici = ici.map(function (v, i) { return v + (but[i] - v) * (net === true ? 1 : 0.1); });
       var y = Math.min(affiche.offsetHeight, Math.max(0, -affiche.getBoundingClientRect().top)), vw = innerWidth / 100;
@@ -142,17 +142,26 @@
     affiche.addEventListener("pointerleave", function () { but = [0, 0]; relancer(); });
   }
 
-  // Blood drops behind every section: the big faint ones follow slowly, the small solid ones pass faster
-  var couches = calme ? [] : [].slice.call(document.querySelectorAll(".gouttes"));
+  // Blood drops behind every section: the big faint ones follow slowly, the small solid ones pass faster.
+  // A drop is always whole: it stops before its section's edges, and is left out when it does not fit
+  var couches = [].slice.call(document.querySelectorAll(".gouttes")).map(function (c) { return { c: c, g: [].map.call(c.children, function (g) { return { e: g, haut: parseFloat(g.style.top), v: +g.dataset.v }; }) }; });
   if (couches.length) {
+    var mesurer = function () {
+      couches.forEach(function (k) {
+        var h = k.c.offsetHeight, vague = Math.min(56, Math.max(22, innerWidth * 0.04)) + 10;
+        k.g.forEach(function (g) { var t = parseFloat(getComputedStyle(g.e).width); g.bas = h - vague - t * 1.06; g.min = 12 + t * 0.06; g.e.style.visibility = g.haut > g.bas || g.bas < g.min ? "hidden" : ""; });
+      });
+      goutter();
+    };
     var goutter = function () {
-      couches.forEach(function (c) {
-        var r = c.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-        [].forEach.call(c.children, function (g) { g.style.transform = "translate3d(0," + ((r.top + g.haut - innerHeight / 2) * g.dataset.v).toFixed(1) + "px,0)"; });
+      couches.forEach(function (k) {
+        var r = k.c.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        k.g.forEach(function (g) { var d = calme ? 0 : (r.top + g.haut - innerHeight / 2) * g.v; g.e.style.transform = "translate3d(0," + (Math.max(g.min, Math.min(g.bas, g.haut + d)) - g.haut).toFixed(1) + "px,0)"; });
       });
     };
-    couches.forEach(function (c) { [].forEach.call(c.children, function (g) { g.haut = parseFloat(g.style.top); }); });
-    addEventListener("scroll", goutter, { passive: true }); addEventListener("resize", goutter); goutter();
+    if (!calme) addEventListener("scroll", goutter, { passive: true });
+    if (window.ResizeObserver) { var ro = new ResizeObserver(mesurer); couches.forEach(function (k) { ro.observe(k.c); }); } else addEventListener("resize", mesurer);
+    mesurer();
   }
 
   // The moon sets behind the village roofs, then the sun sets the same way behind the day screens
@@ -160,7 +169,7 @@
   if (cycle && !calme) {
     var jour = cycle.querySelector(".jour"), nuit = cycle.querySelector(".nuit"), village = cycle.querySelector(".village"), prevu = false;
     var poser = function (v, y, de, a) { cycle.style.setProperty(v, Math.max(0, Math.min(1, (innerHeight * de - y) / (innerHeight * (de - a)))).toFixed(3)); };
-    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.5, -0.3); var h = nuit.getBoundingClientRect(); poser("--l", h.top + village.offsetTop, 0.85, 0.15); poser("--v", h.top, 0.7, -h.height / innerHeight + 0.3); };
+    var tourner = function () { prevu = false; var y = jour.getBoundingClientRect().top; poser("--t", y, 0.5, -0.3); var h = nuit.getBoundingClientRect(); poser("--l", h.top + village.offsetTop, 0.55, -0.1); poser("--v", h.top, 0.7, -h.height / innerHeight + 0.3); };
     addEventListener("scroll", function () { if (!prevu) { prevu = true; requestAnimationFrame(tourner); } }, { passive: true });
     addEventListener("resize", tourner); cycle.classList.add("roue"); tourner();
   }

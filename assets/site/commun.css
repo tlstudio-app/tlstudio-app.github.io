@@ -138,4 +138,3 @@ details p{padding:0 40px 22px 0;max-width:44rem}
 /* Gouttes de sang au fond de chaque partie, en parallaxe (site.js) */
 .gouttes{position:absolute;inset:0;overflow:clip;pointer-events:none;fill:#e3205c}.gouttes svg{position:absolute;aspect-ratio:1;overflow:visible}.gouttes .pale{opacity:.2}
 :is(section,article)>.gouttes~.bloc{z-index:1}.cycle section>.gouttes~.bloc{z-index:3}
-@media(max-width:600px){.gouttes .pleine{margin-inline:-9px}}

@@ -31,7 +31,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 /* La Lune se couche derrière le village (Lolly, 29 déc. 2026) : décor, sol et jour passent devant elle. Puis le Soleil se lève. */
 .cycle{position:relative;isolation:isolate;overflow-x:clip}
 .astres{position:sticky;top:0;height:0;z-index:2;pointer-events:none}
-.astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:70px;width:clamp(76px,13vw,190px)}
+.astres img{position:absolute;right:max(4vw,calc((100vw - 1240px)/2 - 60px));top:14px;width:clamp(220px,26vw,400px);height:auto}
 .lever{position:relative;isolation:isolate;max-width:440px;margin-inline:auto}.soleil{position:absolute;z-index:-1;right:7%;bottom:calc(100% - 8px);width:clamp(72px,9vw,124px);height:auto;pointer-events:none}
 /* Le soleil se couche derrière les téléphones, avec le même mouvement que la lune */
 .roue .soleil{transform:translate(calc(var(--t)*-2vw),calc(var(--t)*max(30vh,180px))) rotate(calc(var(--t)*-60deg))}
@@ -182,5 +182,5 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 @media(max-width:760px){.autour .bloc>:last-child{order:-1}.ronde{width:min(100%,420px)}}
 
 /* La lune descend à gauche des flèches sur tablette, sous les flèches sur téléphone : jamais derrière elles */
-@media(min-width:761px) and (max-width:1000px){.p-accueil .astres img{top:10px;right:calc(var(--marge) + 140px);width:100px}}
-@media(max-width:760px){.p-accueil .astres img{top:calc(76px + 12vw);width:clamp(52px,14vw,90px)}}
+@media(min-width:761px) and (max-width:1000px){.p-accueil .astres img{top:14px;right:calc(var(--marge) + 132px);width:calc(52vw - 248px)}:lang(en) .p-accueil .astres img,:lang(es) .p-accueil .astres img,.p-accueil:lang(en) .astres img,.p-accueil:lang(es) .astres img{top:220px;right:4vw;width:36vw}}
+@media(max-width:760px){.p-accueil .astres img{top:calc(88px + 12vw);right:3vw;width:clamp(150px,44vw,240px)}}
