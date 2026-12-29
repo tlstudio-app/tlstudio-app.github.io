@@ -58,6 +58,15 @@ PAR_LANGUE = {("fr", "carte"): "cursed_jester_carte"}   # Lolly, 29 déc. 2026 ;
 SOUS_TITRES = json.load(open(f"{ICI}/sous_titres.json"))   # [seconde, phrase], calés sur les prises de l'app
 
 
+def selfies():
+    """Les joueurs autour du téléphone (accueil) : leurs selfies, pris sur les captures de l'app (1206 px de large)."""
+    CHASSEUR, VOTE = "hunter_tirer-lolly", "vote_villageois_20s_selfies"
+    for n, c, x, y in (("david", CHASSEUR, 73, 292), ("etan", CHASSEUR, 442, 735), ("nono", CHASSEUR, 812, 735), ("paul", CHASSEUR, 73, 1179), ("sam", CHASSEUR, 442, 1179),
+                       ("lolly", VOTE, 812, 622), ("nathalie", VOTE, 73, 1066)):
+        ecrire(ouvrir(f"{DRIVE}/captures/fr/{c}.png").convert("RGB").crop((x + 6, y + 6, x + 315, y + 315)), f"img/joueur-{n}", 220, 82)
+    ecrire(ouvrir(f"{DRIVE}/captures/fr/{VOTE}.png").convert("RGB").crop((448, 630, 670, 852)), "img/joueur-ndja", 220, 82)   # cadrée sans l'étoile du Chef du village
+
+
 def loups_fr():
     """Les loups choisissent, en français avec les vrais selfies : pas de capture (seulement les personnages 3D ou Halloween).
     Deux captures du même écran, superposables : la grille vient de l'anglaise (prénoms identiques), les textes de la française. À remplacer dès qu'une vraie capture existe."""
@@ -80,5 +89,6 @@ def langue(l):
 
 with ProcessPoolExecutor() as ex: list(ex.map(langue, ("fr", "en", "es")))
 U = "U+0020-007E,U+00A0-00FF,U+0152-0153,U+0178,U+2013-2014,U+2018-201D,U+2022,U+2026,U+202F,U+20AC,U+2192,U+00D7"
+selfies()
 for f, n in (("B612-Regular", "b612"), ("B612-Bold", "b612-gras"), ("BowlbyOneSC-Regular", "bowlby-sc"), ("BowlbyOne-Regular", "bowlby")):
     subprocess.run(["pyftsubset", f"{APP}/assets/fonts/{f}.ttf", f"--unicodes={U}", "--flavor=woff2", "--layout-features=*", f"--output-file={OUT}/polices/{n}.woff2"], check=True)

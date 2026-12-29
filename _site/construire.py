@@ -1,6 +1,6 @@
 """Construit les pages du site.  python3 _site/construire.py
 Écrit les pages à la racine du dépôt et sitemap.xml. Une page qui n'est pas dans FINIES reste en noindex et hors du sitemap."""
-import datetime, html, json, os, re, shutil, sys
+import datetime, html, json, os, re, shutil, sys, math
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI); sys.path.insert(0, ICI)
 from PIL import Image
 from textes import T, APP_STORE, PLAY
@@ -208,11 +208,20 @@ def deux(s, sur=False):
     return " <br>".join(f'<span class="sur"><span>{e(x)}</span></span>' if sur else e(x) for x in (" ".join(m[:k]), " ".join(m[k:])))
 
 
+def autour(l):
+    """La table vue du dessus : le téléphone au centre, huit joueurs autour, le soupçon passe de l'un à l'autre."""
+    t = T[l]["autour"]; qui = ("david", "ndja", "etan", "lolly", "paul", "nathalie", "sam", "nono")
+    places = "".join(f'<img src="{A}/img/joueur-{n}.webp" width="220" height="220" alt="" loading="lazy">' for n in qui)
+    places = "".join(f'<li style="left:{50 + 41 * math.cos(math.pi * (2 * i - 3) / 8):.1f}%;top:{50 + 41 * math.sin(math.pi * (2 * i - 3) / 8):.1f}%;--i:{i};--r:{(-5, 4, -3, 6)[i % 4]}deg">{p}</li>' for i, p in enumerate(places.replace("><", ">\n<").split("\n")))
+    return f'<section class="autour"><div class="bloc"><div class="ronde" aria-hidden="true">{ecran("loups", l)}<ul>{places}</ul></div><div>{h2(t["titre"])}{paras(t["p"])}</div></div></section>'
+
+
 def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"], 1))
     a, b = t["slogan"]
-    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1><p>{e(t["intro"])}</p>{badges(l)}</div></section>
+    return f'''<section class="affiche"><img class="decor" src="{A}/img/entete-2000.webp" srcset="{A}/img/entete-1200.webp 1200w, {A}/img/entete-2000.webp 2000w" sizes="(max-width:600px) 230vw, 150vw" width="2000" height="1000" alt="{e(t["alt"]["entete"])}" fetchpriority="high"><div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1>{badges(l)}</div></section>
+{autour(l)}
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 {raconter(l)}
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
