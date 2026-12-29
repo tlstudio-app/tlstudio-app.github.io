@@ -44,7 +44,8 @@ T["fr"] = dict(
     partout=dict(titre="Le jeu qui est|toujours sur toi", points=[("Dès 5 joueurs", "À cinq, un seul loup et déjà des trahisons. Pas besoin d'attendre d'être dix."),
                  ("Sans cartes", "Rien à mélanger, rien à perdre, rien à oublier chez soi."),
                  ("Sans connexion", "Gîte, camping, chalet : une partie se joue sans réseau."),
-                 ("Sans perdre le fil", "Le téléphone s'éteint en pleine nuit ? Rouvrez l'app, la partie reprend.")]),
+                 ("Sans perdre le fil", "Le téléphone s'éteint en pleine nuit ? Rouvrez l'app, la partie reprend."),
+                 ("Musique et bruitages", "L'ambiance est déjà dans l'app. Pas de playlist à chercher.")]),
     faq=dict(titre="Avant de jouer", liste=[
         ("Faut-il quelqu'un pour mener la partie ?", "Non. Dans Loup Garou : Night Claw, le narrateur audio appelle les rôles, annonce les morts et lance le vote. Tout le monde joue, du début à la fin."),
         ("À combien peut-on jouer ?", "De 5 à 24 joueurs autour d'un seul téléphone. À 5, l'app conseille un seul Loup-Garou ; à partir de 6, au moins deux."),
@@ -108,7 +109,8 @@ T["en"] = dict(
     partout=dict(titre="The game that's|always on you", points=[("From 5 players", "With five, there is a single wolf and plenty of betrayal. No need to wait for a crowd."),
                  ("No cards", "Nothing to shuffle, nothing to lose, nothing to leave at home."),
                  ("No signal", "Cabin, campsite, road trip: a game plays fully offline."),
-                 ("No lost games", "Phone died in the middle of the night? Reopen the app and carry on.")]),
+                 ("No lost games", "Phone died in the middle of the night? Reopen the app and carry on."),
+                 ("Music and sound effects", "The mood is built in. No playlist to hunt for.")]),
     faq=dict(titre="Before you play", liste=[
         ("Do we need someone to run the game?", "No. In Werewolf Game: Night Claw, the audio narrator calls the roles, announces the deaths and starts the vote. Everyone plays, from start to finish."),
         ("Is Werewolf the same as Mafia?", "They share the same idea: a hidden minority eliminates players at night, and everyone votes by day. Werewolf swaps the mafia for wolves and adds more special roles."),
@@ -171,7 +173,8 @@ T["es"] = dict(
     partout=dict(titre="El juego que|siempre llevas encima", points=[("Desde 5 jugadores", "Con cinco hay un solo lobo y ya hay traiciones. No hace falta ser diez."),
                  ("Sin cartas", "Nada que barajar, nada que perder, nada que olvidar en casa."),
                  ("Sin conexión", "Casa rural, camping, viaje: la partida se juega sin cobertura."),
-                 ("Sin perder el hilo", "¿Se apaga el móvil en plena noche? Abre la app y la partida sigue.")]),
+                 ("Sin perder el hilo", "¿Se apaga el móvil en plena noche? Abre la app y la partida sigue."),
+                 ("Música y efectos", "El ambiente ya viene en la app. No hace falta buscar una playlist.")]),
     faq=dict(titre="Antes de jugar", liste=[
         ("¿Alguien tiene que dirigir la partida?", "No. En Hombre Lobo: Night Claw, el narrador de voz llama a los roles, anuncia las muertes y abre la votación. Juega todo el mundo, de principio a fin."),
         ("¿Cuántos jugadores hacen falta?", "De 5 a 24 jugadores alrededor de un solo móvil. Con 5, la app propone un único Hombre Lobo; a partir de 6, al menos dos."),

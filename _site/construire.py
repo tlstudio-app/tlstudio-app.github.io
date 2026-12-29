@@ -117,7 +117,7 @@ def raconter(l):
     def son(ic, nom_, pc):
         k = round(pc * 18 / 100); crans = "".join(f'<i class="on" style="opacity:{.15 + .85 * (i + 1) / k:.2f}"></i>' if i < k else "<i></i>" for i in range(18))
         return f'<div class="son"><p>{ic}<b>{e(nom_)}</b><span>{pc}%</span></p><div class="crans">{crans}</div></div>'
-    return (f'<section class="raconter"><div class="bloc"><div class="panneau telephone" role="img" aria-label="{e(t["alt"])}"><div class="vue" aria-hidden="true">{ecran("loups", l, alt=" ")}<div class="feuille"><i class="poignee"></i><span class="fermer">{icone("plus")}</span><p class="nom-feuille">{e(t["ecran"])}</p>'
+    return (f'<section class="raconter"><div class="bloc"><div class="telephone" role="img" aria-label="{e(t["alt"])}"><div class="vue" aria-hidden="true">{ecran("loups", l, alt=" ")}<div class="feuille"><i class="poignee"></i><span class="fermer">{icone("plus")}</span><p class="nom-feuille">{e(t["ecran"])}</p>'
             f'{son(av("mora"), "Mora", 0)}<p class="changer"><b>{e(t["changer"])}</b><span>{av("mora")}{av("nyx")}</span>{icone("next")}</p>{son(f"<em>{icone('music')}</em>", t["musique"], 100)}<span class="tester">{e(t["tester"])}{icone("play")}</span></div></div></div>'
             f'<div>{h2(t["titre"])}{paras(t["p"])}</div></div></section>')
 def icone(n): return open(f"{ICI}/icones/{n}.svg").read().strip().replace("<svg ", f'<svg class="i-{n}" aria-hidden="true" ', 1)   # joueurs : dessinée par Lolly ; les autres viennent de l'app
@@ -224,7 +224,7 @@ def accueil(l):
 <div class="defile" tabindex="0" role="region" aria-label="{e(r_["alpha"])}">{"".join(grande(r, l) for r in alpha)}</div>
 <div class="bloc"><a class="bouton" href="{url(l, "roles")}">{e(r_["tous"])}</a></div></section>
 {composer(l)}
-<section class="partout"><div class="bloc">{h2(t["partout"]["titre"])}<dl>{"".join(f'<div><dt><i class="rond">{icone(i)}</i>{e(a)}</dt><dd>{e(b)}</dd></div>' for i, (a, b) in zip(("joueurs", "mobile", "no_wifi", "replay"), t["partout"]["points"]))}</dl></div></section>
+<section class="partout"><div class="bloc">{h2(t["partout"]["titre"])}<dl>{"".join(f'<div><dt><i class="rond">{icone(i)}</i>{e(a)}</dt><dd>{e(b)}</dd></div>' for i, (a, b) in zip(("joueurs", "mobile", "no_wifi", "replay", "music"), t["partout"]["points"]))}</dl></div></section>
 {faq(l)}{guides(l)}{histoire(l)}
 <section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}</div></section>'''
 
