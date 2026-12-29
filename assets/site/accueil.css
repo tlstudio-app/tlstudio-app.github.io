@@ -9,7 +9,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .affiche::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#070304d9,#070304b8 32%,#07030400 54%)}
 .affiche .bloc{z-index:2;padding-block:120px 70px}
 /* Parallaxe : les loups et la lune défilent moins vite que leur village, et le village de la nuit moins vite que les téléphones */
-.affiche .decor{transform:translateY(calc(var(--fond,0)*var(--p,0)))}.affiche .ciel{--p:.3}.affiche .lune{--p:.42}.affiche .loups{--p:.2}.affiche .taches{--p:.08}.affiche .village{box-shadow:0 60vw 0 0 #030303}.roue .village{transform:translateY(calc(var(--v,0)*16%))}
+.affiche .decor{transform:translateY(calc(var(--fond,0)*var(--p,0)))}.affiche .ciel{--p:.45}.affiche .lune{--p:.62}.affiche .loups{--p:.4}.affiche .taches{--p:.16}.affiche .village{box-shadow:0 60vw 0 0 #030303}.roue .village{transform:translateY(calc(var(--v,0)*16%))}
 .affiche h1{font-size:min(5.5vw,11svh,5.8rem);line-height:.98}
 .affiche h1 small{display:block;font:700 clamp(1.15rem,1rem + .65vw,1.6rem)/1.35 "B612",sans-serif;margin-top:24px;max-width:min(21em,42vw);text-wrap:balance;color:var(--beige)}
 /* La table : le téléphone au centre, les joueurs autour, le soupçon passe de l'un à l'autre */

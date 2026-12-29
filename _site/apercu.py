@@ -1,7 +1,7 @@
 """Fabrique l'aperçu navigable à partir des pages construites.  python3 _site/apercu.py <dossier> [plan.html]
 Aucune page n'est réécrite ici : on les relit, on rend les adresses relatives et on pose une barre au-dessus.
 Le plan des pages reste hors de ce dépôt public : on donne son chemin en second argument."""
-import json, os, re, shutil, sys
+import hashlib, json, os, re, shutil, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI); sys.path.insert(0, ICI)
 from construire import LANGUES, PAGES, url
 SORTIE = os.path.abspath(sys.argv[1]); PLAN = sys.argv[2] if len(sys.argv) > 2 else None
@@ -28,6 +28,8 @@ def transformer(h):
     tete = re.sub(r'<link rel="(canonical|alternate|icon|apple-touch-icon)"[^>]*>|<script type="application/ld\+json">.*?</script>', "", tete)
     tete = tete.replace('interne=document.referrer.indexOf(location.origin+"/")===0', 'interne=location.hash.indexOf("entree")<0').replace('location.replace("/"+c+"/")', 'parent.postMessage({page:c+"-accueil",retour:1},"*")')
     h = re.sub(r'href="([^"]*)"', lien, tete + SIMULE + "</head>" + corps).replace(' rel="noopener" rel="noopener"', ' rel="noopener"')
+    # Le numéro de version suit le contenu : sinon le navigateur de Lolly garde l'ancien CSS ou l'ancien JS
+    h = re.sub(r'/(assets/[\w./-]+\.(?:css|js))\?v=\w+', lambda m: f"/{m[1]}?v={hashlib.md5(open(f'{RACINE}/{m[1]}', 'rb').read()).hexdigest()[:8]}", h)
     return re.sub(r'(["\s])/assets/', r"\1../assets/", h)
 
 
@@ -41,7 +43,7 @@ for l in LANGUES:
         lot[nom(l, c)] = h
     json.dump(lot, open(f"{SORTIE}/pages/{l}.json", "w"), ensure_ascii=False)
 open(f"{SORTIE}/pages/page.html", "w").write('''<!doctype html><meta charset="utf-8"><title>Page</title><script>
-var n=location.hash.slice(1).split("&")[0];fetch(n.slice(0,2)+".json").then(function(r){return r.json()}).then(function(p){document.open();document.write(p[n]);document.close()})
+var n=location.hash.slice(1).split("&")[0];fetch(n.slice(0,2)+".json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(p){document.open();document.write(p[n]);document.close()})
 </script>''')
 utiles |= {f"assets/site/{u}" for c in ("commun", "accueil") for u in re.findall(r"url\((img/[\w./-]+)\)", open(f"{RACINE}/assets/site/{c}.css").read())}
 utiles |= {f"assets/site/polices/{f}" for f in os.listdir(f"{RACINE}/assets/site/polices")}
