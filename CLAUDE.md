@@ -26,7 +26,7 @@ Site public de l'app, fait avec Lolly (Aurélie, product designer et illustratri
 - On dit **« narrateur audio »**, pas « maître du jeu » (Lolly, 29 déc. 2026 ; EN « audio narrator », ES « narrador de voz »), et le nom complet de l'app : **Loup Garou : Night Claw** (EN Werewolf Game: Night Claw, ES Hombre Lobo: Night Claw).
 - « Gratuit » est autorisé ici (interdit dans les vidéos). « Gratuit » doit être exact : des parties sont offertes au début, l'app entière n'est pas gratuite. Nombre de parties : `free-game-limit` dans l'app (`appConfig.ts`) **et** dans PostHog, à revérifier avant chaque publication (2 au 29 déc. 2026).
 - Aucun avis, chiffre ou témoignage inventé. Ne jamais promettre une position sur Google.
-- Ne pas laisser croire à un lien avec Les Loups-Garous de Thiercelieux.
+- Ne pas laisser croire à un lien avec Les Loups-Garous de Thiercelieux. Pas de question là-dessus dans l'accueil (Lolly, 29 déc. 2026) : seule la mention en bas de page reste.
 - Slogan, à ne jamais modifier : « Pose ton téléphone. La soirée commence. »
 - Articles utiles, nourris de nos rôles et de vraies parties, pas de remplissage.
 
