@@ -119,7 +119,25 @@ ONDES = ["M0 60V34C30 35 134 42 183 39C232 36 251 23 297 19C343 15 405 13 461 15
          "M0 60V16C23 19 86 33 140 33C194 33 264 13 325 14C386 15 453 38 504 40C555 42 583 32 630 29C677 26 730 22 787 22C844 22 914 31 974 31C1034 31 1084 23 1144 21C1204 19 1285 18 1334 20C1383 22 1422 33 1440 36V60z"]
 def icone(n): return open(f"{ICI}/icones/{n}.svg").read().strip().replace("<svg ", f'<svg class="i-{n}" aria-hidden="true" ', 1)   # joueurs : dessinée par Lolly ; les autres viennent de l'app
 def onde(i): return f'<svg class="onde" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="{ONDES[i % 2]}"/></svg>'
-def tache(css): return f'<svg class="tache" style="{css}" viewBox="0 0 100 100" aria-hidden="true"><path d="M43 3C62 0 72 9 86 17C99 25 100 43 95 60C89 79 74 96 55 97C35 99 24 90 13 80C1 69-1 52 5 36C11 18 24 6 43 3z"/></svg>'
+
+
+# Gouttes de sang sur tout le site (Lolly, 30 déc. 2026) : ses propres taches, relevées sur son calque (gouttes.json ; 0 à 3 pleines, 4 à 6 pâles)
+GOUTTES = json.load(open(f"{os.path.dirname(os.path.abspath(__file__))}/gouttes.json"))
+FORMES = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + "".join(f'<path id="g{i}" d="{d}"/>' for i, d in enumerate(GOUTTES)) + "</defs></svg>"
+# Un groupe = (forme, distance au bord en vw, décalage en px, taille : min px + vw, vitesse). Les pleines restent dans la marge, jamais derrière un texte
+GROUPES = (((4, -5, 0, 90, 9, .10), (0, .7, 118, 13, 2.6, .24), (2, 3.6, 78, 6, .6, .30)),
+           ((5, -3.5, 20, 70, 7, .08), (6, 3, 96, 44, 4, .14), (3, .5, -6, 12, 2.2, .26), (1, 3, 40, 6, .8, .32)),
+           ((6, -4, 0, 80, 8, .12), (1, 1.2, 104, 10, 1.7, .28)))
+def gouttes(n, depart):
+    """n groupes, un tous les 560 px, à gauche puis à droite ; ce qui dépasse de la partie est coupé"""
+    return '<div class="gouttes" aria-hidden="true">' + "".join(
+        f'<svg class="{"pale" if f > 3 else "pleine"}" data-v="{v}" viewBox="0 0 100 100" style="{"right" if (k + depart) % 2 else "left"}:{x}vw;top:{130 + k * 560 + y}px;width:calc({m}px + {w}vw)"><use href="#g{f}"/></svg>'
+        for k in range(n) for f, x, y, m, w, v in GROUPES[(k + depart) % 3]) + "</div>"
+def semer(corps):
+    """Une couche de gouttes au fond de chaque partie, sauf celles dont le dessin en a déjà"""
+    i = iter(range(99))
+    def poser(m): return m[0] if re.search("affiche|fin\\b", m[2] or "") else m[0] + gouttes(11 if re.search("tous|papier|maquette", m[2] or "") else 3, next(i))
+    return re.sub(r'<(section|article)(?: class="([^"]*)")?[^>]*>', poser, corps)
 
 
 def entete(l, page):
@@ -174,8 +192,9 @@ def page(l, cle, corps, ttl, desc, ld=None):
 </head>
 <body class="a p-{cle.split(":")[0]}">
 {entete(l, cle)}
+{FORMES}
 <main id="contenu">
-{corps}
+{semer(corps)}
 </main>
 {pied(l)}
 {flash(l)}
@@ -231,8 +250,8 @@ def accueil(l):
 {autour(l)}
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="560" height="560" alt=""></div>
-<section class="nuit">{tache("width:260px;left:-90px;top:14%;opacity:.35")}<div class="bloc">{glisse(h2(et["titre"]), pas, l)}</div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
-<section class="jour">{onde(0)}{tache("width:300px;right:-120px;bottom:12%;opacity:.25")}<div class="bloc"><div class="lever"><img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div></div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
+<section class="nuit"><div class="bloc">{glisse(h2(et["titre"]), pas, l)}</div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
+<section class="jour">{onde(0)}<div class="bloc"><div class="lever"><img class="soleil" src="{A}/img/soleil.webp" width="560" height="560" alt="" loading="lazy"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div></div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
 <section class="galerie">{onde(1)}<div class="bloc"><div class="tete">{h2(r_["titre"])}<p>{e(r_["p"])}</p></div></div>
 <div class="bloc base"><p><b>{e(r_["base"])}</b></p><ul>{"".join(f'<li>{vignette(r, l, "150px")}</li>' for r in base)}</ul></div>
 <div class="bloc"><p class="puis">{e(r_["p2"])}</p></div>

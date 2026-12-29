@@ -142,6 +142,19 @@
     affiche.addEventListener("pointerleave", function () { but = [0, 0]; relancer(); });
   }
 
+  // Blood drops behind every section: the big faint ones follow slowly, the small solid ones pass faster
+  var couches = calme ? [] : [].slice.call(document.querySelectorAll(".gouttes"));
+  if (couches.length) {
+    var goutter = function () {
+      couches.forEach(function (c) {
+        var r = c.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        [].forEach.call(c.children, function (g) { g.style.transform = "translate3d(0," + ((r.top + g.haut - innerHeight / 2) * g.dataset.v).toFixed(1) + "px,0)"; });
+      });
+    };
+    couches.forEach(function (c) { [].forEach.call(c.children, function (g) { g.haut = parseFloat(g.style.top); }); });
+    addEventListener("scroll", goutter, { passive: true }); addEventListener("resize", goutter); goutter();
+  }
+
   // The moon sets behind the village roofs, then the sun sets the same way behind the day screens
   var cycle = document.querySelector(".cycle");
   if (cycle && !calme) {

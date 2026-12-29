@@ -43,7 +43,6 @@ section{position:relative}
 /* Écrans, cartes, taches */
 .ecran{border-radius:clamp(18px,2.4vw,34px);box-shadow:0 0 0 5px #0b0708,0 0 0 6px #ffffff26,0 24px 50px -12px #0009}
 .onde{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(22px,4vw,56px);z-index:2;fill:currentColor}
-.tache{position:absolute;fill:var(--sang);pointer-events:none}
 /* Carte de rôle : les mesures de l'app (RoleCard, 153 pt de large), en proportion de la carte */
 .carte{display:block;container-type:inline-size;padding:0;border:0;background:none;color:var(--creme);text-decoration:none;cursor:pointer;--fond:#feeed3;--texte:#1c2d37}
 .cadre{position:relative;display:block;aspect-ratio:153/184;border-radius:13cqw;background:var(--fond);box-shadow:0 0 0 1.4cqw var(--fond),0 8px 18px -4px #0008;transition:transform .2s,background .2s,box-shadow .2s}
@@ -136,3 +135,7 @@ details p{padding:0 40px 22px 0;max-width:44rem}
 .flash{display:none}
 @media(min-width:1001px) and (min-height:560px) and (hover:hover){.flash{position:fixed;z-index:15;right:20px;bottom:20px;display:block;width:148px;padding:34px 12px 12px;border-radius:22px;border:1px solid #fff6e759;background:#fff6e79e;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--encre);text-align:center}.flash .qr{padding:13px;border-radius:14px;background:var(--creme);width:122px;height:122px}.flash img{display:block;margin:auto}.flash img:first-child{position:absolute;left:49px;top:-20px;border-radius:13px}.flash p{margin:0 0 10px;font-size:.88rem;font-weight:700;line-height:1.25}}
 @media(prefers-reduced-motion:reduce){.enseigne{position:relative}}
+/* Gouttes de sang au fond de chaque partie, en parallaxe (site.js) */
+.gouttes{position:absolute;inset:0;overflow:clip;pointer-events:none;fill:#e3205c}.gouttes svg{position:absolute;aspect-ratio:1;overflow:visible}.gouttes .pale{opacity:.2}
+:is(section,article)>.gouttes~.bloc{z-index:1}.cycle section>.gouttes~.bloc{z-index:3}
+@media(max-width:600px){.gouttes .pleine{margin-inline:-9px}}
