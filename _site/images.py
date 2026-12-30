@@ -29,6 +29,9 @@ if "--tout" not in sys.argv and os.path.exists(f"{OUT}/img/partage.jpg"): print(
 else:
     ecrire(ouvrir(f"{DRIVE}/decor/night_claw_paysage.png").convert("RGB"), "img/nuit-1920", 1920, 78)      # bas de page
     ecrire(ouvrir(f"{APP}/assets/backgrounds/player_night.webp").convert("RGB"), "img/ecran-nuit", 780, 76)      # fond de l'écran « Sélection des rôles »
+    ecrire(ouvrir(f"{APP}/assets/backgrounds/night.webp").convert("RGB"), "img/ecran-fiche", 780, 76)      # fond de la fiche d'un rôle dans cet écran
+    ecrire(ouvrir(f"{APP}/assets/backgrounds/new_role.webp").convert("RGB"), "img/nouveau-role", 240, 82)      # carte « Un rôle te ferait plaisir ? »
+    shutil.copy(f"{APP}/assets/backgrounds/blood.svg", f"{OUT}/img/sang.svg")      # taches derrière les cartes
     for n in ("lune", "soleil"):
         i = ouvrir(f"{DRIVE}/decor/{n}.png"); ecrire(i.crop(i.getbbox()), f"img/{n}", 900)
     v = ouvrir(f"{DRIVE}/decor/village.png"); ecrire(v.crop(v.getbbox()), "img/village", 1600)

@@ -84,7 +84,6 @@
     bt.addEventListener("click", function () { defile.scrollBy({ left: bt.dataset.sens * (defile.firstElementChild.offsetWidth + 20) * (innerWidth > 760 ? 2 : 1), behavior: calme ? "auto" : "smooth" }); });
   });
 
-  // Balance gauge: same weights and thresholds as the app
   // All the roles: show one side only (the headings follow the number of cards left)
   tous(".filtre button").forEach(function (bt) { bt.addEventListener("click", function () {
     tous(".filtre button").forEach(function (x) { x.setAttribute("aria-pressed", x === bt); });
@@ -93,49 +92,6 @@
       g.hidden = h.hidden = !n; nb.hidden = !!bt.dataset.camp;
     });
   }); });
-
-  var pan = document.querySelector(".panneau");
-  if (pan) {
-    var total = +pan.dataset.joueurs, dits = JSON.parse(pan.dataset.textes), loups = +pan.querySelector("[data-loups]").textContent, reste, minuteur;
-    var pap = tous(".pas-a-pas button", pan), choix = tous(".carte", pan), jauge = pan.querySelector(".jauge"), dit = pan.querySelector(".niveau"), mot = pan.querySelector(".mot"), recap = pan.querySelector(".recap");
-    var source = {}, ordre = []; // recap thumbnails: wolves, villagers, then roles in the order they were picked
-    tous(".ligne img", pan).forEach(function (i, n) { source[n ? "villager" : "werewolf"] = i.getAttribute("src"); });
-    choix.forEach(function (c) { source[c.dataset.role] = c.querySelector("img").getAttribute("src"); if (c.getAttribute("aria-pressed") === "true") ordre.push(c.dataset.role); });
-    var carte = function (id) { return pan.querySelector('[data-role="' + id + '"]'); };
-    var annoncer = function (k) { mot.textContent = dits[k]; mot.classList.add("vu"); clearTimeout(minuteur); minuteur = setTimeout(function () { mot.classList.remove("vu"); }, 2200); };
-    var mettre = function (id, oui) { carte(id).setAttribute("aria-pressed", oui); ordre = ordre.filter(function (x) { return x !== id; }); if (oui) ordre.push(id); };
-    var compter = function () {
-      reste = total - loups - ordre.length;
-      var score = ordre.reduce(function (s, id) { return s + +carte(id).dataset.poids; }, reste - 6 * loups), a = Math.abs(score);
-      var niveau = a <= 3 ? "balanced" : (score > 0 ? "villagers" : "werewolves") + (a >= 9 ? "Strong" : "");
-      jauge.style.setProperty("--x", Math.max(0, Math.min(1, 0.5 - score * 0.055)).toFixed(3)); jauge.classList.toggle("vers-loups", score < 0);
-      if (dit.dataset.niveau !== niveau) { dit.dataset.niveau = niveau; dit.textContent = dits[niveau]; }
-      pan.querySelector("[data-loups]").textContent = loups;
-      var v = pan.querySelector(".villageois"), o = v.querySelector("output"); o.textContent = reste; v.classList.toggle("plus-aucun", !reste);
-      o.hidden = v.querySelector(".reste").hidden = !reste; v.querySelector(".complet").hidden = !!reste;
-      pap[0].disabled = loups <= 1; pap[1].disabled = !reste || loups >= Math.floor(total / 2);
-      recap.textContent = "";
-      [["werewolf", loups], ["villager", reste]].concat(ordre.map(function (id) { return [id, 1]; })).forEach(function (x) {
-        if (!x[1]) return;
-        var s = document.createElement("span"), i = document.createElement("img"); i.src = source[x[0]]; i.alt = ""; s.appendChild(i);
-        if (x[1] > 1) { var n = document.createElement("em"); n.textContent = x[1]; s.appendChild(n); }
-        recap.appendChild(s);
-      });
-      recap.scrollLeft = recap.scrollWidth;
-    };
-    pap.forEach(function (b) { b.addEventListener("click", function () { loups += +b.dataset.sens; compter(); }); });
-    choix.forEach(function (c) { c.addEventListener("click", function () {
-      var id = c.dataset.role, lie = id === "white_rabbit" || id === "red_riding_hood", chasseur = ordre.indexOf("hunter") >= 0;
-      if (ordre.indexOf(id) >= 0) { // the Hunter stays while a paired role needs him, as in the app
-        if (id === "hunter" && (ordre.indexOf("white_rabbit") >= 0 || ordre.indexOf("red_riding_hood") >= 0)) return annoncer("bloque");
-        mettre(id, false); return compter();
-      }
-      if (reste < (lie && !chasseur ? 2 : 1)) return annoncer("plein");
-      mettre(id, true); if (lie && !chasseur) { mettre("hunter", true); annoncer("ajoute"); } compter();
-    }); });
-    pan.querySelector(".jouer").addEventListener("click", function () { document.querySelector(".fin").scrollIntoView({ behavior: calme ? "auto" : "smooth" }); });
-    compter();
-  }
 
   // The floating QR card rides up with the curtain, so it never hides the game's name
   var flash = document.querySelector(".flash"), rideau = document.querySelector(".rideau");

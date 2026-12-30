@@ -1,11 +1,12 @@
 """Construit les pages du site.  python3 _site/construire.py
 Écrit les pages à la racine du dépôt et sitemap.xml. Une page qui n'est pas dans FINIES reste en noindex et hors du sitemap."""
 import datetime, html, json, os, re, shutil, sys, math
+from urllib.parse import quote, urlencode
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI); sys.path.insert(0, ICI)
 from PIL import Image
 from textes import T, APP_STORE, PLAY
 from contenus import ARTICLES, BLOG, FICHES
-ROLES = json.load(open(f"{ICI}/roles.json")); SITE = "https://tlstudio.app"; LANGUES = ("fr", "en", "es")
+ROLES = json.load(open(f"{ICI}/roles.json")); SELECTION = json.load(open(f"{ICI}/selection.json")); SITE = "https://tlstudio.app"; LANGUES = ("fr", "en", "es")
 
 
 def e(s):
@@ -83,19 +84,24 @@ def grande(r, l, sizes="(max-width:760px) 74vw, 300px"):
 POIDS = dict(villager=1, werewolf=-6, seer=5, witch=5, hunter=5, cupid=3, little_girl=4, thief=0, protector=5, rabid_wolf=-9, white_rabbit=2, red_riding_hood=1, inquisitor=5, white_wolf=-2, necromancer=4, cursed_jester=0, elder=3, prankster_elf=3)   # dans l'ordre de la grille de l'app
 def niveau(s): return "balanced" if abs(s) <= 3 else ("villagers" if s > 0 else "werewolves") + ("Strong" if abs(s) >= 9 else "")
 def panneau(l, n, loups, pris=("seer", "witch")):
-    """L'écran « Sélection des rôles » de l'app en entier (RoleSelectionScreen, 390 x 844), dans un téléphone, à essayer (Lolly, 29 déc. 2026)."""
-    t = T[l]["composer"]; r = {x["id"]: x for x in ROLES}; vill = n - loups - len(pris); s = loups * POIDS["werewolf"] + vill * POIDS["villager"] + sum(POIDS[i] for i in pris); niv = niveau(s)
+    """L'écran « Sélection des rôles » de l'app en entier (RoleSelectionScreen, 390 x 844), dans un téléphone, à essayer : mêmes mesures, mêmes boutons, mêmes animations (Lolly, 30 déc. 2026). Le mouvement est dans selection.js."""
+    t = T[l]["composer"]; x = SELECTION[l]; r = {i["id"]: i for i in ROLES}; vill = n - loups - len(pris); s = loups * POIDS["werewolf"] + vill * POIDS["villager"] + sum(POIDS[i] for i in pris); niv = niveau(s)
     im = lambda i: f'<img src="{A}/roles/{i}-360.webp" width="360" height="360" alt="" loading="lazy">'
-    grille = lambda alpha: '<div class="choix-roles">' + "".join(vignette(r[i], l, "170px", i in pris) for i in POIDS if i not in ("werewolf", "villager") and r[i]["alpha"] == alpha) + "</div>"
-    recap = "".join(f'<span>{im(i)}{f"<em>{k}</em>" if k > 1 else ""}</span>' for i, k in [("werewolf", loups), ("villager", vill), *((i, 1) for i in pris)] if k)
-    return (f'<div class="panneau" data-joueurs="{n}" data-textes="{e(json.dumps({**t["niveaux"], "plein": t["plein"], "ajoute": t["chasseur_ajoute"], "bloque": t["chasseur_bloque"]}, ensure_ascii=False))}"><div class="vue">'
-            f'<div class="haut-ecran"><p class="nom-ecran">{e(t["ecran"])}</p>'
-            f'<div class="jauge" style="--x:{.5 - s * .055:.3f}">{camp(r["villager"])}<span class="piste"><i class="bande"></i><i class="plein"></i><i class="trait"></i></span>{camp(r["werewolf"])}</div><p class="niveau" role="status" data-niveau="{niv}">{e(t["niveaux"][niv])}</p></div>'
+    info = lambda i: f'<button type="button" class="info" data-fiche="{i}" aria-label="{e(x["voir"].replace("{{role}}", nom(r[i], l)))}">{icone("info")}</button>'
+    grille = lambda alpha: '<div class="choix-roles">' + "".join(f'<div class="choix">{vignette(r[i], l, "170px", i in pris)}{info(i)}</div>' for i in POIDS if i not in ("werewolf", "villager") and r[i]["alpha"] == alpha) + "</div>"
+    recap = "".join(f'<button type="button" data-id="{i}" aria-label="{k} {e(nom(r[i], l))}">{im(i)}{f"<em>{k}</em>" if k > 1 else ""}</button>' for i, k in [("werewolf", loups), ("villager", vill), *((i, 1) for i in pris)] if k)
+    prop = x["proposer"]; courriel = "mailto:contact@tlstudio.app?" + urlencode({"subject": "Night Claw " + prop["emailSubjectSuffix"], "body": prop["emailBody"]}, quote_via=quote)
+    pas = lambda sens, quoi, i: f'<button type="button" class="touche sang" data-sens="{sens}" aria-label="{e(t[quoi])}">{icone(i)}</button>'
+    return (f'<div class="panneau" data-joueurs="{n}" data-fiches="{A}/roles/fiches-{l}.json" data-textes="{e(json.dumps({**t["niveaux"], "plein": t["plein"], "un": nom(r["villager"], l), "plusieurs": t["villageois"]}, ensure_ascii=False))}"><div class="vue">'
             f'<div class="liste" tabindex="0" role="group" aria-label="{e(t["ecran"])}">'
-            f'<div class="ligne">{im("werewolf")}<b>{e(t["loups"])}</b><span class="pas-a-pas"><button type="button" data-sens="-1" aria-label="{e(t["retirer"])}">{icone("minus")}</button><output data-loups>{loups}</output><button type="button" data-sens="1" aria-label="{e(t["ajouter"])}">{icone("plus")}</button></span></div>'
-            f'<div class="ligne villageois">{im("villager")}<span class="reste"><b>{e(t["villageois"])}</b><small>{e(t["completer"])}</small></span><span class="complet" hidden>{t["aucun"]}</span><output data-villageois>{vill}</output></div>'
-            f'<p class="rayon">{e(t["speciaux"])}</p>{grille(False)}<p class="rayon">{e(t["alpha"])}</p>{grille(True)}</div>'
-            f'<div class="pied-ecran"><p class="mot" role="status"></p><div class="recap" aria-hidden="true">{recap}</div><button type="button" class="jouer">{e(t["jouer"]).replace("{n}", f"<b>{n}</b>")}</button></div></div></div>')
+            f'<div class="ligne loups"><span class="medaillon">{im("werewolf")}{info("werewolf")}</span><b>{e(t["loups"])}</b><span class="pas-a-pas">{pas(-1, "retirer", "minus")}<output data-loups>{loups}</output>{pas(1, "ajouter", "plus")}</span></div>'
+            f'<div class="ligne villageois"><span class="medaillon">{im("villager")}{info("villager")}</span><span class="reste"><b>{e(t["villageois"])}</b><small>{e(t["completer"])}</small></span><span class="complet" hidden>{t["aucun"]}</span><output data-villageois>{vill}</output></div>'
+            f'<div class="rayon">{e(t["speciaux"])}</div>{grille(False)}<div class="rayon">{e(t["alpha"])}</div>{grille(True)}'
+            f'<div class="proposer"><div><div><img src="{A}/img/nouveau-role.webp" width="240" height="240" alt="" loading="lazy"><span><b>{e(prop["title"])}</b><a class="touche blanche" href="{e(courriel)}"><span>{e(prop["cta"])}</span></a></span></div></div></div></div>'
+            f'<div class="haut-ecran"><div class="barre-titre"><span class="retour">{icone("arrow-back")}</span><span class="nom-ecran">{e(t["ecran"])}</span></div>'
+            f'<div class="jauge" style="--x:{.5 - s * .055:.3f}">{camp(r["villager"])}<span class="piste"><i class="bande"></i><i class="plein"></i><i class="trait"></i></span>{camp(r["werewolf"])}</div><div class="niveau" role="status" data-niveau="{niv}"><span>{e(t["niveaux"][niv])}</span></div></div>'
+            f'<div class="pied-ecran"><i class="ombre"></i><i class="neon"></i><div class="recap">{recap}</div><button type="button" class="touche blanche jouer"><span>{e(t["jouer"]).replace("{n}", f"<b>{n}</b>")}</span></button><div class="mot" role="status"></div></div>'
+            f'<div class="calque"><div class="corbeille" aria-hidden="true"><span>{e(x["supprimer"])}</span><i>{icone("trash")}</i></div></div><template class="croix">{icone("close")}</template></div></div>')
 def composer(l):
     t = T[l]["composer"]; return f'<section class="composer"><div class="bloc"><div>{h2(t["titre"])}{paras(t["p"])}</div>{panneau(l, 8, 2)}</div></section>'
 
@@ -201,7 +207,7 @@ def page(l, cle, corps, ttl, desc, ld=None):
 </main>
 {pied(l)}
 {flash(l)}
-<script src="{A}/mesure.js?v={VERSION}" defer></script><script src="{A}/site.js?v={VERSION}" defer></script>
+<script src="{A}/mesure.js?v={VERSION}" defer></script><script src="{A}/site.js?v={VERSION}" defer></script>{f'<script src="{A}/selection.js?v={VERSION}" defer></script>' if 'class="panneau"' in corps else ''}
 </body>
 </html>
 '''
@@ -354,6 +360,7 @@ PAGES = [(l, c) for l in LANGUES for c in CLES if existe(l, c)]
 DOSSIERS = ("regles", "roles", "blog", "en", "es")   # entièrement construits : on les efface avant d'écrire
 FIXES = (("/nightclaw/halloween-2026/", "2026-10-06"),)
 if __name__ == "__main__":
+    for l in LANGUES: json.dump({k: SELECTION[l][k] for k in ("roles", "fenetres", "compris", "fermer", "badge")}, open(f"{RACINE}{A}/roles/fiches-{l}.json", "w"), ensure_ascii=False)   # lu par selection.js
     for d in DOSSIERS: shutil.rmtree(f"{RACINE}/{d}", ignore_errors=True)
     jour = datetime.date.today().isoformat(); n = 0; carte_site = ""
     for l, c in PAGES:

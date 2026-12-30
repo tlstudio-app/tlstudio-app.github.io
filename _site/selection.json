@@ -1,0 +1,527 @@
+{
+ "fr": {
+  "roles": [
+   {
+    "id": "werewolf",
+    "nom": "Loup-Garou",
+    "dit": "Chaque nuit, dévore un Villageois avec ta meute. Le jour, fonds-toi parmi les innocents.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "villager",
+    "nom": "Villageois",
+    "dit": "Aucun pouvoir spécial. Ton instinct et ta parole sont tes seules armes pour démasquer les Loups.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "seer",
+    "nom": "Voyante",
+    "dit": "Chaque nuit, découvre la véritable identité d'un joueur. Utilise ce savoir sans te trahir.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "witch",
+    "nom": "Sorcière",
+    "dit": "Tu possèdes une potion de guérison et une de mort, utilisables une seule fois chacune dans la partie.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "hunter",
+    "nom": "Chasseur",
+    "dit": "Quand tu meurs, tu emportes un joueur de ton choix avec toi dans la tombe.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "cupid",
+    "nom": "Cupidon",
+    "dit": "La première nuit, tu lies deux joueurs par l'amour. Si l'un meurt, l'autre succombe de chagrin.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "little_girl",
+    "nom": "Petite fille",
+    "dit": "Pendant le tour des Loups, tu peux entrouvrir les yeux pour les espionner. Gare à toi si tu te fais repérer !",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "thief",
+    "nom": "Voleur",
+    "dit": "La première nuit, deux rôles secrets te sont présentés. Tu dois en choisir un : c'est ce personnage que tu joueras jusqu'à la fin.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "protector",
+    "nom": "Protecteur",
+    "dit": "Chaque nuit, tu choisis un joueur et le protèges des Loups. Mais tu ne peux pas protéger la même personne deux nuits de suite.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "rabid_wolf",
+    "nom": "Loup Enragé",
+    "dit": "Une seule fois dans la partie, tu peux infecter ta victime au lieu de la dévorer. Elle devient Loup-Garou sans que personne ne le sache.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "white_rabbit",
+    "nom": "Lapin Blanc",
+    "dit": "Tu dois te cacher du Chasseur : s'il te tue avec son dernier tir, il gagne seul la partie. Une fois par partie, tu peux t'échapper en déclenchant un vote chaotique qui raccourcit le temps de vote. Si les Villageois ne désignent personne à temps, une victime sera tirée au sort, mais tu seras immunisé.",
+    "merci": "Merci à Renaud 🐇",
+    "alpha": true
+   },
+   {
+    "id": "red_riding_hood",
+    "nom": "Chaperon Rouge",
+    "dit": "Tant que le Chasseur est en vie, tu es protégée des attaques des Loups-Garous. S’il est infecté par le Loup Enragé, tu n’es plus protégée.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "inquisitor",
+    "nom": "Inquisiteur",
+    "dit": "Chaque nuit, tu surveilles une personne. Si celle-ci est condamnée par le village, elle ne meurt pas et va au cachot. La nuit suivante, tu pourras découvrir si elle est pure (villageois) ou sombre (méchant) puis décider seul de la sauver ou de l'envoyer au bûcher.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "white_wolf",
+    "nom": "Loup Blanc",
+    "dit": "Tu fais partie de la meute et votes chaque nuit avec les Loups-Garous pour désigner leur victime. Mais une nuit sur deux, tu te réveilles aussi seul pour dévorer un joueur de ton choix, même protégé. Ton objectif : éliminer tout le monde et finir seul, sauf si tu es amoureux.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "necromancer",
+    "nom": "Nécromancienne",
+    "dit": "Dès qu'il y a un premier mort, tu te réveilles chaque nuit avec tous les morts. Ils ont 20 secondes pour te révéler ce qu'ils savent, sans un mot, en mimant. Tant que tu es en vie, les morts restent dans la partie et ferment les yeux la nuit comme tout le monde. Utilise ce savoir sans te trahir.",
+    "merci": "Merci à Manu 💀",
+    "alpha": true
+   },
+   {
+    "id": "cursed_jester",
+    "nom": "Bouffon Maudit",
+    "dit": "Tu n'as qu'une obsession : que le village te condamne. S'il t'élimine lors du premier vote, tu gagnes seul la partie. Sinon, tu redeviens un simple Villageois et joues avec le village. À toi de paraître suspect, sans en faire trop !",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "elder",
+    "nom": "Ancien",
+    "dit": "Tu as traversé toutes les épreuves de la vie et ta résistance est hors du commun. La première fois que les Loups-Garous te dévorent, tu survis : il leur faudra s'y reprendre à deux fois. Si la Sorcière te soigne, elle te rend une vie. Mais le vote du village, le poison de la Sorcière, le tir du Chasseur ou le bûcher de l'Inquisiteur t'éliminent du premier coup. Désespérés d'avoir perdu un tel puits de science, les Villageois se retrouvent alors sans leurs pouvoirs spéciaux jusqu'à la fin de la partie.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "prankster_elf",
+    "nom": "Lutin Farceur",
+    "dit": "Chaque nuit, tu glisses un cadeau piégé chez un joueur de ton choix (un seul par joueur, jamais chez toi). Une fois dans la partie, tu peux tout faire exploser : au petit matin, chaque joueur qui a un cadeau meurt, quel que soit son rôle, et rien ne peut le protéger. L'explosion n'a lieu que si tu es encore en vie. Choisis bien ton moment pour aider le village à se débarrasser des Loups-Garous.",
+    "merci": "",
+    "alpha": true
+   }
+  ],
+  "fenetres": {
+   "thief": [
+    "Le voleur",
+    "2 cartes Villageois sont ajoutées automatiquement. Certains rôles ne seront peut-être pas distribués. Le mystère fait partie du jeu..."
+   ],
+   "bloque": [
+    "Impossible de retirer le Chasseur",
+    "Plusieurs rôles ont besoin du Chasseur pour fonctionner. Désélectionne-les d'abord."
+   ],
+   "red_riding_hood_ajoute": [
+    "Chasseur ajouté !",
+    "Tant que le Chasseur est en vie, il la protège des Loups. Sans lui, elle perd son pouvoir."
+   ],
+   "red_riding_hood_plein": [
+    "Trop de rôles !",
+    "Le Chaperon Rouge a besoin du Chasseur. Désélectionne un rôle pour ajouter le Chasseur."
+   ],
+   "red_riding_hood_bloque": [
+    "Impossible de retirer le Chasseur",
+    "Le Chaperon Rouge a besoin du Chasseur pour être protégée. Désélectionne d'abord le Chaperon Rouge."
+   ],
+   "white_rabbit_ajoute": [
+    "Chasseur ajouté !",
+    "Le Lapin Blanc n'a de sens que si le Chasseur peut le tuer et gagner seul. Si tu retires le Chasseur, retire aussi le Lapin Blanc."
+   ],
+   "white_rabbit_plein": [
+    "Trop de rôles !",
+    "Le Lapin Blanc a besoin du Chasseur. Désélectionne un rôle pour ajouter le Chasseur."
+   ],
+   "white_rabbit_bloque": [
+    "Impossible de retirer le Chasseur",
+    "Le Lapin Blanc a besoin du Chasseur pour exister. Désélectionne d'abord le Lapin Blanc."
+   ]
+  },
+  "compris": "C'est compris",
+  "fermer": "Fermer",
+  "badge": "Rôle de la meute Alpha",
+  "voir": "Voir le rôle {{role}}",
+  "supprimer": "Fais glisser pour supprimer",
+  "proposer": {
+   "cta": "Proposer un rôle",
+   "emailBody": "Une idée de rôle ? Un ou plusieurs, raconte-nous tout !",
+   "emailSubjectSuffix": "(nouveau rôle)",
+   "title": "Un rôle te ferait plaisir ? Dis-le nous !"
+  }
+ },
+ "en": {
+  "roles": [
+   {
+    "id": "werewolf",
+    "nom": "Werewolf",
+    "dit": "Each night, devour a Villager with your pack. By day, blend in among the innocents.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "villager",
+    "nom": "Villager",
+    "dit": "No special power. Your instinct and your voice are your only weapons to unmask the Werewolves.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "seer",
+    "nom": "Seer",
+    "dit": "Each night, discover the true identity of a player. Use this knowledge without giving yourself away.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "witch",
+    "nom": "Witch",
+    "dit": "You have a healing potion and a death potion, each usable only once during the game.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "hunter",
+    "nom": "Hunter",
+    "dit": "When you die, you take a player of your choice with you to the grave.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "cupid",
+    "nom": "Cupid",
+    "dit": "On the first night, you bind two players with love. If one dies, the other dies of heartbreak.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "little_girl",
+    "nom": "Little Girl",
+    "dit": "During the Werewolves' turn, you can peek to spy on them. Watch out if they catch you!",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "thief",
+    "nom": "Thief",
+    "dit": "On the first night, two secret roles are revealed to you. You must choose one: this is the character you will play until the end.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "protector",
+    "nom": "Protector",
+    "dit": "Each night, you choose a player and protect them from the Werewolves. But you cannot protect the same person two nights in a row.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "rabid_wolf",
+    "nom": "Rabid Wolf",
+    "dit": "Once per game, you can infect your victim instead of devouring them. They become a Werewolf without anyone knowing.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "white_rabbit",
+    "nom": "White Rabbit",
+    "dit": "You must hide from the Hunter: if their dying shot kills you, they win the game alone. Once per game, you can escape by triggering a chaotic vote that shortens the voting time. If the Villagers don't pick anyone in time, a victim will be drawn at random, but you'll be immune.",
+    "merci": "Thanks to Renaud 🐇",
+    "alpha": true
+   },
+   {
+    "id": "red_riding_hood",
+    "nom": "Red Riding Hood",
+    "dit": "As long as the Hunter is alive, you are protected against Werewolf attacks. If he is infected by the Rabid Wolf, you lose your protection.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "inquisitor",
+    "nom": "Inquisitor",
+    "dit": "Every night, you watch someone. If the village condemns them, they don't die — they're thrown in the dungeon instead. The next night, you can find out if their soul is pure (villager) or dark (villain), then decide alone whether to save them or send them to the stake.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "white_wolf",
+    "nom": "White Wolf",
+    "dit": "You're part of the pack and vote with the Werewolves every night to choose their victim. But every other night, you also wake up alone to devour a player of your choice, even a protected one. Your goal: eliminate everyone and be the last one standing, unless you're in love.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "necromancer",
+    "nom": "Necromancer",
+    "dit": "Once the first player has died, you wake up every night with all the dead. They have 20 seconds to reveal what they know, without a word, by miming. As long as you're alive, the dead stay in the game and close their eyes at night like everyone else. Use this knowledge without giving yourself away.",
+    "merci": "Thanks to Manu 💀",
+    "alpha": true
+   },
+   {
+    "id": "cursed_jester",
+    "nom": "Cursed Jester",
+    "dit": "You have only one obsession: getting the village to condemn you. If it eliminates you in the first vote, you win the game alone. Otherwise, you become a simple Villager again and play with the village. Try to look suspicious, without overdoing it!",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "elder",
+    "nom": "Elder",
+    "dit": "You have come through every trial life could throw at you, and your resilience is beyond compare. The first time the Werewolves devour you, you survive: they will have to come back for a second bite. If the Witch heals you, she gives you a life back. But the village vote, the Witch's poison, the Hunter's shot or the Inquisitor's pyre takes you out at once. Devastated at losing such a well of wisdom, the Villagers are then left without their special powers for the rest of the game.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "prankster_elf",
+    "nom": "Prankster Elf",
+    "dit": "Each night, you slip a booby-trapped gift into the home of a player of your choice (one per player, never your own). Once per game, you can blow everything up: at dawn, every player holding a gift dies, whatever their role, and nothing can protect them. The explosion only happens if you're still alive. Pick your moment to help the village get rid of the Werewolves.",
+    "merci": "",
+    "alpha": true
+   }
+  ],
+  "fenetres": {
+   "thief": [
+    "The Thief",
+    "2 Villager cards are added automatically. Some roles may not be dealt. Mystery is part of the game..."
+   ],
+   "bloque": [
+    "Can't remove the Hunter",
+    "Multiple roles need the Hunter to work. Deselect them first."
+   ],
+   "red_riding_hood_ajoute": [
+    "Hunter added!",
+    "As long as the Hunter is alive, he protects her from the Werewolves. Without him, she loses her power."
+   ],
+   "red_riding_hood_plein": [
+    "Too many roles!",
+    "Red Riding Hood needs the Hunter. Deselect a role to add the Hunter."
+   ],
+   "red_riding_hood_bloque": [
+    "Can't remove the Hunter",
+    "Red Riding Hood needs the Hunter to stay protected. Deselect Red Riding Hood first."
+   ],
+   "white_rabbit_ajoute": [
+    "Hunter added!",
+    "The White Rabbit only matters if the Hunter can kill it and win alone. If you remove the Hunter, remove the White Rabbit too."
+   ],
+   "white_rabbit_plein": [
+    "Too many roles!",
+    "The White Rabbit needs the Hunter. Deselect a role to add the Hunter."
+   ],
+   "white_rabbit_bloque": [
+    "Can't remove the Hunter",
+    "The White Rabbit needs the Hunter to exist. Deselect the White Rabbit first."
+   ]
+  },
+  "compris": "Got it",
+  "fermer": "Close",
+  "badge": "Alpha pack role",
+  "voir": "See the {{role}} role",
+  "supprimer": "Drag to delete",
+  "proposer": {
+   "cta": "Suggest a role",
+   "emailBody": "Got a role idea? One or several, tell us all about it!",
+   "emailSubjectSuffix": "(new role)",
+   "title": "Fancy a new role? Tell us about it!"
+  }
+ },
+ "es": {
+  "roles": [
+   {
+    "id": "werewolf",
+    "nom": "Hombre Lobo",
+    "dit": "Cada noche, devora a un Aldeano con tu manada. De día, pasa desapercibido entre los inocentes.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "villager",
+    "nom": "Aldeano",
+    "dit": "Ningún poder especial. Tu instinto y tu palabra son tus únicas armas para desenmascarar a los Lobos.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "seer",
+    "nom": "Vidente",
+    "dit": "Cada noche, descubre la verdadera identidad de un jugador. Usa ese saber sin delatarte.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "witch",
+    "nom": "Bruja",
+    "dit": "Posees una poción de curación y una de muerte, cada una usable solo una vez en la partida.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "hunter",
+    "nom": "Cazador",
+    "dit": "Cuando mueres, te llevas a un jugador de tu elección a la tumba.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "cupid",
+    "nom": "Cupido",
+    "dit": "La primera noche, unes a dos jugadores por el amor. Si uno muere, el otro sucumbe de pena.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "little_girl",
+    "nom": "Niña pequeña",
+    "dit": "Durante el turno de los Lobos, puedes entreabrir los ojos para espiarlos. ¡Cuidado si te descubren!",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "thief",
+    "nom": "Ladrón",
+    "dit": "La primera noche, se te presentan dos roles secretos. Debes elegir uno: ese es el personaje que jugarás hasta el final.",
+    "merci": "",
+    "alpha": false
+   },
+   {
+    "id": "protector",
+    "nom": "Guardián",
+    "dit": "Cada noche, eliges a un jugador y lo proteges de los Lobos. Pero no puedes proteger a la misma persona dos noches seguidas.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "rabid_wolf",
+    "nom": "Lobo Rabioso",
+    "dit": "Una sola vez en la partida, puedes infectar a tu víctima en lugar de devorarla. Se convierte en Hombre Lobo sin que nadie lo sepa.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "white_rabbit",
+    "nom": "Conejo Blanco",
+    "dit": "Debes esconderte del Cazador: si te mata con su último disparo, gana la partida él solo. Una vez por partida, puedes escapar desencadenando una votación caótica que acorta el tiempo de votación. Si los Aldeanos no designan a nadie a tiempo, se sorteará una víctima al azar, pero tú serás inmune.",
+    "merci": "Gracias a Renaud 🐇",
+    "alpha": true
+   },
+   {
+    "id": "red_riding_hood",
+    "nom": "Caperucita roja",
+    "dit": "Mientras el Cazador siga vivo, estás protegida contra los ataques de los Hombres Lobo. Si es infectado por el Lobo Rabioso, pierdes tu protección.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "inquisitor",
+    "nom": "Inquisidor",
+    "dit": "Cada noche, vigilas a una persona. Si el pueblo la condena, no muere: va al calabozo. La noche siguiente, podrás descubrir si su alma es pura (aldeano) u oscura (villano) y decidir tú solo si la salvas o la envías a la hoguera.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "white_wolf",
+    "nom": "Lobo Blanco",
+    "dit": "Formas parte de la manada y votas cada noche con los Hombres Lobo para elegir a su víctima. Pero una noche de cada dos, también te despiertas solo para devorar a un jugador de tu elección, incluso protegido. Tu objetivo: eliminar a todos y ser el último en pie, salvo si estás enamorado.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "necromancer",
+    "nom": "Nigromante",
+    "dit": "En cuanto hay un primer muerto, te despiertas cada noche con todos los muertos. Tienen 20 segundos para revelarte lo que saben, sin decir palabra, con mímica. Mientras sigas con vida, los muertos siguen en la partida y cierran los ojos por la noche como todos. Usa ese saber sin delatarte.",
+    "merci": "Gracias a Manu 💀",
+    "alpha": true
+   },
+   {
+    "id": "cursed_jester",
+    "nom": "Bufón Maldito",
+    "dit": "Solo tienes una obsesión: que el pueblo te condene. Si te elimina en la primera votación, ganas la partida solo. Si no, vuelves a ser un simple Aldeano y juegas con el pueblo. ¡Intenta parecer sospechoso, sin pasarte!",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "elder",
+    "nom": "Anciano",
+    "dit": "Has superado todas las pruebas de la vida y tu resistencia está fuera de lo común. La primera vez que los Hombres Lobo te devoran, sobrevives: tendrán que intentarlo dos veces. Si la Bruja te cura, te devuelve una vida. Pero el voto del pueblo, el veneno de la Bruja, el disparo del Cazador o la hoguera del Inquisidor te eliminan al primer golpe. Desolados por haber perdido semejante pozo de sabiduría, los Aldeanos se quedan entonces sin sus poderes especiales hasta el final de la partida.",
+    "merci": "",
+    "alpha": true
+   },
+   {
+    "id": "prankster_elf",
+    "nom": "Duende Bromista",
+    "dit": "Cada noche, dejas un regalo trampa en casa del jugador que elijas (uno por jugador, nunca en la tuya). Una vez en la partida, puedes hacerlo explotar todo: al amanecer, cada jugador que tenga un regalo muere, sea cual sea su rol, y nada puede protegerlo. La explosión solo ocurre si sigues vivo. Elige bien tu momento para ayudar al pueblo a librarse de los Hombres Lobo.",
+    "merci": "",
+    "alpha": true
+   }
+  ],
+  "fenetres": {
+   "thief": [
+    "El Ladrón",
+    "Se añaden 2 cartas de Aldeano automáticamente. Puede que algunos roles no se repartan. El misterio forma parte del juego..."
+   ],
+   "bloque": [
+    "No se puede quitar al Cazador",
+    "Varios roles necesitan al Cazador para funcionar. Elimínalos primero."
+   ],
+   "red_riding_hood_ajoute": [
+    "¡Cazador añadido!",
+    "Mientras el Cazador siga vivo, la protege de los Lobos. Sin él, pierde su poder."
+   ],
+   "red_riding_hood_plein": [
+    "¡Demasiados roles!",
+    "Caperucita roja necesita al Cazador. Elimina un rol para añadir al Cazador."
+   ],
+   "red_riding_hood_bloque": [
+    "No se puede quitar al Cazador",
+    "Caperucita roja necesita al Cazador para estar protegida. Elimina primero a Caperucita roja."
+   ],
+   "white_rabbit_ajoute": [
+    "¡Cazador añadido!",
+    "El Conejo Blanco solo tiene sentido si el Cazador puede matarlo y ganar solo. Si quitas al Cazador, quita también al Conejo Blanco."
+   ],
+   "white_rabbit_plein": [
+    "¡Demasiados roles!",
+    "El Conejo Blanco necesita al Cazador. Elimina un rol para añadir al Cazador."
+   ],
+   "white_rabbit_bloque": [
+    "No se puede quitar al Cazador",
+    "El Conejo Blanco necesita al Cazador para existir. Elimina primero al Conejo Blanco."
+   ]
+  },
+  "compris": "Entendido",
+  "fermer": "Cerrar",
+  "badge": "Rol de la manada Alfa",
+  "voir": "Ver el rol {{role}}",
+  "supprimer": "Arrastra para eliminar",
+  "proposer": {
+   "cta": "Proponer un rol",
+   "emailBody": "¿Tienes una idea de rol? Uno o varios, ¡cuéntanoslo todo!",
+   "emailSubjectSuffix": "(nuevo rol)",
+   "title": "¿Te gustaría un rol nuevo? ¡Cuéntanoslo!"
+  }
+ }
+}
