@@ -72,7 +72,7 @@ ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunte
              "enrage-infecte": "rabid_wolf_infecte_david", "chaperon-chasseur": "red_riding_hood_chasseur-ajoute", "inquisiteur-ouvre": "inquisitor_ouvre-les-yeux", "inquisiteur-etan": "inquisitor_designe_etan",
              "inquisiteur-cachot": "inquisitor_mise-au-cachot_etan", "inquisiteur-ame": "inquisitor_ame-sombre_etan", "blanc-ouvre": "white_wolf_ouvre-les-yeux", "blanc-etan": "white_wolf_devorer-etan",
              "blanc-morts": "jour_2-morts_loup-blanc", "necro-ouvre": "necromancer_ouvrez-les-yeux", "necro-5": "necromancer_temps-restant-5s", "necro-ferme": "necromancer_fermez-les-yeux",
-             "bouffon-vote": "vote_villageois_bucher_momo", "bouffon-bucher": "vote_mise-au-bucher_momo", "bouffon-fin": "fin_bouffon-gagne", "ancien-vote": "vote_villageois_bucher_etan-ancien",
+             "bouffon-vote": "vote_villageois_bucher_etan", "ancien-vote": "vote_villageois_bucher_etan-ancien",
              "ancien-bucher": "vote_mise-au-bucher_etan-ancien", "ancien-pouvoirs": "elder_pouvoirs-perdus_compris", "lutin-depose": "prankster_elf_deposer_etan-choisi", "lutin-exploser": "prankster_elf_nuit3_exploser",
              "lutin-boum": "prankster_elf_explosion_b", "lutin-morts": "prankster_elf_partie_j3_morts"}   # pages encore en français seulement
 VOIX_FR = {"lapin": "night_white_rabbit_intro_first",
@@ -116,7 +116,8 @@ def langue(l):
     ecrire(ouvrir(f"{ICI}/sources/devorer-{l}.webp").convert("RGB"), f"ecrans/devorer-{l}", 560, 82)   # captures données par Lolly (30 déc. 2026)
     for k, n in {**ECRANS, **(ECRANS_FR if l == "fr" else {})}.items():
         if (l, k) != ("fr", "sorciere"): ecrire(capture(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png"), f"ecrans/{k}-{l}", 560, 80)
-    if l == "fr": ecrire(ouvrir(f"{ICI}/sources/sorciere-fr.webp").convert("RGB"), "ecrans/sorciere-fr", 560, 82)   # donnée par Lolly (30 déc. 2026)
+    if l == "fr":
+        for k in ("sorciere", "bouffon-carte", "bouffon-bucher", "bouffon-fin"): ecrire(ouvrir(f"{ICI}/sources/{k}-fr.webp").convert("RGB"), f"ecrans/{k}-fr", 560, 82)   # sorciere : donnée par Lolly (30 déc. 2026) ; bouffon : bouffon.py
     for b in ("app_store", "google_play"):
         i = ouvrir(f"{DRIVE}/ui/{l}/badge_{b}.png"); i = i.convert("RGBA"); i = i.crop(i.getchannel("A").point(lambda x: 255 * (x > 40)).getbbox())
         i = i.resize((round(i.width * 132 / i.height), 132), Image.LANCZOS); ecrire(i, f"img/{b}-{l}", 900, 90)
