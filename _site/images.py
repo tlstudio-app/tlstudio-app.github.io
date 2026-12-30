@@ -36,7 +36,6 @@ else:
     for n, p, w, x, y in (("mora", "backgrounds/onboarding_story0", 320, 15, 180), ("nyx", "avatars/nyx_portrait", 447, 84, 185)):
         i = ouvrir(f"{APP}/assets/{p}.webp").convert("RGB"); k = i.width / w
         ecrire(i.crop([round(z * k) for z in (x, y, x + 289, y + 408)]), f"img/{n}", 867, 80)
-        ecrire(ouvrir(f"{APP}/assets/avatars/{n}.webp").convert("RGB"), f"img/{n}-avatar", 126, 84)
     for a in ("aurelie", "anthony"): ecrire(ouvrir(f"{APP}/assets/avatars/team_{a}.webp"), f"img/{a}", 256, 88)
     for r in json.load(open(f"{ICI}/roles.json")):
         i = ouvrir(f"{APP}/assets/roles/card/{r['id']}.webp").convert("RGB")

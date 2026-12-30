@@ -76,9 +76,10 @@ a.grande:hover .cadre{transform:translateY(-6px) rotate(-1deg)}
 .lire,.relire{display:flex;align-items:center;gap:8px;height:42px;padding:0 24px;border-radius:21px;background:var(--sang);box-shadow:0 6px 0 #831138}.voix button svg{width:22px;height:22px}
 .voix button:hover .lire,.voix button:hover .relire{background:#f0336d}
 .relire,.pilule,.joue .lire,.fini .lire{opacity:0}.fini:not(.joue) .relire,.joue .pilule{opacity:1}.joue .relire{opacity:0}
-.pilule{display:flex;align-items:center;gap:4px;height:56px;padding:0 8px;border-radius:32px;background:#040404b3}.pilule img{width:42px;height:42px;border-radius:50%}
-.barres{display:flex;align-items:center;gap:3px;height:44px}
-.barres i{width:4px;height:4px;border-radius:2px;background:#fff6e7}
+/* Le visualiseur prend la largeur de la carte, barres comprises (Lolly, 30 déc. 2026) */
+.voix .pilule{display:flex;align-items:center;box-sizing:border-box;width:86cqw;height:clamp(42px,20cqw,64px);padding:0 7cqw;border-radius:32px;background:#040404b3}
+.barres{display:flex;align-items:center;justify-content:space-between;width:100%;height:80%}
+.barres i{width:1.7cqw;height:9%;border-radius:1cqw;background:#fff6e7}
 .barres i:nth-child(-n+8),.barres i:nth-last-child(-n+8){background:#ffd8de}.barres i:nth-child(-n+5),.barres i:nth-last-child(-n+5){background:#ffaebb}.barres i:nth-child(-n+4),.barres i:nth-last-child(-n+4){background:#ff7e9a;opacity:.9}.barres i:nth-child(-n+3),.barres i:nth-last-child(-n+3){background:#ff3676;opacity:.6}.barres i:nth-child(-n+2),.barres i:nth-last-child(-n+2){background:#fa005b;opacity:.3}.barres i:first-child,.barres i:last-child{opacity:.1}
 /* Questions */
 details{border-top:2px solid}details:last-child{border-bottom:2px solid}

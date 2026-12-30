@@ -32,7 +32,7 @@
       }
       if (env) { // same reading as the app: 20 samples a second, eased; kept with reduced motion, as in the app
         var s = env.samples[Math.min(env.samples.length - 1, Math.floor(audio.currentTime * 1000 / env.windowMs))] || [];
-        barres.forEach(function (i, n) { var d = Math.abs(n - milieu), h = haut[n] || 4; haut[n] = h + (4 + (s[d] || 0) / env.scale * 40 - h) * 0.3; i.style.height = haut[n].toFixed(1) + "px"; });
+        barres.forEach(function (i, n) { var d = Math.abs(n - milieu), h = haut[n] || 4; haut[n] = h + (4 + (s[d] || 0) / env.scale * 40 - h) * 0.3; i.style.height = (haut[n] / 0.44).toFixed(1) + "%"; });
       }
       raf = requestAnimationFrame(dessiner);
     }

@@ -112,7 +112,7 @@ def voix(l, v, prise=""):
             f'<figcaption><b>{n}</b><span>{e(t[v])}</span></figcaption>'
             f'<button type="button" aria-label="{e(t["ecouter"].format(n=n))}" data-ecouter="{e(t["ecouter"].format(n=n))}" data-arreter="{e(t["arreter"].format(n=n))}">'
             f'<span class="lire">{icone("play")}{e(t["lire"])}</span><span class="relire">{icone("replay")}{e(t["relire"])}</span>'
-            f'<span class="pilule" aria-hidden="true"><img src="{A}/img/{v}-avatar.webp" width="126" height="126" alt="" loading="lazy"><span class="barres">{barres}</span></span></button></figure>')
+            f'<span class="pilule" aria-hidden="true"><span class="barres">{barres}</span></span></button></figure>')
 
 
 ONDES = ["M0 60V34C30 35 134 42 183 39C232 36 251 23 297 19C343 15 405 13 461 15C517 17 573 28 632 30C691 32 766 30 815 29C864 28 885 26 926 24C967 22 1011 16 1062 16C1113 16 1168 18 1231 21C1294 24 1405 34 1440 37V60z",
