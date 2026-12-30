@@ -22,7 +22,7 @@ FICHES = {("fr", "white_rabbit"): dict(
     compo=dict(titre="Une table|de 8 avec lui", p=["Le Lapin Blanc ne vient jamais sans le Chasseur : l'app l'ajoute toute seule. Voici une composition à 8 que la jauge de l'app donne équilibrée.",
                                                   "Vous voulez encore plus de désordre ? Remplacez un Villageois par le Bouffon Maudit : si le tirage au sort du premier vote tombe sur lui, il gagne seul."],
                roles=[("werewolf", 2), ("seer", 1), ("hunter", 1), ("white_rabbit", 1), ("villager", 3)]),
-    idee=dict(titre="Une idée|de joueur", p=["Le Lapin Blanc vient de Renaud, animateur de soirées. Il nous a proposé le rôle, Lolly l'a dessiné, Tito l'a mis dans l'app. Son nom est dans la page Crédits.",
+    idee=dict(titre="Une idée|de joueur", p=["Le Lapin Blanc vient de Renaud, animateur de soirées. Il nous a proposé le rôle, Aurélie l'a dessiné, Anthony l'a mis dans l'app. Son nom est dans la page Crédits.",
                                             "Un rôle vous trotte dans la tête ? Écrivez-nous, on lit tout."]),
     faq=[("Le Lapin Blanc est-il avec le village ?", "Oui. Il gagne avec le village, quand tous les Loups-Garous sont éliminés. Il doit simplement survivre au dernier tir du Chasseur."),
          ("Combien de fois peut-il déclencher le chaos ?", "Une seule fois par partie. Tant qu'il ne l'a pas fait, il se réveille chaque nuit pour choisir."),
