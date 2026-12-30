@@ -75,7 +75,8 @@ def selfies():
 def langue(l):
     ecrire(ouvrir(f"{ICI}/sources/devorer-{l}.webp").convert("RGB"), f"ecrans/devorer-{l}", 560, 82)   # captures données par Lolly (30 déc. 2026)
     for k, n in {**ECRANS, **(ECRANS_FR if l == "fr" else {})}.items():
-        ecrire(ouvrir(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
+        if (l, k) != ("fr", "sorciere"): ecrire(ouvrir(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
+    if l == "fr": ecrire(ouvrir(f"{ICI}/sources/sorciere-fr.webp").convert("RGB"), "ecrans/sorciere-fr", 560, 82)   # donnée par Lolly (30 déc. 2026)
     for b in ("app_store", "google_play"):
         i = ouvrir(f"{DRIVE}/ui/{l}/badge_{b}.png"); i = i.convert("RGBA"); i = i.crop(i.getchannel("A").point(lambda x: 255 * (x > 40)).getbbox())
         i = i.resize((round(i.width * 132 / i.height), 132), Image.LANCZOS); ecrire(i, f"img/{b}-{l}", 900, 90)
