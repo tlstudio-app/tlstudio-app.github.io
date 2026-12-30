@@ -53,7 +53,7 @@ REGLES = dict(l="fr", date=J, image="regles", table="La nuit autour de la table 
                  ("La Sorcière peut-elle se sauver elle-même ?", "Oui, et elle peut utiliser ses deux potions la même nuit."),
                  ("Que se passe-t-il si le Chasseur meurt ?", "Il peut emporter un joueur avec lui. Il a aussi le droit de ne pas tirer."),
                  ("Faut-il quelqu'un pour mener la partie ?", "Avec des cartes, oui. Avec l'app, non : le narrateur audio s'en occupe et tout le monde joue.")]),
-        ("lire", ["cinq", "compos", "sans-mj"])],
+        ("lire", ["debutants", "compos", "sans-mj"])],
     voisins=("Les rôles|pour débuter", ["werewolf", "seer", "witch", "villager"]))
 
 ARTICLES_FR = {
@@ -85,7 +85,7 @@ ARTICLES_FR = {
                  ("Et si quelqu'un a envie de raconter ?", "C'est possible aussi. Baissez le son et prêtez votre voix : l'app vous guide étape par étape, vous ne pouvez plus vous tromper."),
                  ("Faut-il que tout le monde ait l'app ?", "Non. Un seul téléphone suffit, et la partie se joue sans connexion."),
                  ("L'app est-elle gratuite ?", "Les 2 premières parties sont offertes, avec les 8 rôles de base. Ensuite, un achat dans l'app débloque la suite.")]),
-        ("lire", ["regles", "sans-cartes", "cinq"])],
+        ("lire", ["soiree", "sans-cartes", "cinq"])],
     voisins=("Des rôles que la voix|gère pour vous", ["necromancer", "inquisitor", "white_wolf", "witch"])),
 
 "sans-cartes": dict(l="fr", slug="jouer-au-loup-garou-sans-cartes", date=J, image="sans-cartes", table="Six amis autour d'un feu de camp, la nuit",
@@ -116,7 +116,7 @@ ARTICLES_FR = {
         ("faq", [("Combien faut-il être ?", "Au moins 5 avec l'app. Avec du papier ou des cartes, comptez une personne de plus pour mener la partie."),
                  ("Quels rôles choisir sans matériel ?", "Restez simples : Loups-Garous, Voyante, Sorcière et Villageois. Cupidon et le Voleur demandent plus de manipulations."),
                  ("Et si on n'a pas de réseau ?", "Une fois l'app installée, vous pouvez jouer sans connexion.")]),
-        ("lire", ["sans-mj", "regles", "compos"])],
+        ("lire", ["sans-mj", "famille", "compos"])],
     voisins=("Quatre rôles simples|pour ce soir", ["werewolf", "seer", "witch", "hunter"])),
 
 "compos": dict(l="fr", slug="composition-loup-garou-8-10-12-joueurs", date=J, image="compos", table="Huit joueurs autour de la table : deux Loups-Garous, un Chasseur, un Chaperon Rouge, un Lapin Blanc, une Nécromancienne et deux Villageois",
@@ -157,7 +157,7 @@ ARTICLES_FR = {
         ("faq", [("Combien de Loups à 8 joueurs ?", "Deux. C'est aussi ce que l'app propose de 6 à 11 joueurs."),
                  ("Peut-on jouer sans Voyante ?", "Oui, et c'est souvent plus drôle : le village doit écouter au lieu d'attendre une réponse. Donnez-lui une autre aide, comme la Nécromancienne ou le Protecteur."),
                  ("Tous ces rôles sont-ils dans les parties offertes ?", "Les trois tables avec Voyante et Sorcière, oui : elles n'utilisent que les 8 rôles de base. Les trois autres ont des rôles Alpha, débloqués par un achat dans l'app.")]),
-        ("lire", ["regles", "cinq", "reperer"])],
+        ("lire", ["sans-voyante", "grande-table", "cinq"])],
     voisins=("Ceux qui changent|une table", ["necromancer", "rabid_wolf", "white_wolf", "cursed_jester"])),
 
 "reperer": dict(l="fr", slug="comment-reperer-un-loup-garou", date=J, image="reperer", table="Un Loup-Garou mal à l'aise, entouré de cinq Villageois qui le regardent de travers",
@@ -192,7 +192,7 @@ ARTICLES_FR = {
         ("faq", [("Faut-il croire quelqu'un qui se dit Voyante ?", "Demandez-lui qui elle a vu, nuit par nuit. Si une deuxième Voyante proteste, l'une des deux ment : comparez leurs réponses."),
                  ("Un joueur silencieux est-il forcément un Loup ?", "Non, c'est parfois juste quelqu'un de timide. Posez-lui une question simple au lieu de voter contre lui."),
                  ("Un innocent peut-il devenir un Loup ?", "Oui, avec le Loup Enragé : il peut infecter la victime de la meute. Celui que vous aviez innocenté hier ne l'est peut-être plus.")]),
-        ("lire", ["regles", "compos", "sans-mj"])],
+        ("lire", ["mentir", "compos", "mafia"])],
     voisins=("Ceux qui vous aident,|et celui qui vous piège", ["seer", "little_girl", "inquisitor", "cursed_jester"])),
 
 "naissance": dict(l="fr", slug="comment-nait-un-role", date=J, image="naissance", table="Le Lapin Blanc, du croquis au trait rouge à sa carte terminée",

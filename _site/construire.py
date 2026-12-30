@@ -7,6 +7,7 @@ from PIL import Image
 from textes import T, APP_STORE, PLAY
 from contenus import ARTICLES, BLOG, FICHES
 from articles_fr import ARTICLES_FR, REGLES; ARTICLES.update(ARTICLES_FR)
+from articles_fr2 import ARTICLES_FR2; ARTICLES.update(ARTICLES_FR2)
 from fiches_fr import FICHES_FR
 FICHES.update(FICHES_FR)
 ROLES = json.load(open(f"{ICI}/roles.json")); SELECTION = json.load(open(f"{ICI}/selection.json")); SITE = "https://tlstudio.app"; LANGUES = ("fr", "en", "es")
@@ -363,7 +364,7 @@ def article(cle):
     nav, ld = fil(l, (t["menu"]["regles"], u)) if regles else fil(l, (t["menu"]["blog"], url(l, "blog")), (plat, u))
     for bloc in a["corps"]:
         k, v = bloc[0], bloc[1]
-        if k == "h2": h += h2(v)
+        if k == "h2": assert len(v.split("|")[-1]) <= 20, (cle, v); h += h2(v)   # plus long, le cadre rose déborde sur téléphone
         elif k == "p": h += f"<p>{e(v)}</p>"
         elif k == "roles": h += table(l, v)
         elif k == "compo":   # une composition proposée : équilibrée selon la jauge de l'app, et au bon nombre de joueurs

@@ -17,7 +17,15 @@ TABLES = {   # centre, taille des smileys, puis dans l'ordre autour de la table,
     "sans-mj": ("voix", 236, [(B + "lolly", "neutre"), (B + "david", "malice"), (B + "etan", "neutre"), (B + "sam", "mefiance"), (B + "margot", "joie"), (B + "jo", "neutre")]),
     "sans-cartes": ("feu", 236, [(B + "capucine", "neutre"), (B + "etan", "joie"), (B + "momo", "gene"), (B + "lolly", "neutre"), (B + "david", "mefiance"), (B + "margot", "neutre")]),
     "compos": ("telephone", 206, [("necromancer", "neutre"), ("villager", "gene"), ("wolf", "neutre"), ("white_rabbit", "neutre"), ("hunter", "accuse"), ("red_riding_hood", "neutre"), ("wolf", "malice"), ("villager", "neutre")]),
-    "reperer": ("telephone", 236, [("villager", "mefiance"), ("villager", "accuse"), ("villager", "mefiance"), ("wolf", "gene"), ("villager", "accuse"), ("villager", "mefiance")])}
+    "reperer": ("telephone", 236, [("villager", "mefiance"), ("villager", "accuse"), ("villager", "mefiance"), ("wolf", "gene"), ("villager", "accuse"), ("villager", "mefiance")]),
+    "sans-voyante": ("telephone", 206, [("necromancer", "neutre"), ("villager", "reflexion"), ("wolf", "neutre"), ("little_girl", "neutre"), ("villager", "gene"), ("wolf", "malice"), ("protector", "neutre"), ("inquisitor", "neutre")]),
+    "mentir": ("telephone", 220, [("wolf", "malice"), ("villager", "accuse"), ("villager", "gene"), ("wolf", "neutre"), ("villager", "mefiance"), ("villager", "accuse"), ("villager", "reflexion")]),
+    "debutants": ("telephone", 236, [(B + "jo", "reflexion"), (B + "capucine", "joie"), (B + "momo", "espoir"), (B + "etan", "reflexion"), (B + "margot", "neutre"), (B + "sam", "joie")]),
+    "famille": ("voix", 236, [(B + "mamie", "malice"), (B + "david", "neutre"), (B + "mimi", "malice"), (B + "lou", "espoir"), (B + "lolly", "mefiance"), (B + "etan", "joie")]),
+    "mort": ("telephone", 220, [("necromancer", "neutre"), ("villager", "mort"), ("villager", "endormi"), ("wolf", "endormi"), ("seer", "mort"), ("villager", "endormi"), ("villager", "mort")]),
+    "grande-table": ("telephone", 164, [(B + "lolly", "neutre"), ("wolf", "neutre"), (B + "david", "accuse"), ("cupid", "neutre"), (B + "mimi", "joie"), ("villager", "gene"), (B + "etan", "mefiance"), ("seer", "neutre"), (B + "jo", "malice"), ("hunter", "neutre"), (B + "momo", "joie"), ("wolf", "malice"), (B + "margot", "reflexion"), ("witch", "neutre")]),
+    "soiree": ("voix", 220, [(B + "margot", "joie"), (B + "sam", "malice"), (B + "lolly", "joie"), (B + "momo", "triomphe"), (B + "jo", "neutre"), (B + "david", "joie"), (B + "capucine", "malice")]),
+    "mafia": ("telephone", 206, [("seer", "neutre"), ("wolf", "regard_d"), ("villager", "neutre"), ("hunter", "accuse"), ("villager", "mefiance"), ("protector", "neutre"), ("wolf", "regard_g"), ("villager", "gene")])}
 
 
 def feu(im, cx, cy):
