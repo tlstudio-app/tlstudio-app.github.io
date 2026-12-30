@@ -75,7 +75,6 @@ ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunte
              "bouffon-vote": "vote_villageois_bucher_etan", "ancien-vote": "vote_villageois_bucher_etan-ancien",
              "ancien-bucher": "vote_mise-au-bucher_etan-ancien", "ancien-pouvoirs": "elder_pouvoirs-perdus_compris", "lutin-depose": "prankster_elf_deposer_etan-choisi", "lutin-exploser": "prankster_elf_nuit3_exploser",
              "lutin-boum": "prankster_elf_explosion_b", "lutin-morts": "prankster_elf_partie_j3_morts"}   # pages encore en français seulement
-VOIX_FR = {"lapin": "night_white_rabbit_intro_first",
              "villager": "day_vote", "werewolf": "night_werewolf_intro_first", "seer": "night_seer_intro", "witch": "night_witch_intro",
              "hunter": "day_hunter_action", "cupid": "night_cupid_intro", "little_girl": "night_littlegirl_intro", "thief": "night_thief_intro",
              "protector": "night_protector_intro_first", "rabid_wolf": "night_rabid_wolf_intro", "inquisitor": "night_inquisitor_intro_monitor", "white_wolf": "night_white_wolf_intro_first",
@@ -122,9 +121,7 @@ def langue(l):
         i = ouvrir(f"{DRIVE}/ui/{l}/badge_{b}.png"); i = i.convert("RGBA"); i = i.crop(i.getchannel("A").point(lambda x: 255 * (x > 40)).getbbox())
         i = i.resize((round(i.width * 132 / i.height), 132), Image.LANCZOS); ecrire(i, f"img/{b}-{l}", 900, 90)
     for v in ("mora", "nyx"):
-        for suite, prise in (("", "night_village_sleep"), *((f"-{k}", p) for k, p in (VOIX_FR if l == "fr" else {}).items())):
-            d = f"{APP}/assets/audio/game-master/{v}/{l}/{prise}"; n = f"{v}{suite}-{l}"
-            voix(d, n)
+        voix(f"{APP}/assets/audio/game-master/{v}/{l}/night_village_sleep", f"{v}-{l}")
 
 
 with ProcessPoolExecutor() as ex: list(ex.map(langue, ("fr", "en", "es")))

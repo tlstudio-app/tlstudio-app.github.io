@@ -14,7 +14,7 @@ ROLES = json.load(open(f"{ICI}/roles.json")); SELECTION = json.load(open(f"{ICI}
 
 def e(s):
     """Texte -> HTML, avec l'apostrophe et les espaces insécables de la typographie française."""
-    return html.escape(re.sub(r" ([?!:;])", "\u00a0\\1", s.replace("'", "’")))
+    return html.escape(re.sub(r"« ", "«\u00a0", re.sub(r" ([?!:;»])", "\u00a0\\1", s.replace("'", "’"))))
 
 
 A = "/assets/site"
@@ -114,10 +114,10 @@ def glisse(titre_, pas, l):
     a, b = T[l]["pas"]; return (f'<div class="glisse"><div class="titre-fleches">{titre_}<div class="fleches"><button type="button" data-sens="-1" aria-label="{e(a)}" disabled>‹</button><button type="button" data-sens="1" aria-label="{e(b)}">›</button></div></div><ol class="pas">{pas}</ol></div>')
 
 
-def voix(l, v, prise=""):
+def voix(l, v):
     """La carte de l'écran « Qui mène la partie ? » de l'app (VoiceChoiceCard) : bouton, puis barres de la voix, puis « Réécouter »."""
     t = T[l]["voix"]; n = v.capitalize(); barres = "<i></i>" * 23
-    return (f'<figure class="voix voix-{v}" data-voix="{A}/voix/{v}{prise and "-" + prise}-{l}"><img src="{A}/img/{v}.webp" width="867" height="1224" alt="" loading="lazy">'
+    return (f'<figure class="voix voix-{v}" data-voix="{A}/voix/{v}-{l}"><img src="{A}/img/{v}.webp" width="867" height="1224" alt="" loading="lazy">'
             f'<figcaption><b>{n}</b><span>{e(t[v])}</span></figcaption>'
             f'<button type="button" aria-label="{e(t["ecouter"].format(n=n))}" data-ecouter="{e(t["ecouter"].format(n=n))}" data-arreter="{e(t["arreter"].format(n=n))}">'
             f'<span class="lire">{icone("play")}{e(t["lire"])}</span><span class="relire">{icone("replay")}{e(t["relire"])}</span>'
@@ -329,7 +329,6 @@ def fiche(l, r):
     corps = (f'<section class="affiche-role"><img class="decor" src="{g}-1600.webp" srcset="{g}-900.webp 900w, {g}-1600.webp 1600w" sizes="(max-width:760px) 100vw, 62vw" width="1600" height="1600" alt="{e(nom(r, l))}" fetchpriority="high"><div class="bloc">{nav}<h1 style="--n:{max(map(len, nom(r, l).replace("-", " ").split()))}">{e(nom(r, l))}</h1>'
              f'<p class="etiquettes"><span>{camp(r)}{e(t["camp"][r["camp"]])}</span>' + (f'<span class="est-alpha">{e(t["role_alpha"])}</span>' if r["alpha"] else "") + f'</p><p class="chapo">{e(f["intro"])}</p></div></section>'
              f'<section class="pouvoir"><div class="bloc">{glisse(h2(f["pouvoir"]), pas, l)}</div></section>'
-             f'<section class="narrateur"><div class="bloc"><div>{h2(f["ecoute"])}{paras(f["ecoute_p"])}</div><div><div class="duo">{voix(l, "mora", f["voix"])}{voix(l, "nyx", f["voix"])}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>'
              f'<section class="conseils">{onde(1)}<div class="bloc">' + "".join(f'<div><h2>{e(a)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in b)}</ul></div>' for a, b in f["conseils"]) + '</div></section>'
              f'<section class="tablee"><div class="bloc">{h2(f["compo"]["titre"])}{paras(f["compo"]["p"])}{table(l, f["compo"]["roles"])}</div></section>'
              + (f'<section class="idee"><div class="bloc">{h2(f["idee"]["titre"])}{paras(f["idee"]["p"])}<p><a class="bouton" href="mailto:contact@tlstudio.app">{e(t["proposer"])}</a></p></div></section>' if "idee" in f else "") +
