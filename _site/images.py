@@ -34,6 +34,7 @@ else:
     shutil.copy(f"{APP}/assets/backgrounds/blood.svg", f"{OUT}/img/sang.svg")      # taches derrière les cartes
     for n in ("lune", "soleil"):
         i = ouvrir(f"{DRIVE}/decor/{n}.png"); ecrire(i.crop(i.getbbox()), f"img/{n}", 900)
+    for w in (1200, 1920): ecrire(ouvrir(f"{DRIVE}/roles/plein-ecran/necromancer_paysage.png").convert("RGB"), f"img/morts-{w}", w, 80)      # « Même mort, on joue encore »
     v = ouvrir(f"{DRIVE}/decor/village.png"); ecrire(v.crop(v.getbbox()), "img/village", 1600)
     # Mora et Nyx : cadrage de la carte « Qui mène la partie ? » de l'app (narratorVoices.ts, cardCrop : largeur, gauche, haut, sur une carte de 289 x 408)
     for n, p, w, x, y in (("mora", "backgrounds/onboarding_story0", 320, 15, 180), ("nyx", "avatars/nyx_portrait", 447, 84, 185)):
@@ -57,7 +58,7 @@ for r in ("white_rabbit",):   # grand dessin carré de Lolly (Drive), pour l'ent
     if os.path.exists(g):
         for w in (900, 1600): ecrire(ouvrir(g).convert("RGB"), f"roles/{r}-grand-{w}", w, 80)
 ECRANS = {"sorciere": "witch_guerir-sam", "joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
-              "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin"}
+              "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin", "morts": "necromancer_temps-restant-20s"}
 ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunter_tirer-lolly", "lapin-fin": "fin_chasseur-gagne"}   # pages encore en français seulement
 VOIX_FR = {"lapin": "night_white_rabbit_intro_first"}
 

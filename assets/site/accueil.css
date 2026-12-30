@@ -47,6 +47,13 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .nuit .bloc{align-items:start;padding-bottom:7vw}.nuit .bloc>div:first-child{padding-top:3vw}
 .jour{background:linear-gradient(#f9dfb0,#fba95c);color:var(--encre);--c:#f9dfb0}.jour .onde{color:#f9dfb0}
 .paire{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);max-width:440px;margin-inline:auto}.paire .ecran:first-child{transform:translateY(-22px) rotate(-2deg)}.paire .ecran:last-child{transform:translateY(22px) rotate(2deg)}
+/* Même mort, on joue encore : le grand dessin de la Nécromancienne, le texte à gauche */
+.morts{overflow:visible;display:grid;align-items:center;min-height:clamp(560px,50vw,860px);background:#240009}.morts .onde{color:#240009}
+.morts .decor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}.morts::after{content:"";position:absolute;inset:0;background:linear-gradient(#240009,#24000900 9%),linear-gradient(90deg,#170508f0 12%,#170508b3 32%,#17050800 48%)}
+.morts .bloc{z-index:2;width:100%;padding-block:var(--air) calc(var(--air) + 30px)}.morts .bloc>div{max-width:min(33vw,430px)}.morts h2{--w:min(33vw,440px)}.morts .bouton{margin-top:14px}
+.morts .ecran{position:absolute;z-index:2;right:max(3vw,calc((100% - 1500px)/2));bottom:16%;width:clamp(130px,12vw,190px);height:auto;transform:rotate(5deg)}
+@media(max-width:1000px){.morts{display:block;min-height:0}.morts .decor{position:relative;inset:auto;display:block;width:100%;height:clamp(340px,62vw,560px);object-position:100% 0}.morts::after{height:clamp(340px,62vw,560px);bottom:auto;background:linear-gradient(#240009,#24000900 9%,#24000900 62%,#240009)}
+ .morts .bloc{padding-block:0 calc(var(--air) + 20px);margin-top:-34px}.morts .bloc>div{max-width:none}.morts h2{--w:88vw}.morts .bloc p{max-width:40rem}.morts .ecran{top:clamp(84px,18vw,190px);bottom:auto;right:var(--marge);width:clamp(92px,17vw,150px)}}
 /* Galerie */
 .galerie{background:linear-gradient(#240009,#470011);padding:var(--air) 0}.galerie .onde{color:#240009}
 .tete p,.puis{max-width:44rem}.puis{margin-bottom:30px}.galerie h2{--w:min(80vw,770px)}

@@ -145,7 +145,7 @@ def gouttes(n, depart):
 def semer(corps):
     """Une couche de gouttes au fond de chaque partie, sauf celles dont le dessin en a déjà"""
     i = iter(range(99))
-    def poser(m): return m[0] if re.search("affiche|fin\\b", m[2] or "") else m[0] + gouttes(11 if re.search("tous|papier|maquette", m[2] or "") else 3, next(i))
+    def poser(m): return m[0] if re.search("affiche|morts|fin\\b", m[2] or "") else m[0] + gouttes(11 if re.search("tous|papier|maquette", m[2] or "") else 3, next(i))
     return re.sub(r'<(section|article)(?: class="([^"]*)")?[^>]*>', poser, corps)
 
 
@@ -251,6 +251,13 @@ def autour(l):
     return f'<section class="autour"><div class="bloc"><div class="ronde" aria-hidden="true">{ecran("loups", l)}<ul>{places}</ul></div><div>{h2(t["titre"])}{paras(t["p"])}</div></div></section>'
 
 
+def morts(l):
+    """La Nécromancienne, juste après le jour : le village vient d'éliminer quelqu'un, et les morts jouent encore (Lolly, 30 déc. 2026)."""
+    t = T[l]["morts"]
+    return (f'<section class="morts">{onde(1)}<img class="decor" src="{A}/img/morts-1920.webp" srcset="{A}/img/morts-1200.webp 1200w, {A}/img/morts-1920.webp 1920w" sizes="(max-width:1000px) 190vw, 100vw" width="1920" height="1080" alt="{e(t["alt"])}" loading="lazy">'
+            f'{ecran("morts", l)}<div class="bloc"><div>{h2(t["titre"])}{paras(t["p"])}<a class="bouton" href="{url(l, "role:necromancer")}">{e(t["lien"])}</a></div></div></section>')
+
+
 def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"], 1))
@@ -261,6 +268,7 @@ def accueil(l):
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="709" height="709" alt=""></div>
 <section class="nuit"><div class="bloc">{glisse(h2(et["titre"]), pas, l)}</div><img class="village" src="{A}/img/village.webp" width="1600" height="809" alt="" loading="lazy"></section>
 <section class="jour">{onde(0)}<div class="bloc"><div class="lever"><img class="soleil" src="{A}/img/soleil.webp" width="710" height="710" alt="" loading="lazy"><div class="paire">{ecran("vote", l)}{ecran("fin", l)}</div></div><div><i class="num">{len(et["liste"]) + 1}</i>{h2(t["jour"]["titre"])}{paras(t["jour"]["p"])}</div></div></section></div>
+{morts(l)}
 <section class="galerie">{onde(1)}<div class="bloc"><div class="tete">{h2(r_["titre"])}<p>{e(r_["p"])}</p></div></div>
 <div class="bloc base"><p><b>{e(r_["base"])}</b></p><ul>{"".join(f'<li>{vignette(r, l, "150px")}</li>' for r in base)}</ul></div>
 <div class="bloc"><p class="puis">{e(r_["p2"])}</p></div>
