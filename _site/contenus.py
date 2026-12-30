@@ -30,7 +30,7 @@ FICHES = {("fr", "white_rabbit"): dict(
          ("Peut-on y jouer pendant les parties offertes ?", "Non. Le Lapin Blanc est un rôle Alpha : il se débloque avec un achat dans l'app. Les parties offertes se jouent avec les 8 rôles de base.")],
     voisins=("Ceux qui vont|bien avec lui", ["hunter", "cursed_jester", "prankster_elf", "necromancer"]))}
 
-ARTICLES = {"cinq": dict(l="fr", slug="loup-garou-a-5-joueurs", date="2026-12-29", image="werewolf",
+ARTICLES = {"cinq": dict(l="fr", slug="loup-garou-a-5-joueurs", date="2026-12-29", image="cinq", table="Cinq joueurs autour d'une table, un téléphone au centre : une Sorcière, deux Villageois, une Voyante et un Loup-Garou",
     h1="Jouer au Loup-Garou|à 5 joueurs", ttl="Loup-Garou à 5 joueurs : la composition qui marche",
     desc="Quels rôles choisir pour jouer au Loup-Garou à 5 ? La composition conseillée, le déroulé d'une partie tour par tour, une variante plus corsée et trois conseils.",
     chapo="Oui, on peut jouer au Loup-Garou à 5. Il faut 1 Loup-Garou, une Voyante, une Sorcière et 2 Villageois. La partie est courte et tendue : tout peut se jouer au deuxième matin.",

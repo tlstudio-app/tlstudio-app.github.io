@@ -336,6 +336,9 @@ def fiche(l, r):
     return corps, f["ttl"], f["desc"], {"@context": "https://schema.org", "@graph": [ld]}
 
 
+def image_article(a): return f"{A}/img/{a['image']}.webp" if a.get("table") else f"{A}/roles/{a['image']}.webp"   # "table" : des smileys autour de la table (couverture.py), et leur description
+
+
 def article(cle):
     a = ARTICLES[cle]; l = a["l"]; t = T[l]; plat = a["h1"].replace("|", " "); u = url(l, "article:" + cle); nav, ld = fil(l, (t["menu"]["blog"], url(l, "blog")), (plat, u)); h = ""
     for k, v in a["corps"]:
@@ -346,15 +349,15 @@ def article(cle):
         elif k == "liste": h += '<ol class="astuces">' + "".join(f"<li><b>{e(x)}</b> {e(y)}</li>" for x, y in v) + "</ol>"
         elif k == "tours": h += '<ol class="tours">' + "".join(f'<li><b>{e(x)}</b><span class="jetons" role="img" aria-label="{e(t["restent"].format(n=n))}">{"<i class=loup></i>" + "<i></i>" * (n - 1) + "<i class=mort></i>" * (5 - n)}</span><span>{e(y)}</span></li>' for x, n, y in v) + "</ol>"
     jour = datetime.date.fromisoformat(a["date"]); lisible = f"{jour.day} {t['mois'][jour.month - 1]} {jour.year}"
-    corps = (f'<section class="affiche-article"><img class="decor" src="{A}/roles/{a["image"]}.webp" width="720" height="720" alt="" fetchpriority="high"><div class="bloc">{nav}<h1>{titre(a["h1"])}</h1><p class="chapo">{e(a["chapo"])}</p><p class="date"><time datetime="{a["date"]}">{lisible}</time></p></div></section>'
+    corps = (f'<section class="affiche-article{" tablee-smileys" if a.get("table") else ""}"><img class="decor" src="{image_article(a)}" width="{1200 if a.get("table") else 720}" height="{1200 if a.get("table") else 720}" alt="{e(a.get("table", ""))}" fetchpriority="high"><div class="bloc">{nav}<h1>{titre(a["h1"])}</h1><p class="chapo">{e(a["chapo"])}</p><p class="date"><time datetime="{a["date"]}">{lisible}</time></p></div></section>'
              f'<article class="papier">{onde(0)}<div class="bloc">{h}</div></article>' + voisins(l, a["voisins"], url(l, "roles"), t["roles"]["tous"]) + final(l))
-    return corps, a["ttl"], a["desc"], {"@context": "https://schema.org", "@graph": [ld, {"@type": "Article", "headline": plat, "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": l, "image": f"{SITE}{A}/roles/{a['image']}.webp", "mainEntityOfPage": SITE + u,
+    return corps, a["ttl"], a["desc"], {"@context": "https://schema.org", "@graph": [ld, {"@type": "Article", "headline": plat, "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": l, "image": SITE + image_article(a), "mainEntityOfPage": SITE + u,
         "author": {"@type": "Organization", "name": "T&L Studio", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "T&L Studio", "logo": SITE + "/assets/icon.png"}}]}
 
 
 def blog(l):
     t = T[l]; b = BLOG[l]
-    return (f'<section class="maquette"><div class="bloc"><h1>{e(b["h1"])}</h1><p>{e(b["intro"])}</p><div class="trois">' + "".join(f'<a href="{url(l, "article:" + c)}"><img src="{A}/roles/{a["image"]}.webp" width="720" height="720" alt=""><b>{e(a["h1"].replace("|", " "))}</b><span>{e(a["court"])}</span></a>' for c, a in ARTICLES.items() if a["l"] == l) + '</div></div></section>', f'{b["h1"]} | {t["app"]}', b["intro"])
+    return (f'<section class="maquette"><div class="bloc"><h1>{e(b["h1"])}</h1><p>{e(b["intro"])}</p><div class="trois">' + "".join(f'<a href="{url(l, "article:" + c)}"><img{" class=smileys" if a.get("table") else ""} src="{image_article(a)}" width="720" height="720" alt=""><b>{e(a["h1"].replace("|", " "))}</b><span>{e(a["court"])}</span></a>' for c, a in ARTICLES.items() if a["l"] == l) + '</div></div></section>', f'{b["h1"]} | {t["app"]}', b["intro"])
 
 
 def contenu(l, c):
