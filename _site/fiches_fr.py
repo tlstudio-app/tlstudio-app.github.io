@@ -43,7 +43,7 @@ R["werewolf"] = dict(
     alt={"loups": "Écran de l'app la nuit : Loups-Garous, ouvrez les yeux", "devorer": "Écran de l'app la nuit : les Loups-Garous désignent une personne à dévorer", "vote": "Écran de l'app le jour : 20 secondes avant le vote du village", "loups-fin": "Écran de fin de partie : les Loups-Garous ont gagné"},
     ecoute="Écoutez la meute|se réveiller", ecoute_p=["C'est la première nuit, et les Loups découvrent qui est avec eux. Mora et Nyx n'accueillent pas la meute de la même façon."],
     conseils=[("Si tu es Loup-Garou", ["Touche le selfie de ta victime sans te lever ni te pencher : ton voisin te sent bouger.",
-                                      "Prépare ton rôle pendant la nuit. Un mensonge inventé au réveil se repère.",
+                                      "Écoute bien les autres : c'est là que tu trouves tes arguments. Dire « je suis Villageois » ou « ce n'est pas moi » n'a aucune valeur.",
                                       "Vote parfois contre un autre Loup quand il est déjà perdu. Ça t'innocente pour la suite.",
                                       "Méfie-toi du joueur trop calme : c'est peut-être la Voyante, et elle t'a peut-être déjà vu."]),
               ("Si tu veux les démasquer", ["Demande à chacun ce qu'il pense d'un joueur précis. Les réponses vagues sont les plus intéressantes.",
