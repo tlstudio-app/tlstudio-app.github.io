@@ -69,7 +69,7 @@ T["fr"] = dict(
     qr=("Flashe pour télécharger l'app", "QR code pour télécharger l'app Loup Garou : Night Claw"),
     filtre=("Filtrer par camp", "Tous", "Loups", "Villageois"),
     camp=dict(villagers="Camp du village", werewolves="Camp des Loups-Garous", white_wolf="Joue en solitaire"),
-    bientot="Page en préparation", retour_accueil="Retour à l'accueil",
+    bientot="Page en préparation", retour_accueil="Retour à l'accueil", lire_aussi="À lire aussi",
     pages=dict(
         regles=("Règles du Loup-Garou : le déroulé d'une partie", "Voici ce que cette page expliquera.", ["Le but du jeu, en trois phrases", "Combien de Loups selon le nombre de joueurs, de 5 à 24", "La nuit, rôle par rôle, dans l'ordre", "Le jour : les morts, le débat, le vote, le Chef de Village", "Qui gagne, et le cas des Amoureux", "Jouer avec le narrateur audio"]),
         roles=("Tous les rôles du Loup-Garou", "Les 18 rôles de Loup Garou : Night Claw : ce que fait chaque carte, en une phrase ou deux.", []),

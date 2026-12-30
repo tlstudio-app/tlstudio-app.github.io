@@ -6,6 +6,7 @@ ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI);
 from PIL import Image
 from textes import T, APP_STORE, PLAY
 from contenus import ARTICLES, BLOG, FICHES
+from articles_fr import ARTICLES_FR, REGLES; ARTICLES.update(ARTICLES_FR)
 from fiches_fr import FICHES_FR
 FICHES.update(FICHES_FR)
 ROLES = json.load(open(f"{ICI}/roles.json")); SELECTION = json.load(open(f"{ICI}/selection.json")); SITE = "https://tlstudio.app"; LANGUES = ("fr", "en", "es")
@@ -310,7 +311,7 @@ def fil(l, *etapes):
 def table(l, roles):
     """Une composition en cartes, avec le nombre d'exemplaires."""
     r = {x["id"]: x for x in ROLES}
-    return '<ul class="table">' + "".join(f'<li>{vignette(r[i], l, "(max-width:760px) 30vw, 170px")}{f"<em>×{n}</em>" if n > 1 else ""}</li>' for i, n in roles) + "</ul>"
+    return f'<ul class="table t{len(roles)}">' + "".join(f'<li>{vignette(r[i], l, "(max-width:760px) 30vw, 170px")}{f"<em>×{n}</em>" if n > 1 else ""}</li>' for i, n in roles) + "</ul>"
 
 
 def questions(liste): return '<div class="questions">' + "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(x)}</p></details>' for i, (q, x) in enumerate(liste)) + "</div>"
@@ -339,17 +340,48 @@ def fiche(l, r):
 def image_article(a): return f"{A}/img/{a['image']}.webp" if a.get("table") else f"{A}/roles/{a['image']}.webp"   # "table" : des smileys autour de la table (couverture.py), et leur description
 
 
+def tableau(tete, lignes): return '<div class="tableau"><table><thead><tr>' + "".join(f'<th scope="col">{e(x)}</th>' for x in tete) + "</tr></thead><tbody>" + "".join(f'<tr><th scope="row">{e(x[0])}</th>' + "".join(f"<td>{e(y)}</td>" for y in x[1:]) + "</tr>" for x in lignes) + "</tbody></table></div>"
+
+
+def ordre(l, liste):
+    """L'ordre de la nuit : chaque rôle avec son dessin, quand on l'appelle et ce qu'il fait."""
+    r = {x["id"]: x for x in ROLES}
+    return '<ol class="ordre">' + "".join(f'<li><a href="{url(l, "role:" + i)}"><img src="{A}/roles/{i}-360.webp" width="360" height="360" alt="" loading="lazy"><b>{e(nom(r[i], l))}</b></a><span class="quand">{e(q)}</span><p>{e(x)}</p></li>' for i, q, x in liste) + "</ol>"
+
+
+def photo(k, legende, cls=""):
+    w, h_ = Image.open(f"{RACINE}{A}/img/{k}.webp").size; return f'<figure class="photo {cls}"><img src="{A}/img/{k}.webp" width="{w}" height="{h_}" alt="{e(legende)}" loading="lazy"><figcaption>{e(legende)}</figcaption></figure>'
+
+
+def lire(l, cles):
+    """« À lire aussi » : liens vers d'autres articles et vers les règles."""
+    return f'<aside class="a-lire"><b>{e(T[l]["lire_aussi"])}</b><ul>' + "".join(f'<li><a href="{url(l, k if k == "regles" else "article:" + k)}">{e((REGLES if k == "regles" else ARTICLES[k])["h1"].replace("|", " "))}</a></li>' for k in cles) + "</ul></aside>"
+
+
 def article(cle):
-    a = ARTICLES[cle]; l = a["l"]; t = T[l]; plat = a["h1"].replace("|", " "); u = url(l, "article:" + cle); nav, ld = fil(l, (t["menu"]["blog"], url(l, "blog")), (plat, u)); h = ""
-    for k, v in a["corps"]:
+    """Un article du blog, ou la page des règles (cle = "regles")."""
+    regles = cle == "regles"; a = REGLES if regles else ARTICLES[cle]; l = a["l"]; t = T[l]; plat = a["h1"].replace("|", " "); u = url(l, cle if regles else "article:" + cle); h = ""
+    nav, ld = fil(l, (t["menu"]["regles"], u)) if regles else fil(l, (t["menu"]["blog"], url(l, "blog")), (plat, u))
+    for bloc in a["corps"]:
+        k, v = bloc[0], bloc[1]
         if k == "h2": h += h2(v)
         elif k == "p": h += f"<p>{e(v)}</p>"
         elif k == "roles": h += table(l, v)
+        elif k == "compo":   # une composition proposée : équilibrée selon la jauge de l'app, et au bon nombre de joueurs
+            score = sum(POIDS[i] * n for i, n in bloc[2]); assert abs(score) <= 3 and sum(n for _, n in bloc[2]) == v, (cle, bloc, score); h += table(l, bloc[2])
         elif k == "faq": h += questions(v)
         elif k == "liste": h += '<ol class="astuces">' + "".join(f"<li><b>{e(x)}</b> {e(y)}</li>" for x, y in v) + "</ol>"
+        elif k == "tableau": h += tableau(v, bloc[2])
+        elif k == "ordre": h += ordre(l, v)
+        elif k == "pas": h += '<ol class="pas">' + "".join(f'<li>{ecran(i, l, alt=bloc[2][i])}<div class="dire"><b>{e(x)}</b><p>{e(y)}</p></div></li>' for i, x, y in v) + "</ol>"
+        elif k == "image": h += photo(v, bloc[2])
+        elif k == "images": h += '<div class="photos">' + "".join(photo(*x) for x in v) + "</div>"
+        elif k == "bouton": h += f'<p><a class="bouton" href="{v}">{e(bloc[2])}</a></p>'
+        elif k == "lire": h += lire(l, v)
         elif k == "tours": h += '<ol class="tours">' + "".join(f'<li><b>{e(x)}</b><span class="jetons" role="img" aria-label="{e(t["restent"].format(n=n))}">{"<i class=loup></i>" + "<i></i>" * (n - 1) + "<i class=mort></i>" * (5 - n)}</span><span>{e(y)}</span></li>' for x, n, y in v) + "</ol>"
+        else: raise ValueError(k)
     jour = datetime.date.fromisoformat(a["date"]); lisible = f"{jour.day} {t['mois'][jour.month - 1]} {jour.year}"
-    corps = (f'<section class="affiche-article{" tablee-smileys" if a.get("table") else ""}"><img class="decor" src="{image_article(a)}" width="{1200 if a.get("table") else 720}" height="{1200 if a.get("table") else 720}" alt="{e(a.get("table", ""))}" fetchpriority="high"><div class="bloc">{nav}<h1>{titre(a["h1"])}</h1><p class="chapo">{e(a["chapo"])}</p><p class="date"><time datetime="{a["date"]}">{lisible}</time></p></div></section>'
+    corps = (f'<section class="affiche-article{" tablee-smileys" if a.get("table") else ""}"><img class="decor" src="{image_article(a)}" width="{1200 if a.get("table") else 720}" height="{1200 if a.get("table") else 720}" alt="{e(a.get("table", ""))}" fetchpriority="high"><div class="bloc">{nav}<h1 style="--n:{len(a["h1"].split("|")[-1])}">{titre(a["h1"])}</h1><p class="chapo">{e(a["chapo"])}</p>' + ("" if regles else f'<p class="date"><time datetime="{a["date"]}">{lisible}</time></p>') + '</div></section>'
              f'<article class="papier">{onde(0)}<div class="bloc">{h}</div></article>' + voisins(l, a["voisins"], url(l, "roles"), t["roles"]["tous"]) + final(l))
     return corps, a["ttl"], a["desc"], {"@context": "https://schema.org", "@graph": [ld, {"@type": "Article", "headline": plat, "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": l, "image": SITE + image_article(a), "mainEntityOfPage": SITE + u,
         "author": {"@type": "Organization", "name": "T&L Studio", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "T&L Studio", "logo": SITE + "/assets/icon.png"}}]}
@@ -363,6 +395,7 @@ def blog(l):
 def contenu(l, c):
     if c == "accueil": s = T[l]["seo"]; return accueil(l), s["titre"], s["desc"], donnees(l)
     if c.startswith("article:"): return article(c[8:])
+    if c == "regles" and l == "fr": return article(c)
     if c == "blog" and l in BLOG: return blog(l)
     if c.startswith("role:") and (l, c[5:]) in FICHES: return fiche(l, next(r for r in ROLES if r["id"] == c[5:]))
     return maquette(l, c)

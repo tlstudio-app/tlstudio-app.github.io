@@ -58,6 +58,7 @@ ARTICLES = {"cinq": dict(l="fr", slug="loup-garou-a-5-joueurs", date="2026-12-29
         ("faq", [("Peut-on jouer à 4 ?", "Pas dans l'app : une partie commence à 5 joueurs, et va jusqu'à 24."),
                  ("Et si on est 6 ?", "À partir de 6 joueurs, l'app passe à deux Loups-Garous. C'est une partie très différente : ils peuvent se défendre l'un l'autre."),
                  ("Faut-il des cartes ou une connexion ?", "Ni l'un ni l'autre. Un seul téléphone suffit, même sans réseau.")]),
+        ("lire", ["compos", "regles", "sans-mj"]),
     ],
     voisins=("Les rôles|de cet article", ["werewolf", "seer", "witch", "rabid_wolf"]))}
 BLOG = {"fr": dict(h1="Le blog", intro="Des compositions prêtes à jouer, des conseils pour chaque rôle et des histoires de vraies parties.", lire="Lire l'article")}
