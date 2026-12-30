@@ -53,18 +53,54 @@ d.crop((0, 0, 2000, 1050)).resize((1200, 630), Image.LANCZOS).save(f"{OUT}/img/p
 # QR code des ordinateurs : notre lien /nightclaw/, qui envoie vers le store du téléphone (`pip install segno`)
 import segno
 segno.make("https://tlstudio.app/nightclaw/?utm_source=site&utm_medium=qr", error="m", micro=False).save(f"{OUT}/img/qr-app.svg", border=0, dark="#1c2d37", light=None, xmldecl=False, svgclass=None, lineclass=None, omitsize=True)
-for r in ("white_rabbit",):   # grand dessin carré de Lolly (Drive), pour l'entête de la fiche
+for r in (x["id"] for x in json.load(open(f"{ICI}/roles.json"))):   # dessin carré de Lolly pour l'entête de la fiche : le grand du Drive s'il est là, sinon celui de l'app (1536 px)
     g = f"{DRIVE}/roles/grand/{r}.png"
-    if os.path.exists(g):
+    if not os.path.exists(g): g = f"{APP}/assets/roles/{r}.webp"
+    if r != "white_rabbit" or "grand/" in g:
         for w in (900, 1600): ecrire(ouvrir(g).convert("RGB"), f"roles/{r}-grand-{w}", w, 80)
 ECRANS = {"sorciere": "witch_guerir-sam", "joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
               "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin", "morts": "necromancer_temps-restant-20s"}
-ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunter_tirer-lolly", "lapin-fin": "fin_chasseur-gagne"}   # pages encore en français seulement
-VOIX_FR = {"lapin": "night_white_rabbit_intro_first"}
+ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunter_tirer-lolly", "lapin-fin": "fin_chasseur-gagne",
+             "villageois-mort": "prankster_elf_partie_j1_mort-paul", "villageois-vote": "prankster_elf_partie_j1_vote", "villageois-bucher": "prankster_elf_partie_j1_david-loup", "loups-fin": "fin_loups-gagnent",
+             "loups-ferment": "werewolf_fermez-les-yeux", "jour-leve": "jour-se-leve_reveillez-vous", "personne-mort": "jour_pas-de-mort", "voyante-ouvre": "seer_ouvre-les-yeux",
+             "voyante-grille": "seer_grille-paul-selectionne", "voyante-loup": "seer_paul-est-loup-garou", "sorciere-ouvre": "witch_ouvre-les-yeux", "sorciere-sam": "witch_guerir-sam",
+             "sorciere-poison": "witch_empoisonner", "sorciere-paul": "witch_grille-paul-selectionne", "chasseur-carte": "hunter_carte", "chasseur-mort": "jour_1-mort_chasseur",
+             "chasseur-tir": "hunter_tirer-paul", "chasseur-balle": "hunter_1-mort-par-balle", "cupidon-ouvre": "cupid_ouvre-les-yeux", "cupidon-reveil": "cupid_amoureux-reveillez-vous",
+             "cupidon-david": "cupid_les-amoureux_david-voit-lolly", "cupidon-fin": "fin_amoureux-gagnent", "voleur-carte": "thief-voyante_carte", "voleur-ouvre": "thief-voyante_ouvre-les-yeux",
+             "voleur-choix": "thief-voyante_choix", "voleur-loup": "thief-voyante_devenu-loup", "protecteur-ouvre": "protector_ouvre-les-yeux", "protecteur-grille": "protector_grille",
+             "protecteur-ferme": "protector_ferme-les-yeux", "enrage-ouvre": "rabid_wolf_ouvre-les-yeux", "enrage-david": "rabid_wolf_infecter_david", "enrage-reveil": "rabid_wolf_infectes-reveillez-vous",
+             "enrage-infecte": "rabid_wolf_infecte_david", "chaperon-chasseur": "red_riding_hood_chasseur-ajoute", "inquisiteur-ouvre": "inquisitor_ouvre-les-yeux", "inquisiteur-etan": "inquisitor_designe_etan",
+             "inquisiteur-cachot": "inquisitor_mise-au-cachot_etan", "inquisiteur-ame": "inquisitor_ame-sombre_etan", "blanc-ouvre": "white_wolf_ouvre-les-yeux", "blanc-etan": "white_wolf_devorer-etan",
+             "blanc-morts": "jour_2-morts_loup-blanc", "necro-ouvre": "necromancer_ouvrez-les-yeux", "necro-5": "necromancer_temps-restant-5s", "necro-ferme": "necromancer_fermez-les-yeux",
+             "bouffon-vote": "vote_villageois_bucher_momo", "bouffon-bucher": "vote_mise-au-bucher_momo", "bouffon-fin": "fin_bouffon-gagne", "ancien-vote": "vote_villageois_bucher_etan-ancien",
+             "ancien-bucher": "vote_mise-au-bucher_etan-ancien", "ancien-pouvoirs": "elder_pouvoirs-perdus_compris", "lutin-depose": "prankster_elf_deposer_etan-choisi", "lutin-exploser": "prankster_elf_nuit3_exploser",
+             "lutin-boum": "prankster_elf_explosion_b", "lutin-morts": "prankster_elf_partie_j3_morts"}   # pages encore en français seulement
+VOIX_FR = {"lapin": "night_white_rabbit_intro_first",
+             "villager": "day_vote", "werewolf": "night_werewolf_intro_first", "seer": "night_seer_intro", "witch": "night_witch_intro",
+             "hunter": "day_hunter_action", "cupid": "night_cupid_intro", "little_girl": "night_littlegirl_intro", "thief": "night_thief_intro",
+             "protector": "night_protector_intro_first", "rabid_wolf": "night_rabid_wolf_intro", "inquisitor": "night_inquisitor_intro_monitor", "white_wolf": "night_white_wolf_intro_first",
+             "necromancer": "night_necromancer_intro_first", "elder": "day_elder_powers_lost", "prankster_elf": "night_prankster_elf_intro_first"}
 
 PAR_LANGUE = {("fr", "carte"): "cursed_jester_carte"}   # Lolly, 29 déc. 2026 ; le Bouffon Maudit n'a pas encore de capture EN ni ES
 
 SOUS_TITRES = json.load(open(f"{ICI}/sous_titres.json"))   # par phrase : [seconde, mot], relevés par reconnaissance vocale sur les prises de l'app
+
+
+def voix(d, n):
+    """Une prise de l'app, ses barres et ses sous-titres. L'app n'a pas mesuré toutes ses prises (day_vote…) : son propre outil le fait alors sur la copie."""
+    mp3 = f"{OUT}/voix/{n}.mp3"; b = d + ".envelope.json"; shutil.copy(d + ".mp3", mp3)
+    if not os.path.exists(b): b = mp3[:-4] + ".envelope.json"; subprocess.run(["node", f"{APP}/scripts/generate-voice-envelope.mjs", mp3], check=True, stdout=subprocess.DEVNULL)
+    barres = json.load(open(b))
+    if b.startswith(OUT): os.remove(b)
+    json.dump({**barres, "phrases": SOUS_TITRES[n]}, open(f"{OUT}/voix/{n}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+
+
+CADRE = 34   # épaisseur du cadre gris des captures de 1712 px
+
+
+def capture(p):
+    """Une capture, sans le cadre gris de téléphone que portent les anciennes (1712 px de large) : le site dessine déjà le sien."""
+    i = ouvrir(p).convert("RGB"); return i.crop((CADRE, CADRE, i.width - CADRE, i.height - CADRE)) if i.width == 1712 else i
 
 
 def selfies():
@@ -79,7 +115,7 @@ def selfies():
 def langue(l):
     ecrire(ouvrir(f"{ICI}/sources/devorer-{l}.webp").convert("RGB"), f"ecrans/devorer-{l}", 560, 82)   # captures données par Lolly (30 déc. 2026)
     for k, n in {**ECRANS, **(ECRANS_FR if l == "fr" else {})}.items():
-        if (l, k) != ("fr", "sorciere"): ecrire(ouvrir(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
+        if (l, k) != ("fr", "sorciere"): ecrire(capture(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png"), f"ecrans/{k}-{l}", 560, 80)
     if l == "fr": ecrire(ouvrir(f"{ICI}/sources/sorciere-fr.webp").convert("RGB"), "ecrans/sorciere-fr", 560, 82)   # donnée par Lolly (30 déc. 2026)
     for b in ("app_store", "google_play"):
         i = ouvrir(f"{DRIVE}/ui/{l}/badge_{b}.png"); i = i.convert("RGBA"); i = i.crop(i.getchannel("A").point(lambda x: 255 * (x > 40)).getbbox())
@@ -87,7 +123,7 @@ def langue(l):
     for v in ("mora", "nyx"):
         for suite, prise in (("", "night_village_sleep"), *((f"-{k}", p) for k, p in (VOIX_FR if l == "fr" else {}).items())):
             d = f"{APP}/assets/audio/game-master/{v}/{l}/{prise}"; n = f"{v}{suite}-{l}"
-            shutil.copy(d + ".mp3", f"{OUT}/voix/{n}.mp3"); json.dump({**json.load(open(d + ".envelope.json")), "phrases": SOUS_TITRES[n]}, open(f"{OUT}/voix/{n}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+            voix(d, n)
 
 
 with ProcessPoolExecutor() as ex: list(ex.map(langue, ("fr", "en", "es")))

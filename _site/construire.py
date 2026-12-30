@@ -6,6 +6,8 @@ ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI);
 from PIL import Image
 from textes import T, APP_STORE, PLAY
 from contenus import ARTICLES, BLOG, FICHES
+from fiches_fr import FICHES_FR
+FICHES.update(FICHES_FR)
 ROLES = json.load(open(f"{ICI}/roles.json")); SELECTION = json.load(open(f"{ICI}/selection.json")); SITE = "https://tlstudio.app"; LANGUES = ("fr", "en", "es")
 
 
@@ -321,14 +323,15 @@ def final(l):
 
 def fiche(l, r):
     t = T[l]; f = FICHES[(l, r["id"])]; nav, ld = fil(l, (t["menu"]["roles"], url(l, "roles")), (nom(r, l), url(l, "role:" + r["id"]))); g = f"{A}/roles/{r['id']}-grand"
+    score = sum(POIDS[k] * n for k, n in f["compo"]["roles"]); assert abs(score) <= 3 and str(sum(n for _, n in f["compo"]["roles"])) in f["compo"]["titre"], (r["id"], score)   # la jauge de l'app la donne équilibrée, et le titre dit le bon nombre de joueurs
     pas = "".join(f'<li>{ecran(k, l, alt=f["alt"][k])}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(f["pas"], 1))
-    corps = (f'<section class="affiche-role"><img class="decor" src="{g}-1600.webp" srcset="{g}-900.webp 900w, {g}-1600.webp 1600w" sizes="(max-width:760px) 100vw, 62vw" width="1600" height="1600" alt="{e(nom(r, l))}" fetchpriority="high"><div class="bloc">{nav}<h1>{e(nom(r, l))}</h1>'
+    corps = (f'<section class="affiche-role"><img class="decor" src="{g}-1600.webp" srcset="{g}-900.webp 900w, {g}-1600.webp 1600w" sizes="(max-width:760px) 100vw, 62vw" width="1600" height="1600" alt="{e(nom(r, l))}" fetchpriority="high"><div class="bloc">{nav}<h1 style="--n:{max(map(len, nom(r, l).replace("-", " ").split()))}">{e(nom(r, l))}</h1>'
              f'<p class="etiquettes"><span>{camp(r)}{e(t["camp"][r["camp"]])}</span>' + (f'<span class="est-alpha">{e(t["role_alpha"])}</span>' if r["alpha"] else "") + f'</p><p class="chapo">{e(f["intro"])}</p></div></section>'
              f'<section class="pouvoir"><div class="bloc">{glisse(h2(f["pouvoir"]), pas, l)}</div></section>'
              f'<section class="narrateur"><div class="bloc"><div>{h2(f["ecoute"])}{paras(f["ecoute_p"])}</div><div><div class="duo">{voix(l, "mora", f["voix"])}{voix(l, "nyx", f["voix"])}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>'
              f'<section class="conseils">{onde(1)}<div class="bloc">' + "".join(f'<div><h2>{e(a)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in b)}</ul></div>' for a, b in f["conseils"]) + '</div></section>'
              f'<section class="tablee"><div class="bloc">{h2(f["compo"]["titre"])}{paras(f["compo"]["p"])}{table(l, f["compo"]["roles"])}</div></section>'
-             f'<section class="idee"><div class="bloc">{h2(f["idee"]["titre"])}{paras(f["idee"]["p"])}<p><a class="bouton" href="mailto:contact@tlstudio.app">{e(t["proposer"])}</a></p></div></section>'
+             + (f'<section class="idee"><div class="bloc">{h2(f["idee"]["titre"])}{paras(f["idee"]["p"])}<p><a class="bouton" href="mailto:contact@tlstudio.app">{e(t["proposer"])}</a></p></div></section>' if "idee" in f else "") +
              f'<section class="faq"><div class="bloc"><h2>{e(t["questions"])}</h2>{questions(f["faq"])}</div></section>' + voisins(l, f["voisins"], url(l, "roles"), t["roles"]["tous"]) + final(l))
     return corps, f["ttl"], f["desc"], {"@context": "https://schema.org", "@graph": [ld]}
 
@@ -339,7 +342,6 @@ def article(cle):
         if k == "h2": h += h2(v)
         elif k == "p": h += f"<p>{e(v)}</p>"
         elif k == "roles": h += table(l, v)
-        elif k == "jauge": h += panneau(l, 5, 1)
         elif k == "faq": h += questions(v)
         elif k == "liste": h += '<ol class="astuces">' + "".join(f"<li><b>{e(x)}</b> {e(y)}</li>" for x, y in v) + "</ol>"
         elif k == "tours": h += '<ol class="tours">' + "".join(f'<li><b>{e(x)}</b><span class="jetons" role="img" aria-label="{e(t["restent"].format(n=n))}">{"<i class=loup></i>" + "<i></i>" * (n - 1) + "<i class=mort></i>" * (5 - n)}</span><span>{e(y)}</span></li>' for x, n, y in v) + "</ol>"

@@ -41,5 +41,165 @@
   [[2.36, "Le"], [2.48, "Chasseur"], [2.86, "te"], [3.04, "cherche,"], [3.7, "mais"], [3.82, "tu"], [3.96, "peux"], [4.12, "déclencher"], [4.58, "le"], [4.7, "chaos."]],
   [[5.46, "Demain,"], [6.02, "le"], [6.14, "village"], [6.52, "devra"], [6.78, "voter"], [7.06, "en"], [7.22, "vitesse,"], [7.88, "et"], [8.04, "toi,"], [8.5, "tu"], [8.66, "seras"], [9.08, "intouchable."]],
   [[10.16, "Tu"], [10.26, "le"], [10.34, "déclenches ?"]]
+ ],
+ "mora-villager-fr": [
+  [[0.22, "Villageois,"], [0.96, "c'est"], [1.18, "à"], [1.28, "vous."]],
+  [[2.04, "Les"], [2.22, "Loups"], [2.56, "sont"], [2.82, "parmi"], [3.18, "vous."]],
+  [[3.9, "Qui"], [4.14, "doit"], [4.4, "mourir ?"]],
+  [[5.52, "Désignez"], [5.94, "le"], [6.04, "coupable."]]
+ ],
+ "mora-werewolf-fr": [
+  [[0.14, "Loups-Garous,"], [1.32, "ouvrez"], [1.66, "les"], [1.88, "yeux."]],
+  [[2.92, "Surprise !"]],
+  [[4.6, "Vous"], [4.76, "êtes"], [4.9, "les"], [5.06, "méchants"], [5.44, "de"], [5.5, "l'histoire."]],
+  [[6.68, "Reconnaissez"], [7.18, "vos"], [7.36, "frères"], [7.64, "aux"], [7.78, "griffes"], [8.08, "meurtrières"], [9.1, "et"], [9.22, "choisissez"], [9.72, "votre"], [10.0, "victime."]]
+ ],
+ "mora-seer-fr": [
+  [[0.12, "Voyante,"], [1.38, "ouvre"], [1.7, "les"], [1.92, "yeux."]],
+  [[2.88, "Hm,"], [3.44, "curieuse"], [4.0, "comme"], [4.2, "toujours,"], [4.64, "hein ?"]],
+  [[5.82, "Choisis"], [6.18, "qui"], [6.34, "tu"], [6.48, "veux"], [6.66, "sonder"], [7.02, "cette"], [7.24, "nuit."]]
+ ],
+ "mora-witch-fr": [
+  [[0.16, "Sorcière,"], [1.3, "réveille-toi."]],
+  [[3.0, "Les"], [3.18, "Loups"], [3.42, "ont"], [3.58, "choisi"], [3.92, "leur"], [4.1, "victime."]],
+  [[5.68, "Veux-tu"], [6.0, "utiliser"], [6.46, "ta"], [6.6, "potion"], [7.0, "pour"], [7.12, "la"], [7.24, "guérir ?"]]
+ ],
+ "mora-hunter-fr": [
+  [[0.16, "Chasseur,"], [0.98, "qui"], [1.12, "emporteras-tu"], [1.86, "avec"], [2.1, "toi ?"]]
+ ],
+ "mora-cupid-fr": [
+  [[0.12, "Cupidon,"], [1.34, "ouvre"], [1.74, "les"], [1.98, "yeux."]],
+  [[3.54, "Ton"], [3.76, "arc"], [3.96, "est"], [4.12, "prêt,"], [4.72, "tes"], [4.88, "flèches"], [5.22, "aussi."]],
+  [[6.3, "Choisis"], [6.72, "les"], [6.86, "deux"], [7.14, "âmes"], [7.36, "que"], [7.5, "l'amour"], [7.88, "enchaînera,"], [9.08, "pour"], [9.2, "le"], [9.32, "meilleur"], [10.1, "ou"], [10.26, "pour"], [10.4, "le"], [10.56, "pire."]]
+ ],
+ "mora-little_girl-fr": [
+  [[0.1, "Petite"], [0.6, "Fille,"], [1.26, "petite"], [1.68, "curieuse."]],
+  [[3.36, "Les"], [3.52, "Loups"], [3.76, "se"], [3.9, "réunissent."]],
+  [[5.0, "Tu"], [5.14, "peux"], [5.28, "les"], [5.46, "espionner,"], [6.96, "mais"], [7.18, "gare"], [7.42, "à"], [7.54, "toi"], [7.92, "si"], [8.06, "tu"], [8.18, "es"], [8.28, "repérée."]]
+ ],
+ "mora-thief-fr": [
+  [[0.16, "Voleur,"], [1.0, "ouvre"], [1.34, "les"], [1.56, "yeux."]],
+  [[2.76, "Deux"], [2.94, "rôles"], [3.2, "t'attendent,"], [4.16, "bien"], [4.4, "gentiment,"], [5.32, "sans"], [5.5, "se"], [5.62, "douter"], [6.0, "de"], [6.14, "ce"], [6.28, "qui"], [6.4, "va"], [6.5, "leur"], [6.7, "arriver."]],
+  [[8.34, "Choisis"], [8.72, "celui"], [8.98, "qui"], [9.12, "te"], [9.28, "tente"], [9.52, "le"], [9.66, "plus"], [10.52, "ou"], [10.8, "le"], [10.96, "moins"], [11.2, "risqué,"], [11.88, "si"], [12.02, "tu"], [12.16, "connais"], [12.4, "la"], [12.52, "sagesse."]],
+  [[14.3, "Mais"], [14.54, "j'en"], [14.78, "doute."]]
+ ],
+ "mora-protector-fr": [
+  [[0.12, "Protecteur,"], [1.38, "ouvre"], [1.74, "les"], [1.96, "yeux."]],
+  [[3.38, "Les"], [3.62, "Loups"], [4.14, "rôdent."]],
+  [[5.8, "Désigne"], [6.28, "l'âme"], [6.68, "que"], [6.84, "tu"], [7.04, "sauves"], [7.38, "ce"], [7.56, "soir."]],
+  [[8.92, "Une"], [9.16, "seule."]],
+  [[10.52, "Tu"], [10.64, "n'es"], [10.82, "pas"], [11.02, "Dieu."]]
+ ],
+ "mora-rabid_wolf-fr": [
+  [[0.28, "Loup"], [0.62, "Enragé,"], [1.68, "ouvre"], [2.08, "les"], [2.3, "yeux."]],
+  [[3.9, "La"], [4.12, "proie"], [4.44, "de"], [4.58, "tes"], [4.78, "frères"], [5.18, "t'attend."]],
+  [[6.6, "Veux-tu"], [6.92, "l'infecter ?"]]
+ ],
+ "mora-inquisitor-fr": [
+  [[0.14, "Inquisiteur,"], [1.16, "ouvre"], [1.5, "les"], [1.7, "yeux."]],
+  [[2.6, "Tu"], [2.74, "vois"], [2.86, "le"], [2.94, "mal"], [3.14, "partout,"], [3.54, "hein ?"]],
+  [[4.68, "Désigne"], [5.18, "l'âme"], [5.58, "que"], [5.72, "tu"], [5.86, "surveilleras"], [6.48, "jusqu'au"], [6.82, "prochain"], [7.22, "vote."]]
+ ],
+ "mora-white_wolf-fr": [
+  [[0.1, "Loup"], [0.26, "Blanc,"], [0.88, "ouvre"], [1.14, "les"], [1.34, "yeux."]],
+  [[2.18, "Tu"], [2.3, "es"], [2.38, "le"], [2.7, "pire"], [3.04, "traître"], [3.44, "de"], [3.56, "ce"], [3.7, "village."]],
+  [[5.44, "Et"], [5.56, "c'est"], [5.74, "un"], [5.88, "compliment."]],
+  [[8.7, "Ton"], [8.94, "coup"], [9.12, "est"], [9.34, "fatal."]],
+  [[10.44, "Même"], [10.7, "protégé,"], [11.74, "personne"], [12.28, "n'y"], [12.48, "survit."]],
+  [[14.0, "Choisis"], [14.6, "qui"], [14.78, "ne"], [14.9, "verra"], [15.18, "pas"], [15.3, "le"], [15.46, "jour."]]
+ ],
+ "mora-necromancer-fr": [
+  [[0.12, "Nécromancienne,"], [1.86, "ouvre"], [2.22, "les"], [2.46, "yeux."]],
+  [[3.66, "Les"], [3.82, "morts,"], [4.3, "c'est"], [4.52, "à"], [4.64, "vous."]],
+  [[5.26, "Réveillez-vous."]],
+  [[7.16, "Oui,"], [8.0, "même"], [8.24, "morts,"], [8.62, "vous"], [8.78, "avez"], [8.96, "encore"], [9.28, "un"], [9.4, "rôle"], [9.6, "à"], [9.7, "jouer."]],
+  [[10.66, "Vingt"], [10.86, "secondes"], [11.78, "pour"], [11.94, "transmettre"], [12.44, "vos"], [12.62, "informations"], [13.28, "sans"], [13.44, "dire"], [13.6, "un"], [13.72, "mot."]]
+ ],
+ "mora-elder-fr": [
+  [[0.1, "L'Ancien"], [0.56, "est"], [0.68, "tombé"], [1.02, "sous"], [1.14, "les"], [1.28, "coups"], [1.44, "du"], [1.56, "village."]],
+  [[2.56, "Désespérés,"], [3.74, "les"], [3.86, "Villageois"], [4.34, "perdent"], [4.72, "tous"], [4.88, "leurs"], [5.1, "pouvoirs."]]
+ ],
+ "mora-prankster_elf-fr": [
+  [[0.12, "Lutin"], [0.52, "Farceur,"], [1.28, "ouvre"], [1.58, "les"], [1.76, "yeux."]],
+  [[2.74, "Tes"], [2.92, "cadeaux"], [3.26, "sont"], [3.5, "bien"], [3.74, "emballés"], [4.52, "et"], [4.78, "bourrés"], [5.1, "de"], [5.3, "poudre."]],
+  [[7.66, "Chaque"], [7.94, "nuit,"], [8.48, "fais"], [8.6, "une"], [8.72, "surprise"], [9.06, "à"], [9.12, "qui"], [9.28, "tu"], [9.42, "veux."]],
+  [[10.32, "Le"], [10.48, "jour"], [10.66, "venu,"], [11.34, "fais-les"], [11.6, "tous"], [11.84, "sauter,"], [12.84, "mais"], [13.08, "une"], [13.28, "seule"], [13.52, "fois."]]
+ ],
+ "nyx-villager-fr": [
+  [[0.66, "Villageois,"], [1.64, "à"], [1.8, "vous."]],
+  [[2.56, "Il"], [2.72, "y"], [2.8, "a"], [2.9, "des"], [3.14, "Loups-Garous"], [3.74, "à"], [3.84, "cette"], [4.08, "table"], [4.8, "et"], [4.98, "ils"], [5.14, "vous"], [5.36, "sourient."]],
+  [[6.26, "Désignez"], [6.78, "un"], [6.9, "coupable."]]
+ ],
+ "nyx-werewolf-fr": [
+  [[0.3, "Loups-Garous,"], [1.26, "ouvrez"], [1.66, "les"], [1.9, "yeux"], [2.16, "et"], [2.36, "regardez-vous"], [3.0, "bien."]],
+  [[3.68, "Voilà"], [4.019, "votre"], [4.32, "meute."]],
+  [[5.14, "Maintenant,"], [5.84, "choisissez"], [6.48, "qui"], [6.64, "ne"], [6.78, "se"], [6.92, "réveillera"], [7.34, "pas."]]
+ ],
+ "nyx-seer-fr": [
+  [[0.3, "Voyante,"], [1.22, "ouvre"], [1.54, "les"], [1.78, "yeux"], [2.06, "et"], [2.2, "choisis"], [2.58, "un"], [2.72, "joueur."]],
+  [[3.52, "Je"], [3.68, "te"], [3.9, "montre"], [4.3, "ce"], [4.42, "qu'il"], [4.68, "cache."]]
+ ],
+ "nyx-witch-fr": [
+  [[0.24, "Sorcière,"], [1.12, "ouvre"], [1.44, "les"], [1.68, "yeux."]],
+  [[2.42, "Les"], [2.54, "Loups-Garous"], [3.0, "ont"], [3.16, "choisi"], [3.48, "leur"], [3.66, "victime."]],
+  [[4.56, "Veux-tu"], [4.84, "la"], [4.98, "sauver"], [5.3, "avec"], [5.48, "ta"], [5.62, "potion ?"]],
+  [[6.6, "Rien"], [6.86, "ne"], [7.0, "t'y"], [7.18, "oblige."]]
+ ],
+ "nyx-hunter-fr": [
+  [[0.3, "Chasseur,"], [1.26, "il"], [1.38, "te"], [1.5, "reste"], [1.86, "une"], [2.06, "balle."]],
+  [[2.7, "Qui"], [2.9, "part"], [3.1, "avec"], [3.34, "toi ?"]]
+ ],
+ "nyx-cupid-fr": [
+  [[0.08, "Cupidon,"], [0.98, "ouvre"], [1.3, "les"], [1.54, "yeux"], [1.82, "et"], [1.96, "désigne"], [2.54, "deux"], [2.74, "joueurs."]],
+  [[3.58, "Ils"], [3.84, "s'aimeront"], [4.5, "jusqu'à"], [4.9, "la"], [5.04, "mort."]],
+  [[5.84, "Et"], [6.0, "ici,"], [6.66, "ça"], [6.84, "peut"], [6.98, "aller"], [7.2, "vite."]]
+ ],
+ "nyx-little_girl-fr": [
+  [[0.1, "Petite"], [0.46, "Fille,"], [1.14, "les"], [1.26, "Loups-Garous"], [1.72, "arrivent."]],
+  [[2.52, "Tu"], [2.7, "peux"], [2.84, "entrouvrir"], [3.34, "les"], [3.54, "yeux,"], [4.3, "mais"], [4.54, "si"], [4.7, "on"], [4.84, "te"], [5.04, "voit,"], [5.6, "je"], [5.74, "ne"], [5.84, "te"], [5.98, "connais"], [6.28, "pas."]]
+ ],
+ "nyx-thief-fr": [
+  [[0.34, "Voleur,"], [1.12, "ouvre"], [1.42, "les"], [1.66, "yeux."]],
+  [[2.36, "Deux"], [2.58, "rôles"], [2.82, "t'attendent,"], [3.52, "choisis"], [3.9, "celui"], [4.16, "que"], [4.26, "tu"], [4.4, "gardes."]],
+  [[5.34, "Voler,"], [6.04, "tu"], [6.2, "sais"], [6.46, "faire."]]
+ ],
+ "nyx-protector-fr": [
+  [[0.1, "Protecteur,"], [1.16, "ouvre"], [1.5, "les"], [1.72, "yeux"], [2.02, "et"], [2.22, "désigne"], [2.66, "le"], [2.8, "joueur"], [3.1, "que"], [3.24, "tu"], [3.4, "protèges"], [3.86, "des"], [3.98, "Loups-Garous"], [4.42, "cette"], [4.62, "nuit."]],
+  [[5.28, "Un"], [5.48, "seul."]],
+  [[6.28, "Les"], [6.52, "autres"], [6.88, "compteront"], [7.28, "sur"], [7.42, "leur"], [7.62, "chance."]]
+ ],
+ "nyx-rabid_wolf-fr": [
+  [[0.2, "Loup"], [0.4, "Enragé,"], [1.2, "ouvre"], [1.5, "les"], [1.72, "yeux."]],
+  [[2.36, "Voici"], [2.74, "la"], [2.9, "proie"], [3.14, "de"], [3.24, "la"], [3.38, "meute."]],
+  [[4.0, "Tu"], [4.12, "peux"], [4.24, "l'infecter"], [4.76, "pour"], [4.9, "qu'elle"], [5.08, "devienne"], [5.4, "Loup-Garou."]],
+  [[6.24, "Tu"], [6.34, "le"], [6.46, "fais ?"]]
+ ],
+ "nyx-inquisitor-fr": [
+  [[0.18, "Inquisiteur,"], [1.36, "ouvre"], [1.7, "les"], [1.94, "yeux"], [2.26, "et"], [2.46, "désigne"], [2.9, "le"], [3.04, "joueur"], [3.38, "que"], [3.5, "tu"], [3.66, "surveilles"], [4.18, "jusqu'au"], [4.52, "prochain"], [4.86, "vote."]],
+  [[5.74, "Tout"], [5.92, "le"], [6.02, "monde"], [6.22, "est"], [6.36, "suspect,"], [7.06, "je"], [7.26, "sais."]]
+ ],
+ "nyx-white_wolf-fr": [
+  [[0.2, "Loup"], [0.46, "Blanc,"], [1.12, "ouvre"], [1.46, "les"], [1.7, "yeux."]],
+  [[2.3, "Tu"], [2.48, "joues"], [2.64, "contre"], [3.04, "tout"], [3.18, "le"], [3.3, "monde"], [3.88, "et"], [4.08, "j'aime"], [4.44, "ça."]],
+  [[5.14, "Ton"], [5.3, "coup"], [5.44, "est"], [5.66, "fatal."]],
+  [[6.34, "Aucune"], [6.74, "protection"], [7.22, "n'y"], [7.36, "résiste."]],
+  [[8.2, "Choisis"], [8.72, "qui"], [8.94, "ne"], [9.08, "verra"], [9.34, "pas"], [9.44, "le"], [9.56, "jour."]]
+ ],
+ "nyx-necromancer-fr": [
+  [[0.28, "Nécromancienne,"], [1.42, "ouvre"], [1.72, "les"], [1.92, "yeux"], [2.52, "et"], [2.64, "les"], [2.8, "morts"], [3.0, "aussi."]],
+  [[3.84, "Oui,"], [4.38, "vous"], [4.56, "servez"], [4.86, "encore"], [5.14, "à"], [5.22, "quelque"], [5.52, "chose."]],
+  [[6.46, "Vous"], [6.62, "avez"], [6.92, "20"], [7.14, "secondes"], [7.58, "pour"], [7.7, "lui"], [7.84, "transmettre"], [8.42, "ce"], [8.52, "que"], [8.64, "vous"], [8.8, "savez,"], [9.5, "sans"], [9.74, "un"], [9.88, "mot."]]
+ ],
+ "nyx-elder-fr": [
+  [[0.26, "Bravo,"], [1.22, "vous"], [1.42, "avez"], [1.7, "tué"], [2.0, "l'Ancien."]],
+  [[3.02, "Villageois,"], [3.78, "vous"], [3.96, "perdez"], [4.42, "tous"], [4.58, "vos"], [4.76, "pouvoirs."]],
+  [[6.3, "J'adore."]]
+ ],
+ "nyx-prankster_elf-fr": [
+  [[0.1, "Lutin"], [0.44, "Farceur,"], [1.22, "ouvre"], [1.52, "les"], [1.72, "yeux."]],
+  [[2.36, "Toi,"], [2.84, "tu"], [3.02, "offres"], [3.28, "des"], [3.44, "cadeaux"], [4.28, "piégés."]],
+  [[5.38, "Un"], [5.52, "par"], [5.72, "nuit,"], [6.12, "chez"], [6.42, "qui"], [6.6, "tu"], [6.8, "veux."]],
+  [[7.34, "Et"], [7.46, "le"], [7.68, "jour"], [7.9, "où"], [8.0, "l'envie"], [8.28, "te"], [8.44, "prend,"], [9.12, "boum !"]],
+  [[10.02, "Une"], [10.18, "seule"], [10.42, "fois,"], [10.9, "alors"], [11.14, "choisis"], [11.58, "bien"], [11.82, "ton"], [11.96, "moment."]]
  ]
 }
