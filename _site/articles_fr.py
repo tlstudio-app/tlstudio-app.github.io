@@ -1,4 +1,4 @@
-"""La page des règles et les articles en français (30 déc. 2026, à relire par Lolly), sur le modèle de « à 5 joueurs » (contenus.py).
+"""La page des règles et les articles en français (30 déc. 2026, validés par Lolly), sur le modèle de « à 5 joueurs » (contenus.py).
 Règles vérifiées dans l'app : configs.json (ordre de la nuit), gameStore (nombre de Loups, victoires), fr.json. Les blocs « compo » sont contrôlés à la construction : jauge équilibrée, bon nombre de joueurs.
 Histoires vraies seulement : Renaud, Manu, la partie d'Anthony avec ses collègues, celle d'Aurélie en Sorcière."""
 J = "2026-12-30"
