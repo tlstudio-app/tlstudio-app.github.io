@@ -105,7 +105,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
  .titre-fleches .fleches{display:flex}
 }
 @media(max-width:760px){
- .a .nuit{--sol:330px}.a .titre-fleches h2{font-size:min(3.2rem,calc((100vw - 2*var(--marge) - 112px)/(var(--n,11)*.67)))}.titre-fleches .fleches{gap:8px}.titre-fleches button{width:44px;height:44px;font-size:1.5rem}
+ .a .nuit{--sol:330px}.a .titre-fleches h2{font-size:min(3.2rem,calc((100vw - 2*var(--marge) - 112px)/(var(--m,var(--n,11))*.67)))}.titre-fleches .fleches{gap:8px}.titre-fleches button{width:44px;height:44px;font-size:1.5rem}
 .dire{margin-top:26px}
  .a .cycle>.nuit{padding-top:12px;padding-bottom:46px}.a .nuit .village{width:170vw;height:75vw;left:-45vw}
  .pas{gap:10px;margin-top:0;padding:26px 19vw 10px}.pas li{width:62vw;scroll-snap-align:center}.pas .ecran{width:68%}.pas li:nth-child(2) .ecran{transform:rotate(3deg)}.pas b{font-size:1.3rem}.pas p{font-size:1rem}
@@ -183,8 +183,9 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 
 @media(max-width:760px){.autour .bloc>:last-child{order:-1}.ronde{width:min(100%,420px)}}
 
-/* La lune descend à gauche des flèches sur tablette, sous les flèches sur téléphone : jamais derrière elles */
-@media(min-width:761px) and (max-width:1000px){.p-accueil .astres img{top:14px;right:calc(var(--marge) + 132px)}.cycle{--astre:calc(52vw - 248px)}:lang(en) .cycle,:lang(es) .cycle{--astre:36vw}:lang(en) .p-accueil .astres img,:lang(es) .p-accueil .astres img,.p-accueil:lang(en) .astres img,.p-accueil:lang(es) .astres img{top:220px;right:4vw}}
-@media(max-width:760px){.p-accueil .astres img{top:calc(88px + 12vw);right:3vw}.cycle{--astre:clamp(150px,44vw,240px)}}
+/* La lune descend sous le titre et les flèches sur tablette, sous les flèches sur téléphone : jamais derrière elles */
+@media(min-width:761px) and (max-width:1000px){.p-accueil .astres img{top:220px;right:4vw}.cycle{--astre:36vw}}
+@media(max-width:760px){.p-accueil .astres img{top:calc(88px + 12vw);right:3vw}.cycle{--astre:clamp(150px,44vw,240px)}:lang(fr) .p-accueil .astres img,.p-accueil:lang(fr) .astres img{top:calc(92px + 21vw)}}
+@media(min-width:761px){br.tel{display:none}}
 @media(min-width:761px){.jour .bloc>div:last-child{margin-top:calc(var(--astre)*-.5)}}
 @media(max-width:760px){:lang(es) .duo .relire svg{display:none}:lang(es) .duo .relire{font-size:.78rem;padding-inline:10px}}

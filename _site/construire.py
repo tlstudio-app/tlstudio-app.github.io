@@ -34,9 +34,9 @@ def existe(l, page): return not page.startswith("article:") or ARTICLES[page[8:]
 
 
 def titre(s):
-    """Titre : la dernière ligne passe sur le trait de surligneur."""
-    *a, z = s.split("|"); return "".join(f"{e(x)}<br>" for x in a) + (f'<span class="sur"><span>{e(z)}</span></span>' if a else e(z))
-def h2(s): return f'<h2 style="--n:{max(map(len, s.split("|")))}">{titre(s)}</h2>'
+    """Titre : la dernière ligne passe sur le trait de surligneur. « ~ » : à la ligne sur téléphone seulement."""
+    *a, z = s.split("|"); return "".join(f"{e(x)}<br>" for x in a).replace("~", ' <br class="tel">') + (f'<span class="sur"><span>{e(z)}</span></span>' if a else e(z))
+def h2(s): return f'<h2 style="--n:{max(map(len, s.split("|")))}{";--m:" + str(max(map(len, s.replace("~", "|").split("|")))) if "~" in s else ""}">{titre(s)}</h2>'
 def paras(ps): return "".join(f"<p>{e(p)}</p>" for p in ps)
 def nom(r, l): return r[l]["nom"][0].upper() + r[l]["nom"][1:]
 
