@@ -42,7 +42,7 @@ R["werewolf"] = dict(
          ("loups-fin", "La meute gagne", "Quand il ne reste que des Loups-Garous, la partie est à eux.")],
     alt={"loups": "Écran de l'app la nuit : Loups-Garous, ouvrez les yeux", "devorer": "Écran de l'app la nuit : les Loups-Garous désignent une personne à dévorer", "vote": "Écran de l'app le jour : 20 secondes avant le vote du village", "loups-fin": "Écran de fin de partie : les Loups-Garous ont gagné"},
     ecoute="Écoutez la meute|se réveiller", ecoute_p=["C'est la première nuit, et les Loups découvrent qui est avec eux. Mora et Nyx n'accueillent pas la meute de la même façon."],
-    conseils=[("Si tu es Loup-Garou", ["Désigne ta victime avec les yeux, pas avec le bras : ton voisin entend ta manche bouger.",
+    conseils=[("Si tu es Loup-Garou", ["Touche le selfie de ta victime sans te lever ni te pencher : ton voisin te sent bouger.",
                                       "Prépare ton rôle pendant la nuit. Un mensonge inventé au réveil se repère.",
                                       "Vote parfois contre un autre Loup quand il est déjà perdu. Ça t'innocente pour la suite.",
                                       "Méfie-toi du joueur trop calme : c'est peut-être la Voyante, et elle t'a peut-être déjà vu."]),
@@ -53,7 +53,7 @@ R["werewolf"] = dict(
                roles=[("werewolf", 2), ("seer", 1), ("little_girl", 1), ("villager", 4)]),
     faq=[("Combien faut-il de Loups-Garous ?", "À 5 joueurs, l'app en propose un seul. De 6 à 11 joueurs, deux, puis un de plus tous les 4 joueurs. Vous pouvez changer ce nombre, jusqu'à la moitié de la table."),
          ("Les Loups peuvent-ils dévorer un autre Loup ?", "Oui, ils peuvent désigner n'importe quel joueur. C'est risqué, mais si la Sorcière le sauve, le village le croira innocent."),
-         ("Que se passe-t-il si les Loups ne sont pas d'accord ?", "Ils doivent trouver un accord sans parler, d'un regard ou d'un signe. L'app attend une seule victime."),
+         ("Que se passe-t-il si les Loups ne sont pas d'accord ?", "Ils doivent se mettre d'accord sans parler, puis l'un d'eux touche le selfie de la victime. L'app n'en accepte qu'une."),
          base("Le Loup-Garou")],
     voisins=("Sa meute,|et ses ennemies", ["rabid_wolf", "white_wolf", "little_girl", "seer"]))
 
@@ -174,7 +174,7 @@ R["little_girl"] = dict(
                                            "Éteignez la lumière : dans le noir, tu vois l'écran éclairer leurs visages.",
                                            "Ne donne pas les noms dès le premier matin. Les Loups comprendraient tout de suite."]),
               ("Si tu es un Loup", ["Avant de désigner ta victime, fais le tour de la table du regard.",
-                                   "Tu as vu des yeux briller ? Montre-la à ta meute. C'est elle, votre victime.",
+                                   "Tu as vu des yeux briller ? Touche son selfie : vous tenez votre victime.",
                                    "Bouge le moins possible : elle voit mal, mais elle entend très bien."])],
     compo=dict(titre="Une table|de 10 avec elle", p=["À partir de 10 joueurs, l'app propose la Petite Fille d'office. Ici, avec trois Loups à surveiller, elle a de quoi faire."],
                roles=[("werewolf", 3), ("little_girl", 1), ("seer", 1), ("witch", 1), ("villager", 4)]),
