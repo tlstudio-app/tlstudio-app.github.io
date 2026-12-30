@@ -53,7 +53,7 @@ for r in ("white_rabbit",):   # grand dessin carré de Lolly (Drive), pour l'ent
     g = f"{DRIVE}/roles/grand/{r}.png"
     if os.path.exists(g):
         for w in (900, 1600): ecrire(ouvrir(g).convert("RGB"), f"roles/{r}-grand-{w}", w, 80)
-ECRANS = {"devorer": "werewolf_devorer-ce-joueur", "sorciere": "witch_guerir-sam", "joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
+ECRANS = {"sorciere": "witch_guerir-sam", "joueurs": "nombre-de-joueurs", "loups": "prankster_elf_partie_loups-ouvrez-les-yeux", "vote": "vote_villageois_20s_selfies",
               "carte": "white_rabbit_carte", "fin": "fin_village-gagne_lutin"}
 ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunter_tirer-lolly", "lapin-fin": "fin_chasseur-gagne"}   # pages encore en français seulement
 VOIX_FR = {"lapin": "night_white_rabbit_intro_first"}
@@ -72,17 +72,10 @@ def selfies():
     ecrire(ouvrir(f"{DRIVE}/captures/fr/{VOTE}.png").convert("RGB").crop((448, 630, 670, 852)), "img/joueur-ndja", 220, 82)   # cadrée sans l'étoile du Chef du village
 
 
-def loups_fr():
-    """Les loups choisissent, en français avec les vrais selfies : pas de capture (seulement les personnages 3D ou Halloween).
-    Deux captures du même écran, superposables : la grille vient de l'anglaise (prénoms identiques), les textes de la française. À remplacer dès qu'une vraie capture existe."""
-    fr = ouvrir(f"{DRIVE}/captures/fr/bande/werewolf_devorer-ce-joueur.png").convert("RGB")
-    fr.paste(ouvrir(f"{DRIVE}/captures/en/werewolf_devorer-ce-joueur.png").convert("RGB").crop((0, 0, 1206, 1700)), (0, 0)); return fr
-
-
 def langue(l):
-    if l == "fr": ecrire(loups_fr(), "ecrans/devorer-fr", 560, 80)
+    ecrire(ouvrir(f"{ICI}/sources/devorer-{l}.webp").convert("RGB"), f"ecrans/devorer-{l}", 560, 82)   # captures données par Lolly (30 déc. 2026)
     for k, n in {**ECRANS, **(ECRANS_FR if l == "fr" else {})}.items():
-        if (l, k) != ("fr", "devorer"): ecrire(ouvrir(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
+        ecrire(ouvrir(f"{DRIVE}/captures/{l}/{PAR_LANGUE.get((l, k), n)}.png").convert("RGB"), f"ecrans/{k}-{l}", 560, 80)
     for b in ("app_store", "google_play"):
         i = ouvrir(f"{DRIVE}/ui/{l}/badge_{b}.png"); i = i.convert("RGBA"); i = i.crop(i.getchannel("A").point(lambda x: 255 * (x > 40)).getbbox())
         i = i.resize((round(i.width * 132 / i.height), 132), Image.LANCZOS); ecrire(i, f"img/{b}-{l}", 900, 90)
