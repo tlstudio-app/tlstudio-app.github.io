@@ -47,7 +47,7 @@ R["werewolf"] = dict(
                                       "Vote parfois contre un autre Loup quand il est déjà perdu. Ça t'innocente pour la suite.",
                                       "Méfie-toi du joueur trop calme : c'est peut-être la Voyante, et elle t'a peut-être déjà vu."]),
               ("Si tu veux les démasquer", ["Demande à chacun ce qu'il pense d'un joueur précis. Les réponses vagues sont les plus intéressantes.",
-                                            "Regarde qui change d'avis juste avant le vote.",
+                                            "Regarde ceux qui suivent toujours la tendance des votes, sans jamais se mouiller.",
                                             "Compare les victimes : les Loups dévorent souvent ceux qui les accusaient."])],
     compo=dict(titre="Une table|de 8 bien tendue", p=["Deux Loups face à une Voyante, une Petite Fille et quatre Villageois. La Petite Fille peut les surprendre : ils ont intérêt à être discrets."],
                roles=[("werewolf", 2), ("seer", 1), ("little_girl", 1), ("villager", 4)]),
