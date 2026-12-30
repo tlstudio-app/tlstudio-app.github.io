@@ -21,23 +21,43 @@
 
   // Narrator: click to play, bars driven by the app's own envelope files
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches, enCours = null, st = document.querySelector(".sous-titre");
+  // The app's own text animation (FadeText, NarratorIntroText): each word comes out of a blur, sharp half a second
+  // before it is said; the line being said stays on the middle row, and the block moves up when the next one starts
+  function entre(p, v) { var k = [0, 0.3, 0.6, 1], i = p >= 0.6 ? 2 : p >= 0.3 ? 1 : 0; return v[i] + (v[i + 1] - v[i]) * Math.min(1, (p - k[i]) / (k[i + 1] - k[i])); }
+  function ecrire(phrases) {
+    st.textContent = ""; st.classList.add("vu");
+    var bloc = st.appendChild(document.createElement("span")), mots = [], lignes = [], defile = 0, vise = 0, depart = 0, de = 0;
+    phrases.forEach(function (ph) {
+      var l = bloc.appendChild(document.createElement("span"));
+      ph.forEach(function (m) { var e = document.createElement("i"); e.textContent = m[1]; l.appendChild(e); l.appendChild(document.createTextNode(" ")); mots.push({ e: e, t: m[0] * 1000 }); });
+    });
+    mots.forEach(function (m) { var y = m.e.offsetTop, d = lignes[lignes.length - 1]; if (!d || y > d.y + 4) lignes.push(d = { y: y, t: m.t - 500 }); m.l = lignes.length - 1; });
+    return function (ms) {
+      var n = 0, maintenant = performance.now(); lignes.forEach(function (l, i) { if (ms >= l.t) n = i; });
+      if (n !== vise) { de = defile; vise = n; depart = maintenant; }
+      var x = calme ? 1 : Math.min(1, (maintenant - depart) / 450); defile = ms > 1e8 ? vise : de + (vise - de) * (x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x));
+      bloc.style.transform = "translateY(" + ((lignes[0].y - lignes[Math.floor(defile)].y - (defile % 1) * ((lignes[Math.ceil(defile)] || lignes[0]).y - lignes[Math.floor(defile)].y))).toFixed(1) + "px)";
+      mots.forEach(function (m) {
+        var p = Math.min(1, (ms - m.t + 1400) / 1500), rang = m.l - defile, o = p < 0 ? 0 : entre(p, [0.3, 0.5, 0.5, 1]) * Math.max(0, Math.min(1, 1 + rang * 0.7));
+        m.e.style.opacity = o.toFixed(3); if (calme) return;
+        m.e.style.filter = p < 0 || p >= 0.6 ? "none" : "blur(" + entre(p, [6, 5, 0, 0]).toFixed(2) + "px)";
+        m.e.style.transform = p < 0 || p >= 0.6 ? "none" : "translateY(" + entre(p, [0.25, 0.1, 0, 0]).toFixed(3) + "em) scale(" + entre(p, [0.98, 0.99, 1, 1]).toFixed(4) + ")";
+      });
+    };
+  }
   tous(".voix").forEach(function (f) {
-    var bt = f.querySelector("button"), barres = tous(".barres i", f), audio, env, raf, milieu = 11, haut = [];
+    var bt = f.querySelector("button"), barres = tous(".barres i", f), audio, env, raf, texte, milieu = 11, haut = [];
     function plat() { haut = []; barres.forEach(function (i) { i.style.height = ""; }); }
     function dessiner() {
-      if (env && env.phrases) {
-        var ph = env.phrases.filter(function (x) { return x[0] <= audio.currentTime + 0.1; }).pop();
-        if (ph && st.textContent !== ph[1]) st.textContent = ph[1];
-        st.classList.toggle("vu", !!ph);
-      }
+      if (env && env.phrases) { if (!texte) texte = ecrire(env.phrases); texte(audio.currentTime * 1000); }
       if (env) { // same reading as the app: 20 samples a second, eased; kept with reduced motion, as in the app
         var s = env.samples[Math.min(env.samples.length - 1, Math.floor(audio.currentTime * 1000 / env.windowMs))] || [];
         barres.forEach(function (i, n) { var d = Math.abs(n - milieu), h = haut[n] || 4; haut[n] = h + (4 + (s[d] || 0) / env.scale * 40 - h) * 0.3; i.style.height = (haut[n] / 0.44).toFixed(1) + "%"; });
       }
       raf = requestAnimationFrame(dessiner);
     }
-    function stop(fini) { f.classList.toggle("fini", fini === true); audio.pause(); audio.currentTime = 0; cancelAnimationFrame(raf); plat(); st.classList.remove("vu"); f.classList.remove("joue"); bt.setAttribute("aria-label", bt.dataset.ecouter); enCours = null; }
-    function charger() { if (!env) fetch(f.dataset.voix + ".json").then(function (r) { return r.json(); }).then(function (j) { env = j; }).catch(function () {}); }
+    function stop(fini) { f.classList.toggle("fini", fini === true); audio.pause(); audio.currentTime = 0; cancelAnimationFrame(raf); plat(); if (fini === true && texte) texte(1e9); else st.classList.remove("vu"); f.classList.remove("joue"); bt.setAttribute("aria-label", bt.dataset.ecouter); enCours = null; }
+    function charger() { if (!env) fetch(f.dataset.voix + ".json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { env = j; }).catch(function () {}); }
     new IntersectionObserver(function (x, o) { if (x[0].isIntersecting) { o.disconnect(); charger(); } }, { rootMargin: "600px" }).observe(f); // bars ready before the click
     bt.addEventListener("click", function () {
       if (enCours && enCours !== stop) enCours();
@@ -46,7 +66,7 @@
       if (!audio) {
         audio = new Audio(f.dataset.voix + ".mp3"); audio.addEventListener("ended", function () { stop(true); });
       }
-      st.textContent = ""; mesurer("narrator_played", { voice: f.dataset.voix.split("/").pop().split("-")[0] }); f.classList.add("joue"); bt.setAttribute("aria-label", bt.dataset.arreter); enCours = stop;
+      st.textContent = ""; texte = null; mesurer("narrator_played", { voice: f.dataset.voix.split("/").pop().split("-")[0] }); f.classList.add("joue"); bt.setAttribute("aria-label", bt.dataset.arreter); enCours = stop;
       audio.play().then(function () { cancelAnimationFrame(raf); dessiner(); }).catch(function () { if (enCours === stop) stop(); });
     });
   });

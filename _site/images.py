@@ -60,7 +60,7 @@ VOIX_FR = {"lapin": "night_white_rabbit_intro_first"}
 
 PAR_LANGUE = {("fr", "carte"): "cursed_jester_carte"}   # Lolly, 29 déc. 2026 ; le Bouffon Maudit n'a pas encore de capture EN ni ES
 
-SOUS_TITRES = json.load(open(f"{ICI}/sous_titres.json"))   # [seconde, phrase], calés sur les prises de l'app
+SOUS_TITRES = json.load(open(f"{ICI}/sous_titres.json"))   # par phrase : [seconde, mot], relevés par reconnaissance vocale sur les prises de l'app
 
 
 def selfies():

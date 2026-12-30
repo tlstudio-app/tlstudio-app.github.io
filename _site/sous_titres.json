@@ -1,126 +1,45 @@
 {
  "mora-fr": [
-  [
-   0.08,
-   "La nuit tombe."
-  ],
-  [
-   1.56,
-   "Dans l'ombre, les griffes s'aiguisent."
-  ],
-  [
-   4.02,
-   "Fermez les yeux, braves villageois."
-  ],
-  [
-   5.98,
-   "Pour certains, cette nuit sera la dernière."
-  ]
+  [[0.08, "La"], [0.28, "nuit"], [0.64, "tombe."]],
+  [[1.56, "Dans"], [1.74, "l'ombre,"], [2.52, "les"], [2.74, "griffes"], [3.12, "s'aiguisent."]],
+  [[4.02, "Fermez"], [4.34, "les"], [4.52, "yeux,"], [4.9, "braves"], [5.22, "villageois."]],
+  [[5.98, "Pour"], [6.16, "certains,"], [6.8, "cette"], [7.04, "nuit"], [7.28, "sera"], [7.54, "la"], [7.66, "dernière."]]
  ],
  "mora-en": [
-  [
-   0.24,
-   "Night falls."
-  ],
-  [
-   1.88,
-   "In the shadows, claws are sharpening."
-  ],
-  [
-   5.18,
-   "Close your eyes, brave villagers."
-  ],
-  [
-   7.82,
-   "For some of you, this will be the last night."
-  ]
+  [[0.24, "Night"], [0.6, "falls."]],
+  [[1.88, "In"], [2.02, "the"], [2.16, "shadows,"], [3.04, "claws"], [3.7, "are"], [3.9, "sharpening."]],
+  [[5.18, "Close"], [5.54, "your"], [5.74, "eyes,"], [6.3, "brave"], [6.64, "villagers."]],
+  [[7.82, "For"], [8.0, "some"], [8.2, "of"], [8.36, "you,"], [8.9, "this"], [9.2, "will"], [9.38, "be"], [9.52, "the"], [9.7, "last"], [10.24, "night."]]
  ],
  "mora-es": [
-  [
-   0.1,
-   "Cae la noche."
-  ],
-  [
-   2.26,
-   "En las sombras, las garras se afilan."
-  ],
-  [
-   5.76,
-   "Cerrad los ojos, valientes aldeanos."
-  ],
-  [
-   8.98,
-   "Para algunos de vosotros, esta podría ser la última noche."
-  ]
+  [[0.1, "Cae"], [0.5, "la"], [0.66, "noche."]],
+  [[2.26, "En"], [2.42, "las"], [2.62, "sombras,"], [3.62, "las"], [3.88, "garras"], [4.3, "se"], [4.38, "afilan."]],
+  [[5.76, "Cerrad"], [6.12, "los"], [6.34, "ojos,"], [6.96, "valientes"], [7.52, "aldeanos."]],
+  [[8.98, "Para"], [9.14, "algunos"], [9.52, "de"], [9.62, "vosotros,"], [10.56, "esta"], [10.88, "podría"], [11.32, "ser"], [11.58, "la"], [11.8, "última"], [12.22, "noche."]]
  ],
  "nyx-fr": [
-  [
-   0.28,
-   "Fermez les yeux, la nuit commence."
-  ],
-  [
-   3.32,
-   "Les Loups-Garous n'attendaient que ça pour sortir les griffes."
-  ]
+  [[0.28, "Fermez"], [0.66, "les"], [0.88, "yeux,"], [1.54, "la"], [1.7, "nuit"], [1.98, "commence."]],
+  [[3.32, "Les"], [3.48, "Loups-Garous"], [3.96, "n'attendaient"], [4.44, "que"], [4.72, "ça"], [4.92, "pour"], [5.12, "sortir"], [5.46, "les"], [5.58, "griffes."]]
  ],
  "nyx-en": [
-  [
-   0.1,
-   "Close your eyes. The night begins."
-  ],
-  [
-   3.04,
-   "The Werewolves have been waiting for this to bare their claws."
-  ]
+  [[0.1, "Close"], [0.56, "your"], [0.74, "eyes."], [1.48, "The"], [1.62, "night"], [1.88, "begins."]],
+  [[3.04, "The"], [3.24, "Werewolves"], [3.74, "have"], [3.86, "been"], [4.12, "waiting"], [4.48, "for"], [4.62, "this"], [4.84, "to"], [5.08, "bare"], [5.3, "their"], [5.54, "claws."]]
  ],
  "nyx-es": [
-  [
-   0.12,
-   "Cerrad los ojos, empieza la noche."
-  ],
-  [
-   3.3,
-   "Los Lobos solo esperaban esto para sacar las garras."
-  ]
+  [[0.12, "Cerrad"], [0.54, "los"], [0.8, "ojos,"], [1.52, "empieza"], [2.1, "la"], [2.24, "noche."]],
+  [[3.3, "Los"], [3.52, "Lobos"], [3.98, "solo"], [4.2, "esperaban"], [4.76, "esto"], [5.08, "para"], [5.28, "sacar"], [5.6, "las"], [5.8, "garras."]]
  ],
  "mora-lapin-fr": [
-  [
-   0.22,
-   "Lapin Blanc, ouvre les yeux."
-  ],
-  [
-   3.02,
-   "Le Chasseur t'imagine déjà empaillé au-dessus de sa cheminée."
-  ],
-  [
-   6.64,
-   "Toujours en retard, hein ?"
-  ],
-  [
-   8.54,
-   "Demain, tu peux être en avance sur tout le monde."
-  ],
-  [
-   10.94,
-   "Veux-tu déclencher le chaos ?"
-  ]
+  [[0.22, "Lapin"], [0.64, "Blanc,"], [1.42, "ouvre"], [1.82, "les"], [2.06, "yeux."]],
+  [[3.02, "Le"], [3.16, "Chasseur"], [3.62, "t'imagine"], [4.16, "déjà"], [4.44, "empaillé"], [4.92, "au-dessus"], [5.32, "de"], [5.46, "sa"], [5.62, "cheminée."]],
+  [[6.64, "Toujours"], [6.96, "en"], [7.08, "retard,"], [7.62, "hein ?"]],
+  [[8.54, "Demain,"], [8.86, "tu"], [9.0, "peux"], [9.14, "être"], [9.32, "en"], [9.44, "avance"], [9.78, "sur"], [10.0, "tout"], [10.1, "le"], [10.2, "monde."]],
+  [[10.94, "Veux-tu"], [11.32, "déclencher"], [11.82, "le"], [11.96, "chaos ?"]]
  ],
  "nyx-lapin-fr": [
-  [
-   0.2,
-   "Lapin Blanc, ouvre les yeux."
-  ],
-  [
-   2.36,
-   "Le Chasseur te cherche, mais tu peux déclencher le chaos."
-  ],
-  [
-   5.46,
-   "Demain, le village devra voter en vitesse, et toi, tu seras intouchable."
-  ],
-  [
-   10.16,
-   "Tu le déclenches ?"
-  ]
+  [[0.2, "Lapin"], [0.58, "Blanc,"], [1.14, "ouvre"], [1.46, "les"], [1.68, "yeux."]],
+  [[2.36, "Le"], [2.48, "Chasseur"], [2.86, "te"], [3.04, "cherche,"], [3.7, "mais"], [3.82, "tu"], [3.96, "peux"], [4.12, "déclencher"], [4.58, "le"], [4.7, "chaos."]],
+  [[5.46, "Demain,"], [6.02, "le"], [6.14, "village"], [6.52, "devra"], [6.78, "voter"], [7.06, "en"], [7.22, "vitesse,"], [7.88, "et"], [8.04, "toi,"], [8.5, "tu"], [8.66, "seras"], [9.08, "intouchable."]],
+  [[10.16, "Tu"], [10.26, "le"], [10.34, "déclenches ?"]]
  ]
 }

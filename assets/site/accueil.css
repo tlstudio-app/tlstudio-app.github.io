@@ -27,7 +27,9 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .duo .voix{transition:transform .35s}.duo .voix-mora{transform:translate(3%,-1%) rotate(-3deg)}.duo .voix-nyx{transform:translate(-3%,2.5%) rotate(3deg);z-index:1}.duo .voix.joue{z-index:2}
 @media(max-width:1000px){.a .narrateur .bloc{grid-template-columns:minmax(0,1fr)}}
 /* Ce que dit le narrateur, phrase par phrase */
-.sous-titre{min-height:3.2em;margin:18px auto 0;max-width:30rem;text-align:center;font-weight:700;font-size:1.1rem;line-height:1.5;text-wrap:balance;opacity:0;transition:opacity .25s}.sous-titre.vu{opacity:1}
+/* Trois lignes, comme dans l'app : la phrase d'avant pâlit en haut, celle qui est dite au milieu, la suivante sort du flou */
+.sous-titre{height:4.8em;margin:18px auto 0;padding:0 10px;overflow:hidden;max-width:30rem;text-align:center;font-weight:700;font-size:1.1rem;line-height:1.6;opacity:0;transition:opacity .25s}.sous-titre.vu{opacity:1}
+.sous-titre>span{display:block;position:relative;padding-top:1.6em}.sous-titre>span>span{display:block}.sous-titre i{display:inline-block;font-style:normal;opacity:0}
 /* La Lune se couche derrière le village (Lolly, 29 déc. 2026) : décor, sol et jour passent devant elle. Puis le Soleil se lève. */
 /* --astre : la Lune et le Soleil ont la même taille (Lolly, 30 déc. 2026) */
 .cycle{--astre:clamp(220px,26vw,400px);position:relative;isolation:isolate;overflow-x:clip}
@@ -87,7 +89,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .a .nuit .bloc{display:block;padding-bottom:0}.a .nuit h2{font-size:min(4.6rem,calc(62vw/(var(--n,11)*.69)))}
 .a .cycle>.nuit{padding-top:12px;padding-bottom:clamp(50px,4.5vw,64px)}
 /* La phrase du narrateur s'affiche dans la marge, sans en ajouter */
-.p-accueil .narrateur .bloc>:last-child{position:relative}.p-accueil .sous-titre{position:absolute;left:0;right:0;top:100%;margin-top:14px;min-height:0}
+.p-accueil .narrateur .bloc>:last-child{position:relative}.p-accueil .sous-titre{position:absolute;left:0;right:0;top:100%;margin-top:6px}
 .a .nuit .village{height:44vw;bottom:calc(var(--sol) - 1px)}.a .nuit::after{content:"";position:absolute;inset:auto 0 0;height:var(--sol);background:#030303}
 .pas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:clamp(40px,4.5vw,66px)}
 .pas li{text-align:center}.pas .ecran{width:min(82%,190px);margin-inline:auto}
@@ -185,3 +187,4 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 @media(min-width:761px) and (max-width:1000px){.p-accueil .astres img{top:14px;right:calc(var(--marge) + 132px)}.cycle{--astre:calc(52vw - 248px)}:lang(en) .cycle,:lang(es) .cycle{--astre:36vw}:lang(en) .p-accueil .astres img,:lang(es) .p-accueil .astres img,.p-accueil:lang(en) .astres img,.p-accueil:lang(es) .astres img{top:220px;right:4vw}}
 @media(max-width:760px){.p-accueil .astres img{top:calc(88px + 12vw);right:3vw}.cycle{--astre:clamp(150px,44vw,240px)}}
 @media(min-width:761px){.jour .bloc>div:last-child{margin-top:calc(var(--astre)*-.5)}}
+@media(max-width:760px){:lang(es) .duo .relire svg{display:none}:lang(es) .duo .relire{font-size:.78rem;padding-inline:10px}}
