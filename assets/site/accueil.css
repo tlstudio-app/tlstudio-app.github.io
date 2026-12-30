@@ -10,7 +10,7 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .affiche .bloc{z-index:2;padding-block:120px 70px}
 /* Parallaxe : les loups et la lune défilent moins vite que leur village, et le village de la nuit moins vite que les téléphones */
 .affiche .decor{will-change:transform}.affiche .village{box-shadow:0 50vw #030303,0 100vw #030303}.roue .village{transform:translateY(calc(var(--v,0)*16%))}
-.affiche h1{font-size:min(5.5vw,11svh,5.8rem);line-height:.98}
+.affiche h1{font-size:min(4.1vw,8.500svh,4.4rem);line-height:.98}
 .affiche h1 small{display:block;font:700 clamp(1.15rem,1rem + .65vw,1.6rem)/1.35 "B612",sans-serif;margin-top:24px;max-width:min(21em,42vw);text-wrap:balance;color:var(--beige)}
 /* La table : le téléphone au centre, les joueurs autour, le soupçon passe de l'un à l'autre */
 .autour{background:#030303;padding:var(--air) 0}.autour .bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
@@ -65,10 +65,10 @@ body{background:#170508;color:var(--creme);color-scheme:dark}
 .a .maquette{background:linear-gradient(#240009,#1c2d37)}
 @media(max-width:1000px){.base ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* fenêtre étroite sur ordinateur, tablette : le texte reste superposé à gauche */
-@media(min-width:601px) and (max-width:1000px){.affiche{min-height:min(var(--h),.3075*var(--w) + 130px);align-items:flex-start}.affiche .bloc{padding-block:112px 40px}.affiche h1{font-size:5.5vw}.affiche h1 small{margin-top:16px}.affiche .badges{margin-top:18px}}
+@media(min-width:601px) and (max-width:1000px){.affiche{min-height:min(var(--h),.3075*var(--w) + 130px);align-items:flex-start}.affiche .bloc{padding-block:112px 40px}.affiche h1{font-size:4.9vw}.affiche h1 small{margin-top:16px}.affiche .badges{margin-top:18px}}
 @media(max-width:600px){
  .affiche{min-height:0}.affiche .decor{width:230vw;left:-74vw;top:-1vw}.affiche::before{display:none}
- .affiche .bloc{padding-block:94vw 44px}.affiche h1{font-size:clamp(2rem,10.400vw,3.8rem)}.affiche h1 small{margin-top:16px;max-width:none}.affiche .badges{margin-top:20px}
+ .affiche .bloc{padding-block:94vw 44px}.affiche h1{font-size:clamp(1.75rem,8.600vw,3.2rem)}.affiche h1 small{margin-top:16px;max-width:none}.affiche .badges{margin-top:20px}
 }
 @media(max-width:760px){
  .menu{background:none;padding:0}.a .partout h2,.a .faq h2{--w:88vw}
