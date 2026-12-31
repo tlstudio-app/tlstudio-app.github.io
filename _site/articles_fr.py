@@ -9,9 +9,9 @@ REGLES = dict(l="fr", date=J, image="regles", table="La nuit autour de la table 
     chapo="Des Loups-Garous se cachent parmi vous. La nuit, ils dévorent quelqu'un. Le jour, le village débat et élimine un suspect. Le village gagne quand il n'y a plus de Loups. Les Loups gagnent quand il ne reste qu'eux.",
     corps=[
         ("h2", "Avant|de commencer"),
-        ("p", "Il faut être au moins 5, et on peut jouer jusqu'à 24. Installez-vous autour d'une table. Chacun reçoit une carte secrète, qui lui donne un rôle et un camp : le village ou les Loups-Garous. Quelques rôles jouent pour eux seuls."),
-        ("p", "Dans Loup Garou : Night Claw, le téléphone passe de main en main : chacun fait un selfie, écrit son prénom et découvre sa carte sans la montrer. Puis on pose le téléphone au centre, et le narrateur audio mène la partie."),
-        ("p", "Un Chef de Village est tiré au sort. Son vote compte double. Il garde aussi sa carte secrète, et rien n'empêche que ce soit un Loup."),
+        ("p", "Il faut être au moins 5, et on peut jouer jusqu'à 24. Installez-vous autour d'une table. Chacun reçoit une carte secrète, qui lui donne un rôle et un camp : le village ou les Loups-Garous. Mais attention : certains rôles peuvent gagner seuls, contre toute la table."),
+        ("p", "Dans Loup Garou : Night Claw, le téléphone passe de main en main : chacun fait un selfie et/ou écrit son prénom, puis découvre sa carte sans la montrer. Puis on pose le téléphone au centre, et le narrateur audio mène la partie."),
+        ("p", "Un Chef de Village est tiré au sort. Son vote compte double. Rien n'empêche que ce soit un Loup."),
         ("h2", "Combien|de Loups-Garous ?"),
         ("tableau", ("Joueurs", "Loups-Garous conseillés"), [("5", "1"), ("6 à 11", "2"), ("12 à 15", "3"), ("16 à 19", "4"), ("20 à 23", "5"), ("24", "6")]),
         ("p", "C'est ce que l'app propose. Vous pouvez changer ce nombre, jusqu'à la moitié de la table. Le Loup Enragé et le Loup Blanc comptent comme des Loups."),
