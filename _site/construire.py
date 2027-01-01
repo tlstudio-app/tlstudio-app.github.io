@@ -59,6 +59,15 @@ def badges(l, cls=""):
         for u, k, a, s in ((APP_STORE, "app_store", "badge_ios", "ios"), (PLAY, "google_play", "badge_android", "android"))) + "</div>"
 
 
+def telecharger(l):
+    """Accueil : un seul bouton. Sur téléphone, site.js le fait mener au bon store ; sur ordinateur, il ouvre la fenêtre du QR code"""
+    return f'<div class="badges"><a class="bouton" href="/nightclaw/" data-app="{APP_STORE} {PLAY}" rel="noopener">{e(T[l]["bouton_app"])}</a></div>'
+
+
+def magasins(l):
+    t = T[l]; return f'<dialog class="magasins" aria-labelledby="magasins"><form method="dialog"><button aria-label="{e(t["fermer"])}">×</button></form><p id="magasins">{e(t["qr"][0])}</p><img class="qr" src="{A}/img/qr-app.svg" width="220" height="220" alt="{e(t["qr"][1])}">{badges(l)}</dialog>'
+
+
 def ecran(k, l, cls="", lazy=True, alt=None):
     return f'<img class="ecran {cls}" src="{A}/ecrans/{k}-{l}.webp" width="560" height="{Image.open(f"{RACINE}{A}/ecrans/{k}-{l}.webp").height}" alt="{e(alt or T[l]["alt"][k])}"{" loading=lazy" if lazy else ""}>'
 
@@ -266,7 +275,7 @@ def accueil(l):
     t = T[l]; alpha = [r for r in ROLES if r["alpha"]]; base = [r for r in ROLES if not r["alpha"]]; r_ = t["roles"]; et = t["etapes"]
     pas = "".join(f'<li>{ecran(k, l)}<div class="dire"><i class="num">{i}</i><b>{e(a)}</b><p>{e(b)}</p></div></li>' for i, (k, a, b) in enumerate(et["liste"], 1))
     a, b = t["slogan"]
-    return f'''<section class="affiche">{calques(l)}<div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1>{badges(l)}</div></section>
+    return f'''<section class="affiche">{calques(l)}<div class="bloc"><h1>{deux(a)}<br>{deux(b, True)} <small>{e(t["h1"])}</small></h1>{telecharger(l)}</div></section>
 {autour(l)}
 <section class="narrateur"><div class="bloc"><div>{h2(t["voix"]["titre"])}{paras(t["voix"]["p"])}<p class="choix">{e(t["voix"]["choix"])}</p></div><div><div class="duo">{voix(l, "mora")}{voix(l, "nyx")}</div><p class="sous-titre" aria-hidden="true"></p></div></div></section>
 <div class="cycle"><div class="astres" aria-hidden="true"><img class="lune" src="{A}/img/lune.webp" width="709" height="709" alt=""></div>
@@ -282,7 +291,7 @@ def accueil(l):
 {composer(l)}
 <section class="partout"><div class="bloc">{h2(t["partout"]["titre"])}<dl>{"".join(f'<div><dt><i class="rond">{icone(i)}</i>{e(a)}</dt><dd>{e(b)}</dd></div>' for i, (a, b) in zip(("joueurs", "mobile", "no_wifi", "replay", "music"), t["partout"]["points"]))}</dl></div></section>
 {faq(l)}{guides(l)}{histoire(l)}
-<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}</div></section>'''
+<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{telecharger(l)}</div></section>{magasins(l)}'''
 
 
 # ───────── Pages suivantes : pour l'instant, leur place et leur sommaire

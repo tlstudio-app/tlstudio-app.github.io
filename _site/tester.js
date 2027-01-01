@@ -43,6 +43,7 @@ serveur.listen(0, async () => {
     await p.click("summary"); await p.click('[data-essai="en"]'); await p.waitForTimeout(600); f = cadre(p); await f.click('.bandeau[data-pour="en"] a'); f = await va(p, `en-accueil`, "bandeau anglais suivi");
     await p.click("summary"); await p.click('[data-essai="fr"]'); await p.waitForTimeout(600); f = await va(p, `fr-accueil`, "remise à zéro");
     dire(!(await f.isVisible(".bandeau")), "visiteur français : pas de bandeau");
+    await f.click(".affiche a[data-app]"); dire(await f.isVisible(".magasins .qr") && await f.locator(".magasins a[data-store]").count() === 2, "bouton Télécharger : QR code et les deux stores"); await f.click(".magasins form button"); dire(!(await f.isVisible(".magasins")), "fenêtre fermée");
     for (const v of ["mora", "nyx"]) { await f.click(`.voix-${v} button`); await p.waitForTimeout(900); const joue = await f.evaluate(v => [document.querySelector(".voix-" + v).classList.contains("joue"), document.querySelectorAll(".voix.joue").length], v); dire(joue[0] && joue[1] === 1, `voix de ${v}`, joue); await p.waitForTimeout(500); dire(await f.evaluate(v => [...document.querySelectorAll(`.voix-${v} .barres i`)].some(i => parseFloat(i.style.height) > 6), v), `barres de ${v}`); const dit = await f.textContent(".sous-titre"); dire((v === "mora" ? /nuit tombe|Night falls|Cae la noche/ : /les yeux|your eyes|los ojos/).test(dit), `sous-titre de ${v}`, dit); }
     await f.click(".voix-nyx button"); dire(!(await f.$(".voix.joue")), "voix arrêtée");
     if (await f.isVisible(".titre-fleches .fleches")) { await f.click('.titre-fleches [data-sens="1"]'); await p.waitForTimeout(900); dire(await f.evaluate(() => document.querySelector(".pas").scrollLeft) > 50, "flèches des étapes"); }
@@ -57,6 +58,10 @@ serveur.listen(0, async () => {
     for (const [c, n] of [["werewolves", 3], ["villagers", 15], ["", 18]]) { await f.click(`.filtre [data-camp="${c}"]`); const vus = await f.evaluate(() => [...document.querySelectorAll(".tous .grande")].filter(x => x.offsetWidth).length); dire(vus === n, "filtre des rôles " + (c || "tous"), vus); }
     dire(!p.soucis.length, "aucune erreur ni fichier manquant", p.soucis.slice(0, 3).join(" | ")); await p.context().close();
   }));
+  for (const [quoi, ua, tactile, debut] of [["iPhone", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", true, "https://apps.apple.com/"], ["iPad", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", true, "https://apps.apple.com/"], ["Android", "Mozilla/5.0 (Linux; Android 15; Pixel 9)", true, "https://play.google.com/"]]) {
+    const c = await nav.newContext({ viewport: { width: 390, height: 800 }, userAgent: ua, hasTouch: tactile }), p = await c.newPage(); await p.addInitScript(() => Object.defineProperty(navigator, "maxTouchPoints", { get: () => 5 })); /* real devices say 5, Playwright says 1 */ await p.goto(base + "#fr-accueil"); const f = await attendre(p, "fr-accueil");
+    const u = await f.evaluate(() => [...document.querySelectorAll("a[data-app]")].map(a => a.href)); noter(u.length === 2 && u.every(x => x.startsWith(debut)), `bouton Télécharger sur ${quoi}`, u.join(" ")); await c.close();
+  }
   if (images) await Promise.all([["ordi", 1440, 900, "#fr-accueil"], ["tab", 820, 1100, "#fr-accueil"], ["mob", 390, 800, "#fr-accueil"], ["ordi-role", 1440, 900, "#fr-role-white_rabbit"]].map(async ([n, w, h, x]) => { const p = await ouvrir(w, h, x); await p.waitForTimeout(600); await p.screenshot({ path: `${images}/${n}.png` }); await p.context().close(); }));
   await nav.close(); serveur.close(); console.log(ko ? `\n${ko} KO` : "\nTout est bon"); process.exit(ko ? 1 : 0);
 });

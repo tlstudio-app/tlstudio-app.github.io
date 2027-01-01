@@ -6,7 +6,19 @@
   var tous = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var mesurer = function (nom, infos) { if (window.posthog) window.posthog.capture(nom, Object.assign({ language: LANG }, infos)); };
-  tous("a[data-store]").forEach(function (a) { a.addEventListener("click", function () { mesurer("store_clicked", { store: a.dataset.store, section: a.closest("section").className }); }); });
+  // One download button: a phone goes straight to its own store, a computer gets the QR code and both stores.
+  // An iPad says it is a Mac, only its touch screen gives it away.
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/i.test(ua);
+  var fenetre = document.querySelector(".magasins");
+  tous("a[data-app]").forEach(function (a) {
+    if (ios || android) { a.href = a.dataset.app.split(" ")[ios ? 0 : 1]; a.dataset.store = ios ? "ios" : "android"; return; }
+    if (!fenetre || !fenetre.showModal) return;
+    a.setAttribute("role", "button"); a.setAttribute("aria-haspopup", "dialog");
+    a.addEventListener("click", function (x) { x.preventDefault(); fenetre.showModal(); });
+    a.addEventListener("keydown", function (x) { if (x.key === " ") { x.preventDefault(); a.click(); } });
+  });
+  if (fenetre) fenetre.addEventListener("click", function (x) { if (x.target === fenetre) fenetre.close(); });
+  tous("a[data-store]").forEach(function (a) { a.addEventListener("click", function () { mesurer("store_clicked", { store: a.dataset.store, section: a.closest("section,dialog").className }); }); });
 
   // A chosen language is remembered (the root page reads it on the next visit)
   tous("a[data-lang]").forEach(function (a) { a.addEventListener("click", function () { garder(CLE, a.dataset.lang); mesurer("language_selected", { language: a.dataset.lang }); }); });
