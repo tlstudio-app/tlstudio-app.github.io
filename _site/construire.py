@@ -61,7 +61,7 @@ def badges(l, cls=""):
 
 def telecharger(l):
     """Un seul bouton sur tout le site. Sur téléphone, site.js le fait mener au bon store ; sur ordinateur, il ouvre la fenêtre du QR code"""
-    return f'<div class="badges"><a class="bouton" href="/nightclaw/" data-app="{APP_STORE} {PLAY}" rel="noopener">{e(T[l]["bouton_app"])}</a></div>'
+    return f'<div class="badges un"><a class="bouton" href="/nightclaw/" data-app="{APP_STORE} {PLAY}" rel="noopener">{e(T[l]["bouton_app"])}</a><small>{e(T[l]["appareils"])}</small></div>'
 
 
 def magasins(l):
