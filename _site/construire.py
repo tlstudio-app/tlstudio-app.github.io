@@ -60,7 +60,7 @@ def badges(l, cls=""):
 
 
 def telecharger(l):
-    """Accueil : un seul bouton. Sur téléphone, site.js le fait mener au bon store ; sur ordinateur, il ouvre la fenêtre du QR code"""
+    """Un seul bouton sur tout le site. Sur téléphone, site.js le fait mener au bon store ; sur ordinateur, il ouvre la fenêtre du QR code"""
     return f'<div class="badges"><a class="bouton" href="/nightclaw/" data-app="{APP_STORE} {PLAY}" rel="noopener">{e(T[l]["bouton_app"])}</a></div>'
 
 
@@ -329,7 +329,7 @@ def voisins(l, v, suite, texte):
     r = {x["id"]: x for x in ROLES}
     return f'<section class="voisins"><div class="bloc">{h2(v[0])}<div class="tapis grandes">{"".join(grande(r[i], l) for i in v[1])}</div><a class="bouton" href="{suite}">{e(texte)}</a></div></section>'
 def final(l):
-    t = T[l]; return f'<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{badges(l)}</div></section>'
+    t = T[l]; return f'<section class="fin"><img class="decor" src="{A}/img/nuit-1920.webp" width="1920" height="1080" alt="" loading="lazy"><div class="bloc">{h2(t["fin"]["titre"])}{telecharger(l)}</div></section>{magasins(l)}'
 
 
 def fiche(l, r):

@@ -54,6 +54,7 @@ serveur.listen(0, async () => {
       const trop = await f.evaluate(() => { const W = document.documentElement.clientWidth; return [document.documentElement.scrollWidth - W, [...document.querySelectorAll("h1,h2,h3,.sur,p,summary,.badges,.haut a")].filter(x => !x.closest(".defile,.pas,.eventail,.main,.passer,.notice ol") && !x.matches(".passer")).filter(x => { const r = x.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1); }).map(x => x.textContent.slice(0, 30))]; });
       if (trop[0] > 0 || trop[1].length) dire(false, `débordement ${l} ${c}`, JSON.stringify(trop));
     }
+    for (const n of ["fr-regles", "fr-role-witch"]) { await p.evaluate(x => { location.hash = "#" + x; }, n); f = await attendre(p, n); await f.click(".fin a[data-app]"); dire(await f.isVisible(".magasins .qr"), "bouton Télécharger en bas de " + n); }
     await p.evaluate(() => { location.hash = "#fr-roles"; }); f = await attendre(p, "fr-roles");
     for (const [c, n] of [["werewolves", 3], ["villagers", 15], ["", 18]]) { await f.click(`.filtre [data-camp="${c}"]`); const vus = await f.evaluate(() => [...document.querySelectorAll(".tous .grande")].filter(x => x.offsetWidth).length); dire(vus === n, "filtre des rôles " + (c || "tous"), vus); }
     dire(!p.soucis.length, "aucune erreur ni fichier manquant", p.soucis.slice(0, 3).join(" | ")); await p.context().close();
