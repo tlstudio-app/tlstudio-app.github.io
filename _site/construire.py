@@ -181,7 +181,7 @@ def flash(l): return f'<aside class="flash"><img src="/assets/icon.webp" width="
 
 def pied(l):
     t = T[l]; p = t["pied"]; m = t["menu"]
-    return (f'<footer class="pied"><div class="rideau"><div class="bloc"><div><b>{e(p["jeu"])}</b>' + "".join(f'<a href="{url(l, k)}">{e(m[k])}</a>' for k in ("regles", "roles", "blog")) + '<a href="/nightclaw/halloween-2026/">' + e(p["halloween"]) + '</a></div>'
+    return (f'<footer class="pied"><div class="rideau"><div class="bloc"><div><b>{e(p["jeu"])}</b>' + "".join(f'<a href="{url(l, k)}">{e(m[k])}</a>' for k in ("regles", "roles", "blog")) + '<a href="' + (url(l, "article:halloween") if ARTICLES["halloween"]["l"] == l else "/nightclaw/halloween-2026/") + '">' + e(p["halloween"]) + '</a></div>'
             f'<div><b>{e(p["suivre"])}</b>' + "".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in t["reseaux"]) + '</div>'
             f'<div><b>{e(p["studio"])}</b><a href="mailto:contact@tlstudio.app">contact@tlstudio.app</a><a href="/nightclaw/privacy/">{e(p["privacy"])}</a><a href="/nightclaw/terms/">{e(p["terms"])}</a></div>'
             f'<p>© 2026 T&amp;L Studio</p></div>{onde(0)}</div>{enseigne(l)}</footer>')
@@ -382,14 +382,14 @@ def article(cle):
         elif k == "liste": h += '<ol class="astuces">' + "".join(f"<li><b>{e(x)}</b> {e(y)}</li>" for x, y in v) + "</ol>"
         elif k == "tableau": h += tableau(v, bloc[2])
         elif k == "ordre": h += ordre(l, v)
-        elif k == "pas": h += '<ol class="pas">' + "".join(f'<li>{ecran(i, l, alt=bloc[2][i])}<div class="dire"><b>{e(x)}</b><p>{e(y)}</p></div></li>' for i, x, y in v) + "</ol>"
+        elif k == "pas": h += f'<ol class="pas{" deux" if len(v) == 2 else ""}">' + "".join(f'<li>{ecran(i, l, alt=bloc[2][i])}<div class="dire"><b>{e(x)}</b><p>{e(y)}</p></div></li>' for i, x, y in v) + "</ol>"
         elif k == "image": h += photo(v, bloc[2])
         elif k == "images": h += '<div class="photos">' + "".join(photo(*x) for x in v) + "</div>"
         elif k == "bouton": h += f'<p><a class="bouton" href="{v}">{e(bloc[2])}</a></p>'
         elif k == "lire": h += lire(l, v)
         elif k == "tours": h += '<ol class="tours">' + "".join(f'<li><b>{e(x)}</b><span class="jetons" role="img" aria-label="{e(t["restent"].format(n=n))}">{"<i class=loup></i>" + "<i></i>" * (n - 1) + "<i class=mort></i>" * (5 - n)}</span><span>{e(y)}</span></li>' for x, n, y in v) + "</ol>"
         else: raise ValueError(k)
-    jour = datetime.date.fromisoformat(a["date"]); lisible = f"{jour.day} {t['mois'][jour.month - 1]} {jour.year}"
+    jour = datetime.date.fromisoformat(a["date"]); lisible = f"{jour.day}{"er" if l == "fr" and jour.day == 1 else ""} {t['mois'][jour.month - 1]} {jour.year}"
     corps = (f'<section class="affiche-article{" tablee-smileys" if a.get("table") else ""}"><img class="decor" src="{image_article(a)}" width="{1200 if a.get("table") else 720}" height="{1200 if a.get("table") else 720}" alt="{e(a.get("table", ""))}" fetchpriority="high"><div class="bloc">{nav}<h1 style="--n:{len(a["h1"].split("|")[-1])}">{titre(a["h1"])}</h1><p class="chapo">{e(a["chapo"])}</p>' + ("" if regles else f'<p class="date"><time datetime="{a["date"]}">{lisible}</time></p>') + '</div></section>'
              f'<article class="papier">{onde(0)}<div class="bloc">{h}</div></article>' + voisins(l, a["voisins"], url(l, "roles"), t["roles"]["tous"]) + final(l))
     return corps, a["ttl"], a["desc"], {"@context": "https://schema.org", "@graph": [ld, {"@type": "Article", "headline": plat, "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": l, "image": SITE + image_article(a), "mainEntityOfPage": SITE + u,

@@ -25,6 +25,7 @@ TABLES = {   # centre, taille des smileys, puis dans l'ordre autour de la table,
     "mort": ("telephone", 220, [("necromancer", "neutre"), ("villager", "mort"), ("villager", "endormi"), ("wolf", "endormi"), ("seer", "mort"), ("villager", "endormi"), ("villager", "mort")]),
     "grande-table": ("telephone", 164, [(B + "lolly", "neutre"), ("wolf", "neutre"), (B + "david", "accuse"), ("cupid", "neutre"), (B + "mimi", "joie"), ("villager", "gene"), (B + "etan", "mefiance"), ("seer", "neutre"), (B + "jo", "malice"), ("hunter", "neutre"), (B + "momo", "joie"), ("wolf", "malice"), (B + "margot", "reflexion"), ("witch", "neutre")]),
     "soiree": ("voix", 220, [(B + "margot", "joie"), (B + "sam", "malice"), (B + "lolly", "joie"), (B + "momo", "triomphe"), (B + "jo", "neutre"), (B + "david", "joie"), (B + "capucine", "malice")]),
+    "halloween": ("telephone", 220, [("necromancer", "neutre"), (B + "david", "mefiance"), ("wolf", "neutre"), (B + "capucine", "joie"), (B + "momo", "gene"), ("villager", "mort"), (B + "lolly", "malice")]),
     "mafia": ("telephone", 206, [("seer", "neutre"), ("wolf", "regard_d"), ("villager", "neutre"), ("hunter", "accuse"), ("villager", "mefiance"), ("protector", "neutre"), ("wolf", "regard_g"), ("villager", "gene")])}
 
 
@@ -53,6 +54,13 @@ def table(centre, taille, joueurs):
     return im
 
 
+def halloween(im):
+    """Le décor d'Halloween de l'app : toile, chauves-souris, citrouilles allumées."""
+    for f, w, x, y in (("cobweb", 620, 60, 40), ("bat_1", 190, 1240, 150), ("bat_3", 130, 1400, 330), ("pumpkin_1_glow", 420, 0, 1120), ("pumpkin_1", 214, 103, 1223), ("pumpkin_3_glow", 370, 1230, 1120), ("pumpkin_3", 166, 1332, 1222)):
+        a = Image.open(f"{ICI}/../../night-claw-app/assets/backgrounds/halloween/{f}.webp").convert("RGBA"); im.alpha_composite(a.resize((w, round(a.height * w / a.width)), Image.LANCZOS), (x, y))
+    return im
+
+
 def naissance():
     """Le Lapin Blanc : le croquis d'Aurélie (rush du 18 nov. 2026), et par-dessus sa carte terminée."""
     im = Image.new("RGBA", (N, N)); lune = Image.open("work/drive/marketing/decor/lune.png").convert("RGBA").resize((1420, 1420), Image.LANCZOS); im.alpha_composite(lune, (90, 90))
@@ -64,4 +72,4 @@ def naissance():
     return im
 
 
-(naissance() if sys.argv[1] == "naissance" else table(*TABLES[sys.argv[1]])).resize((1200, 1200), Image.LANCZOS).save(SORTIE, quality=84, method=6)
+(naissance() if sys.argv[1] == "naissance" else (halloween if sys.argv[1] == "halloween" else lambda i: i)(table(*TABLES[sys.argv[1]]))).resize((1200, 1200), Image.LANCZOS).save(SORTIE, quality=84, method=6)

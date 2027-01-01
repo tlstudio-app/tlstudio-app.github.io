@@ -34,6 +34,7 @@ else:
     shutil.copy(f"{APP}/assets/backgrounds/blood.svg", f"{OUT}/img/sang.svg")      # taches derrière les cartes
     for n in ("lune", "soleil"):
         i = ouvrir(f"{DRIVE}/decor/{n}.png"); ecrire(i.crop(i.getbbox()), f"img/{n}", 900)
+    ecrire(Image.open(f"{ICI}/../assets/nightclaw/halloween-2026/event-main-1920.webp").convert("RGB"), "img/halloween-dessin", 1440, 82)      # article « Halloween »
     for w in (1200, 1920): ecrire(ouvrir(f"{DRIVE}/roles/plein-ecran/necromancer_paysage.png").convert("RGB"), f"img/morts-{w}", w, 80)      # « Même mort, on joue encore »
     v = ouvrir(f"{DRIVE}/decor/village.png"); ecrire(v.crop(v.getbbox()), "img/village", 1600)
     # Mora et Nyx : cadrage de la carte « Qui mène la partie ? » de l'app (narratorVoices.ts, cardCrop : largeur, gauche, haut, sur une carte de 289 x 408)
@@ -71,7 +72,7 @@ ECRANS_FR = {"lapin-montre": "white_rabbit_declencher-vote", "lapin-tir": "hunte
              "protecteur-ferme": "protector_ferme-les-yeux", "enrage-ouvre": "rabid_wolf_ouvre-les-yeux", "enrage-david": "rabid_wolf_infecter_david", "enrage-reveil": "rabid_wolf_infectes-reveillez-vous",
              "enrage-infecte": "rabid_wolf_infecte_david", "chaperon-chasseur": "red_riding_hood_chasseur-ajoute", "inquisiteur-ouvre": "inquisitor_ouvre-les-yeux", "inquisiteur-etan": "inquisitor_designe_etan",
              "inquisiteur-cachot": "inquisitor_mise-au-cachot_etan", "inquisiteur-ame": "inquisitor_ame-sombre_etan", "blanc-ouvre": "white_wolf_ouvre-les-yeux", "blanc-etan": "white_wolf_devorer-etan",
-             "blanc-morts": "jour_2-morts_loup-blanc", "necro-ouvre": "necromancer_ouvrez-les-yeux", "necro-5": "necromancer_temps-restant-5s", "necro-ferme": "necromancer_fermez-les-yeux",
+             "blanc-morts": "jour_2-morts_loup-blanc", "village": "accueil", "village-halloween": "accueil_halloween_v1-7-8", "necro-carte": "necromancer_carte", "necro-ouvre": "necromancer_ouvrez-les-yeux", "necro-5": "necromancer_temps-restant-5s", "necro-ferme": "necromancer_fermez-les-yeux",
              "bouffon-vote": "vote_villageois_bucher_etan", "ancien-vote": "vote_villageois_bucher_etan-ancien",
              "ancien-bucher": "vote_mise-au-bucher_etan-ancien", "ancien-pouvoirs": "elder_pouvoirs-perdus_compris", "lutin-depose": "prankster_elf_deposer_etan-choisi", "lutin-exploser": "prankster_elf_nuit3_exploser",
              "lutin-boum": "prankster_elf_explosion_b", "lutin-morts": "prankster_elf_partie_j3_morts"}   # pages encore en français seulement

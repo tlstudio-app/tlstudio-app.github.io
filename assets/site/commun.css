@@ -99,7 +99,7 @@ details p{padding:0 40px 22px 0;max-width:44rem}
 .film{position:relative}.histoire .film video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:26px;background:#240009}
 .film button{position:absolute;right:16px;top:16px;width:56px;height:56px;border:0;border-radius:50%;background:#fdeccf;box-shadow:0 4px 0 #fe7791;cursor:pointer}.film svg{width:24px;margin:auto;fill:#050505}.film .stop,.film.tourne .lire{display:none}.film.tourne .stop{display:block}
 .histoire h2{margin-bottom:24px}
-.equipe{display:flex;flex-wrap:wrap;gap:16px 32px;margin:28px 0}.equipe li{display:flex;align-items:center;gap:14px;font-weight:700;max-width:260px;line-height:1.35}.equipe img{height:84px;width:72px;object-fit:contain}
+.equipe{display:flex;flex-wrap:wrap;gap:16px 32px;margin:28px 0}.equipe li{display:flex;align-items:center;gap:14px;font-weight:700;max-width:260px;line-height:1.35}.equipe{align-items:flex-end}.equipe li{align-items:flex-end}.equipe li span{min-height:72px;display:flex;align-items:center}.equipe img{width:72px;height:auto;flex:none}.equipe li+li img{width:67.0px}/* les deux visages ont la même largeur */
 .pied{overflow:clip;background:var(--sang);color:var(--beige);font-size:.95rem}
 .pied .bloc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.pied b{display:block;font:400 1.1rem var(--titre);color:var(--creme);margin-bottom:6px}
 .pied a{display:block;width:fit-content;padding:8px 0;text-decoration:none;overflow-wrap:anywhere}.pied a:hover{text-decoration:underline}.pied p{grid-column:1/-1;font-size:.88rem}
